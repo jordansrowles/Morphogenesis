@@ -1,3 +1,4 @@
+using Rowles.Morphogenesis.Checkpoints;
 using Rowles.Morphogenesis.Energy;
 using Rowles.Morphogenesis.Lattice;
 using Rowles.Morphogenesis.Model;
@@ -7,7 +8,7 @@ using Rowles.StrictMaths;
 
 namespace Rowles.Morphogenesis.Dynamics;
 
-public sealed class SerialSimulation
+public sealed class SerialSimulation : ICellularPottsSimulation
 {
     public const string KernelId = "canonical-serial-v1";
 
@@ -69,6 +70,8 @@ public sealed class SerialSimulation
         Seed = seed;
     }
 
+    string ICellularPottsSimulation.KernelId => KernelId;
+
     public MorphogenesisState State { get; }
 
     public double FluctuationAmplitude { get; }
@@ -82,6 +85,23 @@ public sealed class SerialSimulation
     public ulong? Seed { get; }
 
     public string RandomAlgorithm { get; }
+
+    public SimulationCheckpoint CreateCheckpoint() =>
+        SimulationCheckpoint.Capture(this, _random, FluctuationAmplitude, eventClock: null);
+
+    internal static SerialSimulation Restore(
+        MorphogenesisState state,
+        IRandomSource random,
+        double fluctuationAmplitude,
+        long attemptCount,
+        long completedMcs,
+        long connectivityFallbackCount) =>
+        new(state, random, fluctuationAmplitude)
+        {
+            AttemptCount = attemptCount,
+            CompletedMcs = completedMcs,
+            ConnectivityFallbackCount = connectivityFallbackCount
+        };
 
     public SimulationReplayRecord CreateReplayRecord()
     {

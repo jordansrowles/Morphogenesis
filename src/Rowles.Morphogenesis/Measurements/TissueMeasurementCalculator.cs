@@ -10,7 +10,7 @@ public static class TissueMeasurementCalculator
     public static TissueMeasurements Measure(
         MorphogenesisState state,
         int typeAId,
-        int typeBId,
+        int? typeBId,
         ContactCouplingNeighbourhood neighbourhood)
     {
         ArgumentNullException.ThrowIfNull(state);

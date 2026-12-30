@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Rowles.Morphogenesis.Experiments.Results;
 
 public sealed record ExperimentRunMetadata(
@@ -8,4 +10,5 @@ public sealed record ExperimentRunMetadata(
     string OperatingSystem,
     string Architecture,
     string KernelId,
-    string SourceTreeState);
+    string SourceTreeState,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Parallelism = null);

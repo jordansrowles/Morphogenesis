@@ -1,5 +1,4 @@
 using Rowles.Morphogenesis.Dynamics;
-using Rowles.Morphogenesis.Initialisation;
 
 namespace Rowles.Morphogenesis.Experiments.Execution;
 
@@ -10,5 +9,4 @@ public sealed record ExperimentSimulationInstance(
     ulong ReplicateSeed,
     ulong InitialisationSeed,
     ulong DynamicsSeed,
-    PackedAggregateInitialisation Initialisation,
-    SerialSimulation Simulation);
+    ICellularPottsSimulation Simulation);

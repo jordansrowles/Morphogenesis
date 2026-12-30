@@ -1,3 +1,4 @@
+using Rowles.Morphogenesis.Checkpoints;
 using Rowles.Morphogenesis.Model;
 using Rowles.Morphogenesis.Random;
 
@@ -14,7 +15,7 @@ public enum ProposalSpaceKind
 /// Its geometric sampler approximates the continuous inverse CDF on the PRNG's finite grid;
 /// trajectory identity with uniform-lattice sampling is neither expected nor claimed.
 /// </summary>
-public sealed class EventClockSimulation
+public sealed class EventClockSimulation : ICellularPottsSimulation
 {
     public const string ClockVersion = "geometric-canonical-slots-v1";
 
@@ -40,17 +41,29 @@ public sealed class EventClockSimulation
         IRandomSource random,
         double fluctuationAmplitude,
         ProposalSpaceKind kind)
+        : this(state, random, fluctuationAmplitude, kind, eventProposals: 0, connectivityFallbackCount: 0)
+    {
+    }
+
+    private EventClockSimulation(
+        MorphogenesisState state,
+        IRandomSource random,
+        double fluctuationAmplitude,
+        ProposalSpaceKind kind,
+        long eventProposals,
+        long connectivityFallbackCount)
     {
         if (!Enum.IsDefined(kind)) throw new ArgumentOutOfRangeException(nameof(kind));
         _random = random ?? throw new ArgumentNullException(nameof(random));
         _kind = kind;
         _index = new InterfaceIndex(state);
         _proposalRandom = new ProposalRandom(random, state.SiteCount, _index.Degree);
-        _evaluator = new SerialSimulation(state, _proposalRandom, fluctuationAmplitude);
+        _evaluator = SerialSimulation.Restore(
+            state, _proposalRandom, fluctuationAmplitude, eventProposals, completedMcs: 0, connectivityFallbackCount);
     }
 
     public ProposalSpaceKind ProposalSpace => _kind;
-    public string KernelId => _kind == ProposalSpaceKind.BorderSites ? "border-geometric-v1" : "directed-interface-geometric-v1";
+    public string KernelId => GetKernelId(_kind);
     public MorphogenesisState State => _evaluator.State;
     public long CanonicalEquivalentAttempts { get; private set; }
     public long RawEventProposals => _evaluator.AttemptCount;
@@ -68,6 +81,62 @@ public sealed class EventClockSimulation
     public int BorderSiteCount => _index.BorderSites.Count;
     /// <summary>Labelled unlike-ID and fixed-wall proposals; wall directions are retained rejection events.</summary>
     public int DirectedInterfaceCount => _index.DirectedProposals.Count;
+
+    long ICellularPottsSimulation.AttemptCount => CanonicalEquivalentAttempts;
+    long ICellularPottsSimulation.ConnectivityFallbackCount => ConnectivityFallbacks;
+
+    public static string GetKernelId(ProposalSpaceKind kind) => kind switch
+    {
+        ProposalSpaceKind.BorderSites => "border-geometric-v1",
+        ProposalSpaceKind.DirectedInterface => "directed-interface-geometric-v1",
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
+
+    public SimulationCheckpoint CreateCheckpoint() => SimulationCheckpoint.Capture(
+        this,
+        _random,
+        _evaluator.FluctuationAmplitude,
+        new EventClockState(
+            _waiting,
+            _skipsRemaining,
+            _index.BorderSites.ToArray(),
+            _index.DirectedProposals.ToArray(),
+            RawEventProposals,
+            AcceptedCopies,
+            NoOpProposals,
+            HardConstraintRejections,
+            EnergyRejections,
+            FixedWallRejections));
+
+    internal static EventClockSimulation Restore(
+        MorphogenesisState state,
+        IRandomSource random,
+        double fluctuationAmplitude,
+        ProposalSpaceKind kind,
+        EventClockState saved,
+        long attemptCount,
+        long connectivityFallbackCount)
+    {
+        if (saved.SkipsRemaining < 0 || saved.EventProposals < 0 || saved.EventProposals > attemptCount)
+        {
+            throw new ArgumentException("The saved event clock is invalid.", nameof(saved));
+        }
+
+        EventClockSimulation simulation = new(state, random, fluctuationAmplitude, kind, saved.EventProposals, connectivityFallbackCount)
+        {
+            CanonicalEquivalentAttempts = attemptCount,
+            AcceptedCopies = saved.AcceptedCopies,
+            NoOpProposals = saved.NoOpProposals,
+            HardConstraintRejections = saved.HardConstraintRejections,
+            EnergyRejections = saved.EnergyRejections,
+            FixedWallRejections = saved.FixedWallRejections
+        };
+        simulation._waiting = saved.Waiting;
+        simulation._skipsRemaining = saved.SkipsRemaining;
+        simulation._index.BorderSites.Reorder(saved.BorderSites);
+        simulation._index.DirectedProposals.Reorder(saved.DirectedProposals);
+        return simulation;
+    }
 
     public McsSummary RunMcs() => Advance(State.SiteCount);
 

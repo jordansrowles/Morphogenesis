@@ -1,6 +1,9 @@
 using Rowles.Morphogenesis.Dynamics;
+using Rowles.Morphogenesis.Dynamics.Acceleration;
+using Rowles.Morphogenesis.Experiments.Configuration;
 using Rowles.Morphogenesis.Experiments.Random;
 using Rowles.Morphogenesis.Initialisation;
+using Rowles.Morphogenesis.Model;
 
 namespace Rowles.Morphogenesis.Experiments.Execution;
 
@@ -21,11 +24,16 @@ public static class ExperimentSimulationFactory
         ulong replicateSeed = ReplicateSeedDerivation.Derive(manifest.BaseSeed, replicateIndex);
         ulong initialisationSeed = ExperimentSeedDerivation.DeriveInitialisation(replicateSeed);
         ulong dynamicsSeed = ExperimentSeedDerivation.DeriveDynamics(replicateSeed);
-        PackedAggregateInitialisation initialisation = PackedAggregateInitialiser.Create(manifest, initialisationSeed);
-        SerialSimulation simulation = new(
-            initialisation.State,
-            dynamicsSeed,
-            manifest.FluctuationAmplitude);
+        MorphogenesisState state = TissueInitialiser.Create(manifest, initialisationSeed);
+        ICellularPottsSimulation simulation = manifest.Kernel switch
+        {
+            ExperimentKernel.CanonicalSerial => new SerialSimulation(state, dynamicsSeed, manifest.FluctuationAmplitude),
+            ExperimentKernel.BorderSites => new EventClockSimulation(
+                state, dynamicsSeed, manifest.FluctuationAmplitude, ProposalSpaceKind.BorderSites),
+            ExperimentKernel.DirectedInterface => new EventClockSimulation(
+                state, dynamicsSeed, manifest.FluctuationAmplitude, ProposalSpaceKind.DirectedInterface),
+            _ => throw new ArgumentException($"Kernel '{manifest.Kernel}' is not supported.", nameof(manifest))
+        };
 
         return new ExperimentSimulationInstance(
             manifest.ExperimentId,
@@ -34,7 +42,6 @@ public static class ExperimentSimulationFactory
             replicateSeed,
             initialisationSeed,
             dynamicsSeed,
-            initialisation,
             simulation);
     }
 }

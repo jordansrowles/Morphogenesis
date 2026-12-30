@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Rowles.Morphogenesis.Lattice;
 using Rowles.Morphogenesis.Experiments.Configuration;
+using Rowles.Morphogenesis.Initialisation;
 using Rowles.StrictMaths;
 
 namespace Rowles.Morphogenesis.Experiments;
@@ -88,11 +89,6 @@ public sealed record ExperimentManifest
             throw new ArgumentException("The manifest contains an unsupported boundary, neighbourhood, or kernel identifier.");
         }
 
-        if (Kernel != ExperimentKernel.CanonicalSerial)
-        {
-            throw new NotSupportedException($"Kernel '{Kernel}' is not supported.");
-        }
-
         if (McsCount < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(McsCount), "MCS count cannot be negative.");
@@ -109,7 +105,7 @@ public sealed record ExperimentManifest
         ArgumentNullException.ThrowIfNull(CellTypes);
         ArgumentNullException.ThrowIfNull(ContactEnergies);
 
-        if (!Enum.IsDefined(Initialiser.Kind) || Initialiser.Kind != InitialiserKind.PackedAggregate)
+        if (!Enum.IsDefined(Initialiser.Kind))
         {
             throw new ArgumentException("The initialiser kind is unsupported.", nameof(Initialiser));
         }
@@ -129,13 +125,12 @@ public sealed record ExperimentManifest
             throw new ArgumentOutOfRangeException(nameof(Initialiser), "Type A proportion must be finite and in [0, 1].");
         }
 
-        if (!double.IsFinite(Mechanics.TargetArea) || Mechanics.TargetArea < 0 ||
-            !double.IsFinite(Mechanics.AreaStiffness) || Mechanics.AreaStiffness < 0 ||
-            !double.IsFinite(Mechanics.TargetPerimeter) || Mechanics.TargetPerimeter < 0 ||
-            !double.IsFinite(Mechanics.PerimeterStiffness) || Mechanics.PerimeterStiffness < 0)
+        if (Initialiser.TypeBId is null && Initialiser.TypeAProportion != 1)
         {
-            throw new ArgumentOutOfRangeException(nameof(Mechanics), "Cell targets and stiffnesses must be finite and non-negative.");
+            throw new ArgumentException("Type A proportion must be 1 when there is no type B.", nameof(Initialiser));
         }
+
+        ValidateMechanics(Mechanics);
 
         if (!double.IsFinite(FluctuationAmplitude) || FluctuationAmplitude < 0)
         {
@@ -147,6 +142,9 @@ public sealed record ExperimentManifest
         ValidateMeasurements();
         ValidateInitialiserFits();
     }
+
+    /// <summary>Returns the mechanics that cells of one type use.</summary>
+    public CellMechanicsConfiguration GetMechanics(int typeId) => CellTypes[typeId].Mechanics ?? Mechanics;
 
     public string ToJson() => JsonSerializer.Serialize(this, MorphogenesisJsonContext.Instance.ExperimentManifest);
 
@@ -187,9 +185,9 @@ public sealed record ExperimentManifest
 
     private void ValidateCellTypes()
     {
-        if (CellTypes.Length < 3)
+        if (CellTypes.Length < 2)
         {
-            throw new ArgumentException("At least medium, type A, and type B definitions are required.", nameof(CellTypes));
+            throw new ArgumentException("The medium and at least one biological cell type are required.", nameof(CellTypes));
         }
 
         HashSet<string> names = new(StringComparer.OrdinalIgnoreCase);
@@ -205,13 +203,23 @@ public sealed record ExperimentManifest
             {
                 throw new ArgumentException("Cell type names must be non-empty and unique.", nameof(CellTypes));
             }
+
+            if (type.Mechanics is not null)
+            {
+                if (index == 0)
+                {
+                    throw new ArgumentException("The medium cannot have mechanics.", nameof(CellTypes));
+                }
+
+                ValidateMechanics(type.Mechanics);
+            }
         }
 
         if (CellTypes[0].TypeId != 0 ||
             !CellTypes[0].Name.Equals("Medium", StringComparison.OrdinalIgnoreCase) ||
             Initialiser.TypeAId <= 0 || Initialiser.TypeAId >= CellTypes.Length ||
-            Initialiser.TypeBId <= 0 || Initialiser.TypeBId >= CellTypes.Length ||
-            Initialiser.TypeAId == Initialiser.TypeBId)
+            (Initialiser.TypeBId is int typeBId &&
+                (typeBId <= 0 || typeBId >= CellTypes.Length || typeBId == Initialiser.TypeAId)))
         {
             throw new ArgumentException("Type 0 must be medium and initialiser A/B IDs must name distinct biological types.", nameof(CellTypes));
         }
@@ -268,8 +276,40 @@ public sealed record ExperimentManifest
         }
     }
 
+    private static void ValidateMechanics(CellMechanicsConfiguration mechanics)
+    {
+        if (!double.IsFinite(mechanics.TargetArea) || mechanics.TargetArea < 0 ||
+            !double.IsFinite(mechanics.AreaStiffness) || mechanics.AreaStiffness < 0 ||
+            !double.IsFinite(mechanics.TargetPerimeter) || mechanics.TargetPerimeter < 0 ||
+            !double.IsFinite(mechanics.PerimeterStiffness) || mechanics.PerimeterStiffness < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(mechanics), "Cell targets and stiffnesses must be finite and non-negative.");
+        }
+    }
+
     private void ValidateInitialiserFits()
     {
+        if ((Initialiser.Kind == InitialiserKind.Lattice) != (Initialiser.Lattice is not null))
+        {
+            throw new ArgumentException("A lattice is required for the lattice initialiser and not allowed for others.", nameof(Initialiser));
+        }
+
+        if (Initialiser.Kind == InitialiserKind.Lattice)
+        {
+            ValidateLattice(Initialiser.Lattice!);
+            return;
+        }
+
+        if (Initialiser.Kind == InitialiserKind.RoundAggregate)
+        {
+            if (!RoundAggregateInitialiser.Fits(Initialiser, GridWidth, GridHeight))
+            {
+                throw new ArgumentException("The requested round aggregate cannot fit on this lattice.", nameof(Initialiser));
+            }
+
+            return;
+        }
+
         int cellWidth = checked((int)Math.Ceiling(StrictMath.Sqrt(Initialiser.ApproximateTargetCellArea)));
         int cellHeight = checked((int)Math.Ceiling((double)Initialiser.ApproximateTargetCellArea / cellWidth));
         bool fits = false;
@@ -292,6 +332,32 @@ public sealed record ExperimentManifest
         if (!fits)
         {
             throw new ArgumentException("The requested packed aggregate cannot fit on this lattice.", nameof(Initialiser));
+        }
+    }
+
+    private void ValidateLattice(LatticeConfiguration lattice)
+    {
+        int[] cellIds = LatticeRows.Decode(lattice.Rows, GridWidth, GridHeight);
+        bool[] present = new bool[Initialiser.CellCount + 1];
+        foreach (int cellId in cellIds)
+        {
+            if (cellId > Initialiser.CellCount)
+            {
+                throw new ArgumentException($"Lattice cell ID {cellId} is above the cell count {Initialiser.CellCount}.", nameof(Initialiser));
+            }
+
+            present[cellId] = true;
+        }
+
+        if (present.AsSpan(1).Contains(false))
+        {
+            throw new ArgumentException("The lattice must contain every cell ID from 1 to the cell count.", nameof(Initialiser));
+        }
+
+        if (lattice.CellTypeIds is { } types &&
+            (types.Length != Initialiser.CellCount || types.Any(type => type < 1 || type >= CellTypes.Length)))
+        {
+            throw new ArgumentException("Lattice cell types must give one biological type per cell.", nameof(Initialiser));
         }
     }
 

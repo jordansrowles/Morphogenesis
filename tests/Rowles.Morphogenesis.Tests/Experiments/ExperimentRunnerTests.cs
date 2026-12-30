@@ -135,7 +135,7 @@ public sealed class ExperimentRunnerTests
         ExperimentManifest manifest = ExperimentManifestFactory.Create() with { McsCount = 3 };
 
         ExperimentEnsembleResult forward = ExperimentRunner.Run(manifest);
-        ExperimentEnsembleResult reversed = ExperimentRunner.Run(manifest, [2, 1, 0]);
+        ExperimentEnsembleResult reversed = ExperimentRunner.Run(manifest, new ExperimentRunOptions { ExecutionOrder = [2, 1, 0] });
 
         Assert.Equal(forward.ReplicateSeeds, reversed.ReplicateSeeds);
         for (int index = 0; index < manifest.ReplicateCount; index++)

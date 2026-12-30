@@ -163,6 +163,56 @@ public sealed class ExperimentManifestTests
         Assert.Throws<ArgumentException>(manifest.Validate);
     }
 
+    [Fact]
+    public void Omitted_optional_settings_do_not_appear_in_the_json()
+    {
+        string json = ExperimentManifestFactory.Create().ToJson();
+
+        Assert.All(["mechanics\": null", "lattice", "includeCells", "null"], text => Assert.DoesNotContain(text, json));
+    }
+
+    [Fact]
+    public void A_tissue_with_one_cell_type_needs_no_type_b()
+    {
+        ExperimentManifest original = ExperimentManifestFactory.Create();
+        ExperimentManifest manifest = original with
+        {
+            Initialiser = original.Initialiser with { TypeBId = null, TypeAProportion = 1 },
+            CellTypes = original.CellTypes[..2],
+            ContactEnergies = [[0, 8], [8, 4]]
+        };
+
+        ExperimentEnsembleResult result = ExperimentEnsembleResult.FromJson(
+            ExperimentRunner.Run(ExperimentManifest.FromJson(manifest.ToJson())).ToJson());
+
+        Assert.Equal(3, result.Summary.SuccessfulReplicates);
+        Assert.Equal((4, 0), (result.Replicates[0].FinalMeasurements!.TypeACellCount, result.Replicates[0].FinalMeasurements!.TypeBCellCount));
+        Assert.Throws<ArgumentException>((manifest with
+        {
+            Initialiser = manifest.Initialiser with { TypeAProportion = 0.5 }
+        }).Validate);
+        Assert.Throws<ArgumentException>((manifest with
+        {
+            Initialiser = manifest.Initialiser with { TypeBId = 1 }
+        }).Validate);
+    }
+
+    [Fact]
+    public void Invalid_per_type_mechanics_are_rejected()
+    {
+        ExperimentManifest manifest = ExperimentManifestFactory.Create();
+        CellTypeDefinition[] types = manifest.CellTypes;
+
+        Assert.Throws<ArgumentOutOfRangeException>((manifest with
+        {
+            CellTypes = [types[0], types[1] with { Mechanics = manifest.Mechanics with { TargetArea = -1 } }, types[2]]
+        }).Validate);
+        Assert.Throws<ArgumentException>((manifest with
+        {
+            CellTypes = [types[0] with { Mechanics = manifest.Mechanics }, types[1], types[2]]
+        }).Validate);
+    }
+
     private static JsonObject ParseManifest() =>
         JsonNode.Parse(ExperimentManifestFactory.Create().ToJson())!.AsObject();
 }

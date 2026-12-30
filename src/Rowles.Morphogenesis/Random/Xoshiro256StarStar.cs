@@ -19,6 +19,19 @@ public sealed class Xoshiro256StarStar : IRandomSource
         _state3 = splitMix.NextUInt64();
     }
 
+    public Xoshiro256StarStar(RandomGeneratorState state)
+    {
+        if ((state.State0 | state.State1 | state.State2 | state.State3) == 0)
+        {
+            throw new ArgumentException("The generator state cannot be all zero.", nameof(state));
+        }
+
+        (_state0, _state1, _state2, _state3) = (state.State0, state.State1, state.State2, state.State3);
+    }
+
+    /// <summary>Returns the current state. A generator built from it produces the same sequence from here on.</summary>
+    public RandomGeneratorState CaptureState() => new(_state0, _state1, _state2, _state3);
+
     public ulong NextUInt64()
     {
         ulong result = RotateLeft(_state1 * 5, 7) * 9;

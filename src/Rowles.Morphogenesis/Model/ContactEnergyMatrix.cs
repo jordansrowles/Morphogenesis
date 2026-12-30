@@ -58,6 +58,38 @@ public sealed class ContactEnergyMatrix
         }
     }
 
+    /// <summary>Creates a matrix from rows of equal length.</summary>
+    public static ContactEnergyMatrix FromRows(IReadOnlyList<double[]> rows)
+    {
+        ArgumentNullException.ThrowIfNull(rows);
+        double[,] values = new double[rows.Count, rows.Count];
+        for (int row = 0; row < rows.Count; row++)
+        {
+            if (rows[row] is null || rows[row].Length != rows.Count)
+            {
+                throw new ArgumentException("The contact-energy matrix must be square.", nameof(rows));
+            }
+
+            for (int column = 0; column < rows.Count; column++)
+            {
+                values[row, column] = rows[row][column];
+            }
+        }
+
+        return new ContactEnergyMatrix(values);
+    }
+
+    public double[][] ToRows()
+    {
+        double[][] rows = new double[TypeCount][];
+        for (int row = 0; row < TypeCount; row++)
+        {
+            rows[row] = _values.AsSpan(row * TypeCount, TypeCount).ToArray();
+        }
+
+        return rows;
+    }
+
     public double[,] ToArray()
     {
         double[,] result = new double[TypeCount, TypeCount];

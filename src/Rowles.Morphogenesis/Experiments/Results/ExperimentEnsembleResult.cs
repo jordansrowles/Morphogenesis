@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Rowles.Morphogenesis.Dynamics;
+using Rowles.Morphogenesis.Experiments.Configuration;
 using Rowles.Morphogenesis.Experiments.Random;
 using Rowles.Morphogenesis.Measurements;
 using Rowles.Morphogenesis.Measurements.Metrics;
@@ -47,7 +47,8 @@ public sealed record ExperimentEnsembleResult(
             string.IsNullOrWhiteSpace(result.Metadata.RuntimeVersion) ||
             string.IsNullOrWhiteSpace(result.Metadata.OperatingSystem) ||
             string.IsNullOrWhiteSpace(result.Metadata.Architecture) ||
-            result.Metadata.KernelId != SerialSimulation.KernelId ||
+            result.Metadata.KernelId != result.Manifest.Kernel.GetKernelId() ||
+            result.Metadata.Parallelism is < 1 ||
             result.Metadata.SourceTreeState is not ("clean" or "dirty" or "unknown"))
         {
             throw new JsonException("Experiment run provenance is incomplete or unsupported.");
@@ -138,6 +139,7 @@ public sealed record ExperimentEnsembleResult(
             }
 
             ValidateMeasurements(sample.Metrics, manifest.CellTypes.Length);
+            ValidateCells(manifest, sample);
             previousMcs = sample.Mcs;
         }
 
@@ -178,6 +180,28 @@ public sealed record ExperimentEnsembleResult(
             }
 
             previousSnapshotMcs = snapshot.Mcs;
+        }
+    }
+
+    private static void ValidateCells(ExperimentManifest manifest, MeasurementSample sample)
+    {
+        if (manifest.Measurements.IncludeCells != (sample.Cells is not null))
+        {
+            throw new JsonException("Cell measurements do not match the manifest.");
+        }
+
+        int previousId = 0;
+        foreach (CellMeasurement? cell in sample.Cells ?? [])
+        {
+            if (cell is null || cell.CellId <= previousId || cell.CellTypeId < 1 ||
+                cell.CellTypeId >= manifest.CellTypes.Length || cell.Area < 1 || cell.Perimeter < 0 ||
+                cell.NeighbourCount < 0 || cell.MediumContactCount < 0 || cell.SameTypeContactCount < 0 ||
+                cell.OtherTypeContactCount < 0 || !(cell.MinorAxisLength > 0) || !(cell.PathLength >= 0) || !(cell.Speed >= 0))
+            {
+                throw new JsonException("A cell measurement is out of order or contains invalid values.");
+            }
+
+            previousId = cell.CellId;
         }
     }
 

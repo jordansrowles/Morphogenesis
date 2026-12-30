@@ -1,6 +1,4 @@
 using Rowles.Morphogenesis.Experiments;
-using Rowles.Morphogenesis.Lattice;
-using Rowles.Morphogenesis.Model;
 using Rowles.Morphogenesis.Random;
 using Rowles.StrictMaths;
 
@@ -21,38 +19,10 @@ public static class PackedAggregateInitialiser
         int startY = (manifest.GridHeight - aggregateHeight) / 2;
         int[] lattice = new int[checked(manifest.GridWidth * manifest.GridHeight)];
 
-        int typeACount = (int)Math.Floor(manifest.Initialiser.CellCount * manifest.Initialiser.TypeAProportion + 0.5);
-        int typeBCount = manifest.Initialiser.CellCount - typeACount;
-        int[] cellTypes = new int[manifest.Initialiser.CellCount];
-        for (int index = 0; index < typeACount; index++)
-        {
-            cellTypes[index] = manifest.Initialiser.TypeAId;
-        }
-
-        for (int index = typeACount; index < cellTypes.Length; index++)
-        {
-            cellTypes[index] = manifest.Initialiser.TypeBId;
-        }
-
-        Xoshiro256StarStar random = new(seed);
-        for (int index = cellTypes.Length - 1; index > 0; index--)
-        {
-            int other = random.NextInt(index + 1);
-            (cellTypes[index], cellTypes[other]) = (cellTypes[other], cellTypes[index]);
-        }
-
-        CellDefinition[] cells = new CellDefinition[manifest.Initialiser.CellCount];
-        for (int cellIndex = 0; cellIndex < cells.Length; cellIndex++)
+        int[] cellTypes = TissueInitialiser.AssignTypes(manifest, new Xoshiro256StarStar(seed), out int typeACount);
+        for (int cellIndex = 0; cellIndex < cellTypes.Length; cellIndex++)
         {
             int cellId = cellIndex + 1;
-            cells[cellIndex] = new CellDefinition(
-                cellId,
-                cellTypes[cellIndex],
-                manifest.Mechanics.TargetArea,
-                manifest.Mechanics.AreaStiffness,
-                manifest.Mechanics.TargetPerimeter,
-                manifest.Mechanics.PerimeterStiffness);
-
             int cellRow = cellIndex / columns;
             int cellColumn = cellIndex % columns;
             int firstX = startX + cellColumn * cellWidth;
@@ -72,26 +42,10 @@ public static class PackedAggregateInitialiser
             }
         }
 
-        SimulationConfiguration simulationConfiguration = new(
-            manifest.BoundaryMode,
-            new LatticeConventions(
-                manifest.CopyNeighbourhood,
-                manifest.ContactCouplingNeighbourhood,
-                manifest.PerimeterNeighbourhood,
-                manifest.ConnectivityAdjacency));
-        MorphogenesisState state = new(
-            manifest.GridWidth,
-            manifest.GridHeight,
-            lattice,
-            cells,
-            CreateContactMatrix(manifest.ContactEnergies),
-            simulationConfiguration);
-        state.ValidateInvariants();
-
         return new PackedAggregateInitialisation(
-            state,
+            TissueInitialiser.CreateState(manifest, lattice, cellTypes),
             typeACount,
-            typeBCount,
+            cellTypes.Length - typeACount,
             checked(cellWidth * cellHeight),
             cellWidth,
             cellHeight,
@@ -122,7 +76,7 @@ public static class PackedAggregateInitialiser
         {
             for (int columns = 1; columns <= manifest.Initialiser.CellCount; columns++)
             {
-            int rows = (int)(((long)manifest.Initialiser.CellCount + columns - 1) / columns);
+                int rows = (int)(((long)manifest.Initialiser.CellCount + columns - 1) / columns);
                 long aggregateWidth = (long)columns * cellWidth;
                 long aggregateHeight = (long)rows * cellHeight;
                 if (aggregateWidth > manifest.GridWidth || aggregateHeight > manifest.GridHeight)
@@ -140,21 +94,6 @@ public static class PackedAggregateInitialiser
                 }
             }
         }
-    }
-
-    private static ContactEnergyMatrix CreateContactMatrix(double[][] values)
-    {
-        int size = values.Length;
-        double[,] matrix = new double[size, size];
-        for (int row = 0; row < size; row++)
-        {
-            for (int column = 0; column < size; column++)
-            {
-                matrix[row, column] = values[row][column];
-            }
-        }
-
-        return new ContactEnergyMatrix(matrix);
     }
 
     private readonly record struct Packing(int CellWidth, int CellHeight, int Columns, int Rows, double Score);

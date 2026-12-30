@@ -60,6 +60,25 @@ internal sealed class DenseIndexSet
         return _dense[position];
     }
 
+    internal int[] ToArray() => _dense.AsSpan(0, Count).ToArray();
+
+    /// <summary>Applies a saved order. The values must be exactly the current members.</summary>
+    internal void Reorder(int[] values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        HashSet<int> unique = [.. values];
+        if (values.Length != Count || unique.Count != Count || !values.All(value => value >= 0 && value < _positions.Length && _positions[value] >= 0))
+        {
+            throw new ArgumentException("The saved order does not match the members of the set.", nameof(values));
+        }
+
+        for (int position = 0; position < values.Length; position++)
+        {
+            _dense[position] = values[position];
+            _positions[values[position]] = position;
+        }
+    }
+
     private void Validate(int value)
     {
         if ((uint)value >= (uint)_positions.Length) throw new ArgumentOutOfRangeException(nameof(value));

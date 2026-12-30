@@ -42,12 +42,11 @@ public sealed class ExperimentSimulationFactoryTests
         Assert.Equal(oldInitialisationSeed, actual.InitialisationSeed);
         Assert.Equal(oldDynamicsSeed, actual.DynamicsSeed);
         Assert.Equal(oldSimulation.State.GetCellIdsCopy(), actual.Simulation.State.GetCellIdsCopy());
-        Assert.Same(actual.Initialisation.State, actual.Simulation.State);
         Assert.Same(oldSimulation.State, oldInitialisation.State);
-        for (int cellId = 1; cellId < actual.Initialisation.State.CellCapacity; cellId++)
+        for (int cellId = 1; cellId < actual.Simulation.State.CellCapacity; cellId++)
         {
             Assert.Equal(oldInitialisation.State.TryGetCellState(cellId, out CellState expected),
-                actual.Initialisation.State.TryGetCellState(cellId, out CellState actualCell));
+                actual.Simulation.State.TryGetCellState(cellId, out CellState actualCell));
             Assert.Equal(expected, actualCell);
         }
         Assert.Equal(SerialSimulation.KernelId, ExperimentRunner.Run(manifest).Metadata.KernelId);
