@@ -8,12 +8,12 @@ namespace Rowles.Morphogenesis.Benchmarks;
 [InvocationCount(1)]
 public class EndToEndReplicateBenchmarks
 {
-    private M3BenchmarkScenario _scenario = null!;
+    private BenchmarkScenario _scenario = null!;
 
     [ParamsSource(nameof(ScenarioIds))]
     public string ScenarioId { get; set; } = string.Empty;
 
-    public IEnumerable<string> ScenarioIds => M3BenchmarkScenario.All.Select(scenario => scenario.Id);
+    public IEnumerable<string> ScenarioIds => BenchmarkScenario.All.Select(scenario => scenario.Id);
 
     [GlobalSetup]
     public void WarmRunner()
@@ -30,7 +30,7 @@ public class EndToEndReplicateBenchmarks
     }
 
     [IterationSetup]
-    public void ResetScenario() => _scenario = M3BenchmarkScenario.Get(ScenarioId);
+    public void ResetScenario() => _scenario = BenchmarkScenario.Get(ScenarioId);
 
     [Benchmark]
     public object RunOneNormalExperimentReplicate() =>

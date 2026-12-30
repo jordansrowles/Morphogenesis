@@ -1,4 +1,3 @@
-using Rowles.Morphogenesis.Reference.Lattice;
 using Rowles.Morphogenesis.Reference.Tests.Fixtures;
 
 namespace Rowles.Morphogenesis.Reference.Tests.Lattice;

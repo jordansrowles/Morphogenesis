@@ -1,7 +1,3 @@
-using System.Numerics;
-using Rowles.Morphogenesis.Lattice;
-using Rowles.Morphogenesis.Model;
-
 namespace Rowles.Morphogenesis.Topology;
 
 public sealed class ConnectivityWorkspace

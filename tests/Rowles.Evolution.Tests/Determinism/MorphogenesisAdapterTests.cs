@@ -104,6 +104,6 @@ public sealed class MorphogenesisAdapterTests
     }
 
     private static ExperimentReplicateResult FailedReplicate(int index, string reason) => new(
-        "m25-e02", $"m25-e02-r{index + 1:D4}", index, 0, 0, 0, ReplicateRunStatus.Failed,
+        "qd-e02", $"qd-e02-r{index + 1:D4}", index, 0, 0, 0, ReplicateRunStatus.Failed,
         reason, [], null, [], 0, 0, 0, 0, 0, 1, 0, 0);
 }

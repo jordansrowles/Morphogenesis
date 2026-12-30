@@ -1,5 +1,3 @@
-using Rowles.Morphogenesis.Lattice;
-
 namespace Rowles.Morphogenesis.Model;
 
 public readonly record struct CellReplayParameters(

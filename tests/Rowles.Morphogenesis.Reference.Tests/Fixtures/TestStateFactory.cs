@@ -1,6 +1,3 @@
-using Rowles.Morphogenesis.Reference.Lattice;
-using Rowles.Morphogenesis.Reference.Model;
-
 namespace Rowles.Morphogenesis.Reference.Tests.Fixtures;
 
 internal static class TestStateFactory

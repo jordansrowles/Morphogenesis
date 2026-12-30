@@ -8,7 +8,7 @@ namespace Rowles.Morphogenesis.Benchmarks;
 [MemoryDiagnoser]
 public class SnapshotBenchmarks
 {
-    private M3BenchmarkScenario scenario = null!;
+    private BenchmarkScenario scenario = null!;
     private MorphogenesisState state = null!;
 
     [ParamsSource(nameof(ScenarioIds))]
@@ -24,14 +24,14 @@ public class SnapshotBenchmarks
     [GlobalSetup]
     public void FreezeInitialState()
     {
-        scenario = M3BenchmarkScenario.Get(ScenarioId);
+        scenario = BenchmarkScenario.Get(ScenarioId);
         state = PackedAggregateInitialiser.Create(scenario.Manifest, scenario.Manifest.BaseSeed).State;
     }
 
     [Benchmark]
     public ExperimentSnapshot CaptureSnapshot() => ExperimentSnapshot.Capture(
         scenario.Manifest,
-        "m3-benchmark-r0001",
+        "benchmark-r0001",
         0,
         scenario.Manifest.BaseSeed,
         0,

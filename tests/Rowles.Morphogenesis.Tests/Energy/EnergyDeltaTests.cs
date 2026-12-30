@@ -98,14 +98,6 @@ public sealed class EnergyDeltaTests
         AssertClose(expected.Total, actual.Total);
     }
 
-    private static void AssertTermsEqual(HamiltonianBreakdown expected, HamiltonianBreakdown actual)
-    {
-        AssertClose(expected.Contact, actual.Contact);
-        AssertClose(expected.Area, actual.Area);
-        AssertClose(expected.Perimeter, actual.Perimeter);
-        AssertClose(expected.Total, actual.Total);
-    }
-
     private static void AssertClose(double expected, double actual) =>
         Assert.True(Math.Abs(expected - actual) <= 1e-10 + 1e-12 * Math.Max(Math.Abs(expected), Math.Abs(actual)),
             $"Expected {expected:R}, actual {actual:R}.");

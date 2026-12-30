@@ -1,7 +1,6 @@
 using BenchmarkDotNet.Attributes;
 using Rowles.Morphogenesis.Dynamics;
 using Rowles.Morphogenesis.Initialisation;
-using Rowles.Morphogenesis.Random;
 
 namespace Rowles.Morphogenesis.Benchmarks;
 
@@ -9,18 +8,18 @@ namespace Rowles.Morphogenesis.Benchmarks;
 [InvocationCount(1)]
 public class CanonicalKernelBenchmarks
 {
-    private M3BenchmarkScenario scenario = null!;
+    private BenchmarkScenario scenario = null!;
     private SerialSimulation simulation = null!;
 
     [ParamsSource(nameof(ScenarioIds))]
     public string ScenarioId { get; set; } = string.Empty;
 
-    public IEnumerable<string> ScenarioIds => M3BenchmarkScenario.All.Select(scenario => scenario.Id);
+    public IEnumerable<string> ScenarioIds => BenchmarkScenario.All.Select(scenario => scenario.Id);
 
     [IterationSetup]
     public void ResetCanonicalState()
     {
-        scenario = M3BenchmarkScenario.Get(ScenarioId);
+        scenario = BenchmarkScenario.Get(ScenarioId);
         PackedAggregateInitialisation initialisation = PackedAggregateInitialiser.Create(
             scenario.Manifest, scenario.Manifest.BaseSeed);
         simulation = new SerialSimulation(initialisation.State, scenario.Manifest.BaseSeed,

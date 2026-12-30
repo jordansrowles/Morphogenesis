@@ -30,9 +30,8 @@ public sealed class EventClockSimulation
         MorphogenesisState state,
         ulong seed,
         double fluctuationAmplitude,
-        ProposalSpaceKind kind,
-        ILatticeMutationSink? mutationSink = null)
-        : this(state, new Xoshiro256StarStar(seed), fluctuationAmplitude, kind, mutationSink)
+        ProposalSpaceKind kind)
+        : this(state, new Xoshiro256StarStar(seed), fluctuationAmplitude, kind)
     {
     }
 
@@ -40,15 +39,14 @@ public sealed class EventClockSimulation
         MorphogenesisState state,
         IRandomSource random,
         double fluctuationAmplitude,
-        ProposalSpaceKind kind,
-        ILatticeMutationSink? mutationSink = null)
+        ProposalSpaceKind kind)
     {
         if (!Enum.IsDefined(kind)) throw new ArgumentOutOfRangeException(nameof(kind));
         _random = random ?? throw new ArgumentNullException(nameof(random));
         _kind = kind;
         _index = new InterfaceIndex(state);
         _proposalRandom = new ProposalRandom(random, state.SiteCount, _index.Degree);
-        _evaluator = new SerialSimulation(state, _proposalRandom, fluctuationAmplitude, mutationSink);
+        _evaluator = new SerialSimulation(state, _proposalRandom, fluctuationAmplitude);
     }
 
     public ProposalSpaceKind ProposalSpace => _kind;

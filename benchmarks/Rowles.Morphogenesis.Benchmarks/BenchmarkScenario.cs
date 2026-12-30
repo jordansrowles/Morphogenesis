@@ -4,16 +4,14 @@ using Rowles.Morphogenesis.Lattice;
 
 namespace Rowles.Morphogenesis.Benchmarks;
 
-internal sealed record M3BenchmarkScenario(string Id, ExperimentManifest Manifest, int KernelMcsPerInvocation)
+internal sealed record BenchmarkScenario(string Id, ExperimentManifest Manifest, int KernelMcsPerInvocation)
 {
-    public static M3BenchmarkScenario[] All { get; } = CreateAll();
+    public static BenchmarkScenario[] All { get; } = CreateAll();
 
-    public static M3BenchmarkScenario Interactive512 { get; } = CreateInteractive512();
-
-    public static M3BenchmarkScenario Get(string id) =>
+    public static BenchmarkScenario Get(string id) =>
         All.Single(scenario => scenario.Id.Equals(id, StringComparison.Ordinal));
 
-    private static M3BenchmarkScenario[] CreateAll()
+    private static BenchmarkScenario[] CreateAll()
     {
         string scenarios = Path.Combine(AppContext.BaseDirectory, "Scenarios");
         ExperimentManifest b00 = ExperimentManifest.ReadJson(Path.Combine(scenarios, "E00-single-cell-relaxation.json"));
@@ -40,13 +38,6 @@ internal sealed record M3BenchmarkScenario(string Id, ExperimentManifest Manifes
         ];
     }
 
-    private static M3BenchmarkScenario CreateInteractive512()
-    {
-        ExperimentManifest control = All.Single(scenario => scenario.Id == "B01-e02-control").Manifest;
-        ExperimentManifest manifest = Scale(control, "B05-interactive-512", 512, 1_024, 1, BoundaryMode.Wall);
-        return new M3BenchmarkScenario("B05-interactive-512", manifest, 1);
-    }
-
     private static ExperimentManifest Scale(ExperimentManifest baseline, string id, int gridSize,
         int cellCount, int mcsCount, BoundaryMode boundaryMode)
     {
@@ -62,7 +53,7 @@ internal sealed record M3BenchmarkScenario(string Id, ExperimentManifest Manifes
         return baseline with
         {
             ExperimentId = id,
-            Name = $"M3 benchmark fixture {id}",
+            Name = $"Benchmark fixture {id}",
             GridWidth = gridSize,
             GridHeight = gridSize,
             BoundaryMode = boundaryMode,

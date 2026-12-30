@@ -6,11 +6,10 @@ using Rowles.Morphogenesis.Experiments.Execution;
 using Rowles.Morphogenesis.Experiments.Results;
 using Rowles.Morphogenesis.Lattice;
 using Rowles.Morphogenesis.Measurements;
-using Rowles.Morphogenesis.Measurements.Metrics;
 
 namespace Rowles.Morphogenesis.Optimisation;
 
-/// <summary>Fixed-workload headless adapter for the M2 experiment runner.</summary>
+/// <summary>Fixed-workload headless adapter for the experiment runner.</summary>
 public sealed class MorphogenesisCandidateEvaluator
 {
     public const ulong CampaignSeed = 20260929;
@@ -38,8 +37,8 @@ public sealed class MorphogenesisCandidateEvaluator
     public static ExperimentManifest CreateE02Template() => new()
     {
         SchemaVersion = ExperimentManifest.CurrentSchemaVersion,
-        ExperimentId = "m25-e02",
-        Name = "M2.5 fixed E02 quality-diversity workload",
+        ExperimentId = "qd-e02",
+        Name = "Fixed E02 quality-diversity workload",
         GridWidth = 32,
         GridHeight = 32,
         BoundaryMode = BoundaryMode.Periodic,
@@ -162,7 +161,7 @@ public sealed class MorphogenesisCandidateEvaluator
         ArgumentNullException.ThrowIfNull(candidate);
         if (candidate.Values.Count != 3 || candidate.Values.Any(value => !double.IsFinite(value)) ||
             candidate.Values[0] is < 0 or > 20 || candidate.Values[1] is < 0 or > 30 || candidate.Values[2] is < 0 or > 24)
-            throw new ArgumentOutOfRangeException(nameof(candidate), "Candidate values must have three finite values inside the M2.5 bounds.");
+            throw new ArgumentOutOfRangeException(nameof(candidate), "Candidate values must have three finite values inside the search bounds.");
 
         double[][] contactEnergies = CloneMatrix(template.ContactEnergies);
         contactEnergies[TypeAId][TypeAId] = candidate.Values[0];

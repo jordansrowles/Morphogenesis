@@ -1,7 +1,3 @@
-using Rowles.Morphogenesis.Reference.Dynamics;
-using Rowles.Morphogenesis.Reference.Energy;
-using Rowles.Morphogenesis.Reference.Lattice;
-using Rowles.Morphogenesis.Reference.Model;
 using Rowles.Morphogenesis.Reference.Tests.Fixtures;
 
 namespace Rowles.Morphogenesis.Reference.Tests.Golden;

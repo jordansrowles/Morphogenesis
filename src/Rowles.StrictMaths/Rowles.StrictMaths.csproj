@@ -3,5 +3,9 @@
     <RootNamespace>Rowles.StrictMaths</RootNamespace>
     <AssemblyName>Rowles.StrictMaths</AssemblyName>
     <IsAotCompatible>true</IsAotCompatible>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md;NOTICE" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>

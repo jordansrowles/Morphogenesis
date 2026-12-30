@@ -1,7 +1,6 @@
 using Xunit;
 using Rowles.Morphogenesis.Experiments.Tool.Playback;
 using SharpConsoleUI;
-using SharpConsoleUI.Core;
 using SharpConsoleUI.Drivers;
 
 namespace Rowles.Morphogenesis.Experiments.Tests;

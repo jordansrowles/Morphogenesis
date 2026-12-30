@@ -11,7 +11,7 @@ public sealed class KernelPlanTests
     [InlineData(false, true)]
     [InlineData(true, false)]
     [InlineData(true, true)]
-    public void Resolved_plan_preserves_stencil_order_contact_values_and_enabled_rules(bool wall, bool moore)
+    public void Resolved_plan_preserves_stencil_order_and_contact_values(bool wall, bool moore)
     {
         SimulationConfiguration configuration = new(wall ? BoundaryMode.Wall : BoundaryMode.Periodic,
             LatticeConventions.Canonical with
@@ -25,9 +25,6 @@ public sealed class KernelPlanTests
         Assert.Equal(2, plan.ContactTypeCount);
         Assert.Equal(moore ? 8 : 4, plan.ContactOffsets.Length);
         Assert.Equal(moore ? 8 : 4, plan.PerimeterOffsets.Length);
-        Assert.Equal(BuiltInEnergyTerms.Contact | BuiltInEnergyTerms.Area | BuiltInEnergyTerms.Perimeter, plan.EnergyTerms);
-        Assert.Equal(BuiltInHardConstraints.FinalSite | BuiltInHardConstraints.Connectivity |
-            (wall ? BuiltInHardConstraints.FixedWall : 0), plan.HardConstraints);
         for (int index = 0; index < plan.ContactOffsets.Length; index++)
         {
             StencilGeometry.ContactOffset(configuration.Conventions.ContactCouplingNeighbourhood, index, out int dx, out int dy);

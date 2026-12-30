@@ -21,6 +21,8 @@ The experiment framework resolves versioned manifests, initialises packed cell a
 
 ## Terminal player
 
+![Two terminal panels showing a control tissue with mixed cell types beside a sorted tissue with separated cell types](docs/images/compare.png)
+
 Watch an experiment in the terminal:
 
 ```sh
@@ -52,3 +54,7 @@ dotnet run --project benchmarks/Rowles.Evolution.Benchmarks --configuration Rele
 ```
 
 Seeded serial runs are intended to be reproducible. Replay records capture the initial run inputs, seed, model configuration and executed attempt count so a run can be reconstructed from attempt zero.
+
+## Licence
+
+MIT; see [`LICENSE`](LICENSE). `Rowles.StrictMaths` adapts algorithms from FDLIBM 5.3, whose notice is kept in [`src/Rowles.StrictMaths/NOTICE`](src/Rowles.StrictMaths/NOTICE).

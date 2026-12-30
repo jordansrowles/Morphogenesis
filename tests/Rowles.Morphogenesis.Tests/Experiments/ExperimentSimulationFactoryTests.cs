@@ -1,7 +1,5 @@
 using Rowles.Morphogenesis.Dynamics;
 using Rowles.Morphogenesis.Experiments;
-using Rowles.Morphogenesis.Experiments.Execution;
-using Rowles.Morphogenesis.Experiments.Random;
 using Rowles.Morphogenesis.Initialisation;
 using Rowles.Morphogenesis.Model;
 using Rowles.Morphogenesis.Random;

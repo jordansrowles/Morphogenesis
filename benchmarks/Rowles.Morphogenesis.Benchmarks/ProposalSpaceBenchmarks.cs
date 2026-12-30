@@ -10,14 +10,14 @@ namespace Rowles.Morphogenesis.Benchmarks;
 [InvocationCount(1)]
 public class ProposalSpaceBenchmarks
 {
-    private M3BenchmarkScenario _scenario = null!;
+    private BenchmarkScenario _scenario = null!;
     private SerialSimulation _canonical = null!;
     private EventClockSimulation _border = null!;
     private EventClockSimulation _directed = null!;
 
     [ParamsSource(nameof(ScenarioIds))]
     public string ScenarioId { get; set; } = string.Empty;
-    public IEnumerable<string> ScenarioIds => M3BenchmarkScenario.All.Select(item => item.Id);
+    public IEnumerable<string> ScenarioIds => BenchmarkScenario.All.Select(item => item.Id);
 
     [GlobalSetup(Target = nameof(Canonical))]
     public void WarmCanonicalBody()
@@ -49,7 +49,7 @@ public class ProposalSpaceBenchmarks
     [IterationSetup]
     public void Reset()
     {
-        _scenario = M3BenchmarkScenario.Get(ScenarioId);
+        _scenario = BenchmarkScenario.Get(ScenarioId);
         var manifest = _scenario.Manifest;
         _canonical = new SerialSimulation(PackedAggregateInitialiser.Create(manifest, manifest.BaseSeed).State,
             manifest.BaseSeed, manifest.FluctuationAmplitude);

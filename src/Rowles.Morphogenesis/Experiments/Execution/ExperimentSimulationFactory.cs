@@ -9,12 +9,7 @@ public static class ExperimentSimulationFactory
 {
     public static ExperimentSimulationInstance Create(
         ExperimentManifest manifest,
-        int replicateIndex) => Create(manifest, replicateIndex, mutationSink: null);
-
-    internal static ExperimentSimulationInstance Create(
-        ExperimentManifest manifest,
-        int replicateIndex,
-        ILatticeMutationSink? mutationSink)
+        int replicateIndex)
     {
         ArgumentNullException.ThrowIfNull(manifest);
         manifest.Validate();
@@ -31,8 +26,7 @@ public static class ExperimentSimulationFactory
         SerialSimulation simulation = new(
             initialisation.State,
             new Xoshiro256StarStar(dynamicsSeed),
-            manifest.FluctuationAmplitude,
-            mutationSink);
+            manifest.FluctuationAmplitude);
 
         return new ExperimentSimulationInstance(
             manifest.ExperimentId,

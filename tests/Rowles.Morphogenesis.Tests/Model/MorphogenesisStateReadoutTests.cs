@@ -1,4 +1,3 @@
-using Rowles.Morphogenesis.Energy;
 using Rowles.Morphogenesis.Lattice;
 using Rowles.Morphogenesis.Model;
 using Rowles.Morphogenesis.Tests.Fixtures;

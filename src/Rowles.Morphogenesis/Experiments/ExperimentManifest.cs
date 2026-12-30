@@ -2,7 +2,6 @@ using Rowles.Morphogenesis.Serialisation;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Rowles.Morphogenesis.Lattice;
-using Rowles.Morphogenesis.Model;
 using Rowles.Morphogenesis.Experiments.Configuration;
 using Rowles.StrictMaths;
 

@@ -1,6 +1,4 @@
-using Rowles.Morphogenesis.Reference.Energy;
 using Rowles.Morphogenesis.Reference.Diagnostics;
-using Rowles.Morphogenesis.Reference.Lattice;
 using Rowles.Morphogenesis.Reference.Tests.Fixtures;
 
 namespace Rowles.Morphogenesis.Reference.Tests.Properties;

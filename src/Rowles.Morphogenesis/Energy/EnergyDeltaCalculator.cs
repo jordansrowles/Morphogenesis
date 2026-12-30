@@ -1,5 +1,4 @@
 using Rowles.Morphogenesis.Dynamics;
-using Rowles.Morphogenesis.Lattice;
 using Rowles.Morphogenesis.Model;
 
 namespace Rowles.Morphogenesis.Energy;
