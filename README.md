@@ -31,7 +31,7 @@ The headless runner and canonical experiment pack are documented in [`experiment
 
 ## Terminal player
 
-![Two terminal panels showing a control tissue with mixed cell types beside a sorted tissue with separated cell types](docs/images/compare.png)
+![Two terminal panels playing side by side from the same starting tissue. On the left, one cell type spreads around the other. On the right, the two types mix into a checkerboard.](docs/images/compare.gif)
 
 Watch an experiment in the terminal:
 
@@ -39,10 +39,10 @@ Watch an experiment in the terminal:
 dotnet run --project tools/Rowles.Morphogenesis.Experiments -c Release -- play experiments/canonical/E02-sorting.json
 ```
 
-Put two experiments side by side on the same replicate:
+Put two experiments side by side on the same replicate, as shown above:
 
 ```sh
-dotnet run --project tools/Rowles.Morphogenesis.Experiments -c Release -- compare experiments/canonical/E02-control.json experiments/canonical/E02-sorting.json
+dotnet run --project tools/Rowles.Morphogenesis.Experiments -c Release -- compare experiments/canonical/E03-engulfment.json experiments/canonical/E04-checkerboard.json
 ```
 
 The player re-runs the seeded simulation, so it needs no recording files. See [`experiments/README.md`](experiments/README.md#watching) for the controls.
