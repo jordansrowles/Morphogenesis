@@ -69,14 +69,15 @@
     "replicateCount": 16
   },
   "metadata": {
-    "softwareVersion": "1.0.0.0",
-    "softwareCommit": "4a9c2c6befd7e9510a6c679103614007ccc1b78d",
-    "runtimeVersion": "10.0.3",
-    "sdkVersion": "10.0.103",
+    "softwareVersion": "0.1.0.0",
+    "softwareCommit": "dcde204df5c319001596d726297accea5654a5af",
+    "runtimeVersion": "10.0.14",
+    "sdkVersion": "10.0.403",
     "operatingSystem": "Debian GNU/Linux 13 (trixie)",
     "architecture": "X64",
     "kernelId": "canonical-serial-v1",
-    "sourceTreeState": "clean"
+    "sourceTreeState": "clean",
+    "parallelism": 3
   },
   "random": {
     "algorithm": "xoshiro256** with SplitMix64",
@@ -146,6 +147,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 84
+              },
+              {
+                "typeId": 2,
+                "count": 104
+              }
             ]
           }
         },
@@ -183,6 +194,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 73
+              },
+              {
+                "typeId": 2,
+                "count": 119
               }
             ]
           }
@@ -222,6 +243,16 @@
                 "domainCount": 4,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 83
+              },
+              {
+                "typeId": 2,
+                "count": 117
+              }
             ]
           }
         },
@@ -259,6 +290,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 81
+              },
+              {
+                "typeId": 2,
+                "count": 107
               }
             ]
           }
@@ -298,6 +339,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 96
+              },
+              {
+                "typeId": 2,
+                "count": 78
+              }
             ]
           }
         },
@@ -335,6 +386,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 103
+              },
+              {
+                "typeId": 2,
+                "count": 59
               }
             ]
           }
@@ -374,6 +435,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 96
+              },
+              {
+                "typeId": 2,
+                "count": 72
+              }
             ]
           }
         },
@@ -411,6 +482,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 107
+              },
+              {
+                "typeId": 2,
+                "count": 59
               }
             ]
           }
@@ -450,6 +531,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 105
+              },
+              {
+                "typeId": 2,
+                "count": 65
+              }
             ]
           }
         }
@@ -487,6 +578,16 @@
             "domainCount": 2,
             "largestDomainCellCount": 7
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 105
+          },
+          {
+            "typeId": 2,
+            "count": 65
+          }
         ]
       },
       "snapshots": [],
@@ -495,9 +596,9 @@
       "rejectedAttemptCount": 3926,
       "noOpAttemptCount": 74124,
       "connectivityFallbackCount": 799,
-      "elapsedMilliseconds": 81.9238,
-      "allocatedBytes": 1033504,
-      "measurementMilliseconds": 13.2929
+      "elapsedMilliseconds": 168.352,
+      "allocatedBytes": 184584,
+      "measurementMilliseconds": 32.039372
     },
     {
       "experimentId": "E02-control-v1",
@@ -544,6 +645,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 83
+              },
+              {
+                "typeId": 2,
+                "count": 105
+              }
             ]
           }
         },
@@ -581,6 +692,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 80
+              },
+              {
+                "typeId": 2,
+                "count": 100
               }
             ]
           }
@@ -620,6 +741,16 @@
                 "domainCount": 4,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 65
+              },
+              {
+                "typeId": 2,
+                "count": 119
+              }
             ]
           }
         },
@@ -657,6 +788,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 79
+              },
+              {
+                "typeId": 2,
+                "count": 95
               }
             ]
           }
@@ -696,6 +837,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 68
+              },
+              {
+                "typeId": 2,
+                "count": 108
+              }
             ]
           }
         },
@@ -733,6 +884,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 86
+              },
+              {
+                "typeId": 2,
+                "count": 90
               }
             ]
           }
@@ -772,6 +933,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 78
+              },
+              {
+                "typeId": 2,
+                "count": 94
+              }
             ]
           }
         },
@@ -809,6 +980,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 84
+              },
+              {
+                "typeId": 2,
+                "count": 82
               }
             ]
           }
@@ -848,6 +1029,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 91
+              }
             ]
           }
         }
@@ -885,6 +1076,16 @@
             "domainCount": 3,
             "largestDomainCellCount": 5
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 77
+          },
+          {
+            "typeId": 2,
+            "count": 91
+          }
         ]
       },
       "snapshots": [],
@@ -893,9 +1094,9 @@
       "rejectedAttemptCount": 3976,
       "noOpAttemptCount": 74232,
       "connectivityFallbackCount": 891,
-      "elapsedMilliseconds": 55.0692,
-      "allocatedBytes": 1029008,
-      "measurementMilliseconds": 7.0671
+      "elapsedMilliseconds": 106.7695,
+      "allocatedBytes": 177600,
+      "measurementMilliseconds": 23.78615
     },
     {
       "experimentId": "E02-control-v1",
@@ -942,6 +1143,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 82
+              },
+              {
+                "typeId": 2,
+                "count": 106
+              }
             ]
           }
         },
@@ -979,6 +1190,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 4
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 84
+              },
+              {
+                "typeId": 2,
+                "count": 108
               }
             ]
           }
@@ -1018,6 +1239,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 71
+              },
+              {
+                "typeId": 2,
+                "count": 111
+              }
             ]
           }
         },
@@ -1055,6 +1286,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 69
+              },
+              {
+                "typeId": 2,
+                "count": 113
               }
             ]
           }
@@ -1094,6 +1335,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 78
+              },
+              {
+                "typeId": 2,
+                "count": 92
+              }
             ]
           }
         },
@@ -1131,6 +1382,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 73
+              },
+              {
+                "typeId": 2,
+                "count": 97
               }
             ]
           }
@@ -1170,6 +1431,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 71
+              },
+              {
+                "typeId": 2,
+                "count": 95
+              }
             ]
           }
         },
@@ -1207,6 +1478,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 4
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 57
+              },
+              {
+                "typeId": 2,
+                "count": 99
               }
             ]
           }
@@ -1246,6 +1527,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 61
+              },
+              {
+                "typeId": 2,
+                "count": 111
+              }
             ]
           }
         }
@@ -1283,6 +1574,16 @@
             "domainCount": 3,
             "largestDomainCellCount": 4
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 61
+          },
+          {
+            "typeId": 2,
+            "count": 111
+          }
         ]
       },
       "snapshots": [],
@@ -1291,9 +1592,9 @@
       "rejectedAttemptCount": 3946,
       "noOpAttemptCount": 74098,
       "connectivityFallbackCount": 790,
-      "elapsedMilliseconds": 49.6659,
-      "allocatedBytes": 1028984,
-      "measurementMilliseconds": 1.6138
+      "elapsedMilliseconds": 164.1289,
+      "allocatedBytes": 187712,
+      "measurementMilliseconds": 7.666727
     },
     {
       "experimentId": "E02-control-v1",
@@ -1340,6 +1641,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 117
+              },
+              {
+                "typeId": 2,
+                "count": 71
+              }
             ]
           }
         },
@@ -1377,6 +1688,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 98
+              },
+              {
+                "typeId": 2,
+                "count": 76
               }
             ]
           }
@@ -1416,6 +1737,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 116
+              },
+              {
+                "typeId": 2,
+                "count": 66
+              }
             ]
           }
         },
@@ -1453,6 +1784,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 120
+              },
+              {
+                "typeId": 2,
+                "count": 54
               }
             ]
           }
@@ -1492,6 +1833,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 128
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
             ]
           }
         },
@@ -1529,6 +1880,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 106
+              },
+              {
+                "typeId": 2,
+                "count": 62
               }
             ]
           }
@@ -1568,6 +1929,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 107
+              },
+              {
+                "typeId": 2,
+                "count": 61
+              }
             ]
           }
         },
@@ -1605,6 +1976,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 109
+              },
+              {
+                "typeId": 2,
+                "count": 57
               }
             ]
           }
@@ -1644,6 +2025,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 98
+              },
+              {
+                "typeId": 2,
+                "count": 74
+              }
             ]
           }
         }
@@ -1681,6 +2072,16 @@
             "domainCount": 1,
             "largestDomainCellCount": 8
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 98
+          },
+          {
+            "typeId": 2,
+            "count": 74
+          }
         ]
       },
       "snapshots": [],
@@ -1689,9 +2090,9 @@
       "rejectedAttemptCount": 3831,
       "noOpAttemptCount": 74370,
       "connectivityFallbackCount": 851,
-      "elapsedMilliseconds": 67.7065,
-      "allocatedBytes": 986288,
-      "measurementMilliseconds": 2.6892
+      "elapsedMilliseconds": 69.3263,
+      "allocatedBytes": 186184,
+      "measurementMilliseconds": 1.881634
     },
     {
       "experimentId": "E02-control-v1",
@@ -1738,6 +2139,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 94
+              },
+              {
+                "typeId": 2,
+                "count": 94
+              }
             ]
           }
         },
@@ -1775,6 +2186,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 80
+              },
+              {
+                "typeId": 2,
+                "count": 100
               }
             ]
           }
@@ -1814,6 +2235,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 69
+              },
+              {
+                "typeId": 2,
+                "count": 109
+              }
             ]
           }
         },
@@ -1851,6 +2282,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 54
+              },
+              {
+                "typeId": 2,
+                "count": 112
               }
             ]
           }
@@ -1890,6 +2331,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 65
+              },
+              {
+                "typeId": 2,
+                "count": 111
+              }
             ]
           }
         },
@@ -1927,6 +2378,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 47
+              },
+              {
+                "typeId": 2,
+                "count": 123
               }
             ]
           }
@@ -1966,6 +2427,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 82
+              },
+              {
+                "typeId": 2,
+                "count": 88
+              }
             ]
           }
         },
@@ -2003,6 +2474,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 98
+              },
+              {
+                "typeId": 2,
+                "count": 80
               }
             ]
           }
@@ -2042,6 +2523,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 98
+              },
+              {
+                "typeId": 2,
+                "count": 72
+              }
             ]
           }
         }
@@ -2079,6 +2570,16 @@
             "domainCount": 1,
             "largestDomainCellCount": 8
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 98
+          },
+          {
+            "typeId": 2,
+            "count": 72
+          }
         ]
       },
       "snapshots": [],
@@ -2087,9 +2588,9 @@
       "rejectedAttemptCount": 4072,
       "noOpAttemptCount": 73966,
       "connectivityFallbackCount": 930,
-      "elapsedMilliseconds": 68.1539,
-      "allocatedBytes": 1029040,
-      "measurementMilliseconds": 2.6096
+      "elapsedMilliseconds": 115.5145,
+      "allocatedBytes": 186176,
+      "measurementMilliseconds": 10.644945
     },
     {
       "experimentId": "E02-control-v1",
@@ -2136,6 +2637,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 106
+              },
+              {
+                "typeId": 2,
+                "count": 82
+              }
             ]
           }
         },
@@ -2173,6 +2684,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 103
+              },
+              {
+                "typeId": 2,
+                "count": 81
               }
             ]
           }
@@ -2212,6 +2733,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 103
+              },
+              {
+                "typeId": 2,
+                "count": 79
+              }
             ]
           }
         },
@@ -2249,6 +2780,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 87
+              },
+              {
+                "typeId": 2,
+                "count": 95
               }
             ]
           }
@@ -2288,6 +2829,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 91
+              }
             ]
           }
         },
@@ -2325,6 +2876,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 91
               }
             ]
           }
@@ -2364,6 +2925,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 88
+              },
+              {
+                "typeId": 2,
+                "count": 86
+              }
             ]
           }
         },
@@ -2401,6 +2972,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 97
               }
             ]
           }
@@ -2440,6 +3021,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 80
+              },
+              {
+                "typeId": 2,
+                "count": 92
+              }
             ]
           }
         }
@@ -2477,6 +3068,16 @@
             "domainCount": 1,
             "largestDomainCellCount": 8
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 80
+          },
+          {
+            "typeId": 2,
+            "count": 92
+          }
         ]
       },
       "snapshots": [],
@@ -2485,9 +3086,9 @@
       "rejectedAttemptCount": 4136,
       "noOpAttemptCount": 73926,
       "connectivityFallbackCount": 1006,
-      "elapsedMilliseconds": 63.5112,
-      "allocatedBytes": 1053904,
-      "measurementMilliseconds": 2.6022
+      "elapsedMilliseconds": 117.3795,
+      "allocatedBytes": 197768,
+      "measurementMilliseconds": 2.359334
     },
     {
       "experimentId": "E02-control-v1",
@@ -2534,6 +3135,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 60
+              },
+              {
+                "typeId": 2,
+                "count": 128
+              }
             ]
           }
         },
@@ -2571,6 +3182,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 3
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 72
+              },
+              {
+                "typeId": 2,
+                "count": 122
               }
             ]
           }
@@ -2610,6 +3231,16 @@
                 "domainCount": 4,
                 "largestDomainCellCount": 3
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 74
+              },
+              {
+                "typeId": 2,
+                "count": 104
+              }
             ]
           }
         },
@@ -2647,6 +3278,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 65
+              },
+              {
+                "typeId": 2,
+                "count": 115
               }
             ]
           }
@@ -2686,6 +3327,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 61
+              },
+              {
+                "typeId": 2,
+                "count": 119
+              }
             ]
           }
         },
@@ -2723,6 +3374,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 64
+              },
+              {
+                "typeId": 2,
+                "count": 122
               }
             ]
           }
@@ -2762,6 +3423,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 72
+              },
+              {
+                "typeId": 2,
+                "count": 98
+              }
             ]
           }
         },
@@ -2799,6 +3470,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 60
+              },
+              {
+                "typeId": 2,
+                "count": 102
               }
             ]
           }
@@ -2838,6 +3519,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 70
+              },
+              {
+                "typeId": 2,
+                "count": 106
+              }
             ]
           }
         }
@@ -2875,6 +3566,16 @@
             "domainCount": 2,
             "largestDomainCellCount": 7
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 70
+          },
+          {
+            "typeId": 2,
+            "count": 106
+          }
         ]
       },
       "snapshots": [],
@@ -2883,9 +3584,9 @@
       "rejectedAttemptCount": 4023,
       "noOpAttemptCount": 74040,
       "connectivityFallbackCount": 890,
-      "elapsedMilliseconds": 62.2924,
-      "allocatedBytes": 1025984,
-      "measurementMilliseconds": 2.5277
+      "elapsedMilliseconds": 72.046,
+      "allocatedBytes": 182056,
+      "measurementMilliseconds": 2.015711
     },
     {
       "experimentId": "E02-control-v1",
@@ -2932,6 +3633,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 95
+              },
+              {
+                "typeId": 2,
+                "count": 93
+              }
             ]
           }
         },
@@ -2969,6 +3680,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 100
+              },
+              {
+                "typeId": 2,
+                "count": 80
               }
             ]
           }
@@ -3008,6 +3729,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 126
+              },
+              {
+                "typeId": 2,
+                "count": 58
+              }
             ]
           }
         },
@@ -3045,6 +3776,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 96
+              },
+              {
+                "typeId": 2,
+                "count": 72
               }
             ]
           }
@@ -3084,6 +3825,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 97
+              },
+              {
+                "typeId": 2,
+                "count": 69
+              }
             ]
           }
         },
@@ -3121,6 +3872,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 98
+              },
+              {
+                "typeId": 2,
+                "count": 66
               }
             ]
           }
@@ -3160,6 +3921,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 105
+              },
+              {
+                "typeId": 2,
+                "count": 65
+              }
             ]
           }
         },
@@ -3197,6 +3968,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 93
+              },
+              {
+                "typeId": 2,
+                "count": 67
               }
             ]
           }
@@ -3236,6 +4017,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 75
+              },
+              {
+                "typeId": 2,
+                "count": 91
+              }
             ]
           }
         }
@@ -3273,6 +4064,16 @@
             "domainCount": 2,
             "largestDomainCellCount": 5
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 75
+          },
+          {
+            "typeId": 2,
+            "count": 91
+          }
         ]
       },
       "snapshots": [],
@@ -3281,9 +4082,9 @@
       "rejectedAttemptCount": 3991,
       "noOpAttemptCount": 74184,
       "connectivityFallbackCount": 890,
-      "elapsedMilliseconds": 63.3249,
-      "allocatedBytes": 1036032,
-      "measurementMilliseconds": 2.435
+      "elapsedMilliseconds": 106.9331,
+      "allocatedBytes": 183944,
+      "measurementMilliseconds": 1.882162
     },
     {
       "experimentId": "E02-control-v1",
@@ -3330,6 +4131,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 105
+              },
+              {
+                "typeId": 2,
+                "count": 83
+              }
             ]
           }
         },
@@ -3367,6 +4178,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 104
+              },
+              {
+                "typeId": 2,
+                "count": 80
               }
             ]
           }
@@ -3406,6 +4227,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 93
+              },
+              {
+                "typeId": 2,
+                "count": 87
+              }
             ]
           }
         },
@@ -3443,6 +4274,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 89
+              },
+              {
+                "typeId": 2,
+                "count": 93
               }
             ]
           }
@@ -3482,6 +4323,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 93
+              },
+              {
+                "typeId": 2,
+                "count": 77
+              }
             ]
           }
         },
@@ -3519,6 +4370,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 90
+              },
+              {
+                "typeId": 2,
+                "count": 84
               }
             ]
           }
@@ -3558,6 +4419,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 91
+              },
+              {
+                "typeId": 2,
+                "count": 77
+              }
             ]
           }
         },
@@ -3595,6 +4466,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 94
+              },
+              {
+                "typeId": 2,
+                "count": 66
               }
             ]
           }
@@ -3634,6 +4515,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 99
+              },
+              {
+                "typeId": 2,
+                "count": 71
+              }
             ]
           }
         }
@@ -3671,6 +4562,16 @@
             "domainCount": 3,
             "largestDomainCellCount": 6
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 99
+          },
+          {
+            "typeId": 2,
+            "count": 71
+          }
         ]
       },
       "snapshots": [],
@@ -3679,9 +4580,9 @@
       "rejectedAttemptCount": 3899,
       "noOpAttemptCount": 74248,
       "connectivityFallbackCount": 788,
-      "elapsedMilliseconds": 37.6788,
-      "allocatedBytes": 1028984,
-      "measurementMilliseconds": 5.892
+      "elapsedMilliseconds": 125.1167,
+      "allocatedBytes": 184272,
+      "measurementMilliseconds": 1.885963
     },
     {
       "experimentId": "E02-control-v1",
@@ -3728,6 +4629,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 59
+              },
+              {
+                "typeId": 2,
+                "count": 129
+              }
             ]
           }
         },
@@ -3765,6 +4676,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 66
+              },
+              {
+                "typeId": 2,
+                "count": 112
               }
             ]
           }
@@ -3804,6 +4725,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 63
+              },
+              {
+                "typeId": 2,
+                "count": 99
+              }
             ]
           }
         },
@@ -3841,6 +4772,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 69
+              },
+              {
+                "typeId": 2,
+                "count": 95
               }
             ]
           }
@@ -3880,6 +4821,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 72
+              },
+              {
+                "typeId": 2,
+                "count": 96
+              }
             ]
           }
         },
@@ -3917,6 +4868,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 87
+              },
+              {
+                "typeId": 2,
+                "count": 77
               }
             ]
           }
@@ -3956,6 +4917,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 90
+              },
+              {
+                "typeId": 2,
+                "count": 78
+              }
             ]
           }
         },
@@ -3993,6 +4964,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 89
               }
             ]
           }
@@ -4032,6 +5013,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 93
+              }
             ]
           }
         }
@@ -4069,6 +5060,16 @@
             "domainCount": 1,
             "largestDomainCellCount": 8
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 77
+          },
+          {
+            "typeId": 2,
+            "count": 93
+          }
         ]
       },
       "snapshots": [],
@@ -4077,9 +5078,9 @@
       "rejectedAttemptCount": 3805,
       "noOpAttemptCount": 74376,
       "connectivityFallbackCount": 858,
-      "elapsedMilliseconds": 23.72,
-      "allocatedBytes": 1033328,
-      "measurementMilliseconds": 7.4486
+      "elapsedMilliseconds": 140.6448,
+      "allocatedBytes": 188152,
+      "measurementMilliseconds": 1.986706
     },
     {
       "experimentId": "E02-control-v1",
@@ -4126,6 +5127,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 106
+              },
+              {
+                "typeId": 2,
+                "count": 82
+              }
             ]
           }
         },
@@ -4163,6 +5174,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 107
+              },
+              {
+                "typeId": 2,
+                "count": 87
               }
             ]
           }
@@ -4202,6 +5223,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 85
+              },
+              {
+                "typeId": 2,
+                "count": 101
+              }
             ]
           }
         },
@@ -4239,6 +5270,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 76
+              },
+              {
+                "typeId": 2,
+                "count": 92
               }
             ]
           }
@@ -4278,6 +5319,16 @@
                 "domainCount": 4,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 76
+              },
+              {
+                "typeId": 2,
+                "count": 96
+              }
             ]
           }
         },
@@ -4315,6 +5366,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 87
+              },
+              {
+                "typeId": 2,
+                "count": 91
               }
             ]
           }
@@ -4354,6 +5415,16 @@
                 "domainCount": 4,
                 "largestDomainCellCount": 3
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 100
+              },
+              {
+                "typeId": 2,
+                "count": 72
+              }
             ]
           }
         },
@@ -4391,6 +5462,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 112
+              },
+              {
+                "typeId": 2,
+                "count": 58
               }
             ]
           }
@@ -4430,6 +5511,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 86
+              },
+              {
+                "typeId": 2,
+                "count": 78
+              }
             ]
           }
         }
@@ -4467,6 +5558,16 @@
             "domainCount": 3,
             "largestDomainCellCount": 6
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 86
+          },
+          {
+            "typeId": 2,
+            "count": 78
+          }
         ]
       },
       "snapshots": [],
@@ -4475,9 +5576,9 @@
       "rejectedAttemptCount": 4047,
       "noOpAttemptCount": 74148,
       "connectivityFallbackCount": 862,
-      "elapsedMilliseconds": 17.2345,
-      "allocatedBytes": 1020600,
-      "measurementMilliseconds": 0.8205
+      "elapsedMilliseconds": 104.8235,
+      "allocatedBytes": 175168,
+      "measurementMilliseconds": 2.111237
     },
     {
       "experimentId": "E02-control-v1",
@@ -4524,6 +5625,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 94
+              },
+              {
+                "typeId": 2,
+                "count": 94
+              }
             ]
           }
         },
@@ -4561,6 +5672,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 92
+              },
+              {
+                "typeId": 2,
+                "count": 100
               }
             ]
           }
@@ -4600,6 +5721,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 80
+              },
+              {
+                "typeId": 2,
+                "count": 100
+              }
             ]
           }
         },
@@ -4637,6 +5768,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 74
+              },
+              {
+                "typeId": 2,
+                "count": 94
               }
             ]
           }
@@ -4676,6 +5817,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 72
+              },
+              {
+                "typeId": 2,
+                "count": 100
+              }
             ]
           }
         },
@@ -4713,6 +5864,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 51
+              },
+              {
+                "typeId": 2,
+                "count": 119
               }
             ]
           }
@@ -4752,6 +5913,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 109
+              }
             ]
           }
         },
@@ -4789,6 +5960,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 108
               }
             ]
           }
@@ -4828,6 +6009,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 78
+              },
+              {
+                "typeId": 2,
+                "count": 100
+              }
             ]
           }
         }
@@ -4865,6 +6056,16 @@
             "domainCount": 2,
             "largestDomainCellCount": 7
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 78
+          },
+          {
+            "typeId": 2,
+            "count": 100
+          }
         ]
       },
       "snapshots": [],
@@ -4873,9 +6074,9 @@
       "rejectedAttemptCount": 3961,
       "noOpAttemptCount": 74242,
       "connectivityFallbackCount": 850,
-      "elapsedMilliseconds": 12.546,
-      "allocatedBytes": 1039520,
-      "measurementMilliseconds": 0.829
+      "elapsedMilliseconds": 65.187,
+      "allocatedBytes": 192832,
+      "measurementMilliseconds": 1.898426
     },
     {
       "experimentId": "E02-control-v1",
@@ -4922,6 +6123,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 105
+              },
+              {
+                "typeId": 2,
+                "count": 83
+              }
             ]
           }
         },
@@ -4959,6 +6170,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 104
+              },
+              {
+                "typeId": 2,
+                "count": 86
               }
             ]
           }
@@ -4998,6 +6219,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 97
+              },
+              {
+                "typeId": 2,
+                "count": 85
+              }
             ]
           }
         },
@@ -5035,6 +6266,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 5
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 85
+              },
+              {
+                "typeId": 2,
+                "count": 83
               }
             ]
           }
@@ -5074,6 +6315,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 73
+              },
+              {
+                "typeId": 2,
+                "count": 101
+              }
             ]
           }
         },
@@ -5111,6 +6362,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 70
+              },
+              {
+                "typeId": 2,
+                "count": 104
               }
             ]
           }
@@ -5150,6 +6411,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 5
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 63
+              },
+              {
+                "typeId": 2,
+                "count": 101
+              }
             ]
           }
         },
@@ -5187,6 +6458,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 103
               }
             ]
           }
@@ -5226,6 +6507,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 84
+              },
+              {
+                "typeId": 2,
+                "count": 80
+              }
             ]
           }
         }
@@ -5263,6 +6554,16 @@
             "domainCount": 1,
             "largestDomainCellCount": 8
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 84
+          },
+          {
+            "typeId": 2,
+            "count": 80
+          }
         ]
       },
       "snapshots": [],
@@ -5271,9 +6572,9 @@
       "rejectedAttemptCount": 3914,
       "noOpAttemptCount": 74153,
       "connectivityFallbackCount": 824,
-      "elapsedMilliseconds": 12.7571,
-      "allocatedBytes": 1039496,
-      "measurementMilliseconds": 0.8453
+      "elapsedMilliseconds": 104.0362,
+      "allocatedBytes": 190928,
+      "measurementMilliseconds": 1.981644
     },
     {
       "experimentId": "E02-control-v1",
@@ -5320,6 +6621,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 71
+              },
+              {
+                "typeId": 2,
+                "count": 117
+              }
             ]
           }
         },
@@ -5357,6 +6668,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 73
+              },
+              {
+                "typeId": 2,
+                "count": 113
               }
             ]
           }
@@ -5396,6 +6717,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 58
+              },
+              {
+                "typeId": 2,
+                "count": 134
+              }
             ]
           }
         },
@@ -5433,6 +6764,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 54
+              },
+              {
+                "typeId": 2,
+                "count": 112
               }
             ]
           }
@@ -5472,6 +6813,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 48
+              },
+              {
+                "typeId": 2,
+                "count": 120
+              }
             ]
           }
         },
@@ -5509,6 +6860,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 65
+              },
+              {
+                "typeId": 2,
+                "count": 97
               }
             ]
           }
@@ -5548,6 +6909,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 61
+              },
+              {
+                "typeId": 2,
+                "count": 111
+              }
             ]
           }
         },
@@ -5585,6 +6956,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 4
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 61
+              },
+              {
+                "typeId": 2,
+                "count": 107
               }
             ]
           }
@@ -5624,6 +7005,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 69
+              },
+              {
+                "typeId": 2,
+                "count": 103
+              }
             ]
           }
         }
@@ -5661,6 +7052,16 @@
             "domainCount": 3,
             "largestDomainCellCount": 4
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 69
+          },
+          {
+            "typeId": 2,
+            "count": 103
+          }
         ]
       },
       "snapshots": [],
@@ -5669,9 +7070,9 @@
       "rejectedAttemptCount": 3987,
       "noOpAttemptCount": 74155,
       "connectivityFallbackCount": 958,
-      "elapsedMilliseconds": 13.1581,
-      "allocatedBytes": 1033176,
-      "measurementMilliseconds": 0.8374
+      "elapsedMilliseconds": 66.9503,
+      "allocatedBytes": 190736,
+      "measurementMilliseconds": 6.48015
     },
     {
       "experimentId": "E02-control-v1",
@@ -5718,6 +7119,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 95
+              },
+              {
+                "typeId": 2,
+                "count": 93
+              }
             ]
           }
         },
@@ -5755,6 +7166,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 108
+              },
+              {
+                "typeId": 2,
+                "count": 78
               }
             ]
           }
@@ -5794,6 +7215,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 110
+              },
+              {
+                "typeId": 2,
+                "count": 82
+              }
             ]
           }
         },
@@ -5831,6 +7262,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 107
+              },
+              {
+                "typeId": 2,
+                "count": 77
               }
             ]
           }
@@ -5870,6 +7311,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 98
+              },
+              {
+                "typeId": 2,
+                "count": 70
+              }
             ]
           }
         },
@@ -5907,6 +7358,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 103
+              },
+              {
+                "typeId": 2,
+                "count": 75
               }
             ]
           }
@@ -5946,6 +7407,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 110
+              },
+              {
+                "typeId": 2,
+                "count": 58
+              }
             ]
           }
         },
@@ -5983,6 +7454,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 109
+              },
+              {
+                "typeId": 2,
+                "count": 59
               }
             ]
           }
@@ -6022,6 +7503,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 4
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 104
+              },
+              {
+                "typeId": 2,
+                "count": 66
+              }
             ]
           }
         }
@@ -6059,6 +7550,16 @@
             "domainCount": 3,
             "largestDomainCellCount": 4
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 104
+          },
+          {
+            "typeId": 2,
+            "count": 66
+          }
         ]
       },
       "snapshots": [],
@@ -6067,9 +7568,9 @@
       "rejectedAttemptCount": 4013,
       "noOpAttemptCount": 74148,
       "connectivityFallbackCount": 921,
-      "elapsedMilliseconds": 12.4409,
-      "allocatedBytes": 1028808,
-      "measurementMilliseconds": 0.7972
+      "elapsedMilliseconds": 59.4757,
+      "allocatedBytes": 184512,
+      "measurementMilliseconds": 2.168203
     },
     {
       "experimentId": "E02-control-v1",
@@ -6116,6 +7617,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 83
+              },
+              {
+                "typeId": 2,
+                "count": 105
+              }
             ]
           }
         },
@@ -6153,6 +7664,16 @@
                 "typeId": 2,
                 "domainCount": 4,
                 "largestDomainCellCount": 4
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 70
+              },
+              {
+                "typeId": 2,
+                "count": 112
               }
             ]
           }
@@ -6192,6 +7713,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 105
+              }
             ]
           }
         },
@@ -6229,6 +7760,16 @@
                 "typeId": 2,
                 "domainCount": 3,
                 "largestDomainCellCount": 6
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 83
+              },
+              {
+                "typeId": 2,
+                "count": 91
               }
             ]
           }
@@ -6268,6 +7809,16 @@
                 "domainCount": 3,
                 "largestDomainCellCount": 6
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 78
+              },
+              {
+                "typeId": 2,
+                "count": 90
+              }
             ]
           }
         },
@@ -6305,6 +7856,16 @@
                 "typeId": 2,
                 "domainCount": 2,
                 "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 101
               }
             ]
           }
@@ -6344,6 +7905,16 @@
                 "domainCount": 2,
                 "largestDomainCellCount": 7
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 77
+              },
+              {
+                "typeId": 2,
+                "count": 97
+              }
             ]
           }
         },
@@ -6381,6 +7952,16 @@
                 "typeId": 2,
                 "domainCount": 1,
                 "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 73
+              },
+              {
+                "typeId": 2,
+                "count": 99
               }
             ]
           }
@@ -6420,6 +8001,16 @@
                 "domainCount": 1,
                 "largestDomainCellCount": 8
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 80
+              },
+              {
+                "typeId": 2,
+                "count": 84
+              }
             ]
           }
         }
@@ -6457,6 +8048,16 @@
             "domainCount": 1,
             "largestDomainCellCount": 8
           }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 80
+          },
+          {
+            "typeId": 2,
+            "count": 84
+          }
         ]
       },
       "snapshots": [],
@@ -6465,9 +8066,9 @@
       "rejectedAttemptCount": 4019,
       "noOpAttemptCount": 74145,
       "connectivityFallbackCount": 807,
-      "elapsedMilliseconds": 12.8375,
-      "allocatedBytes": 1031464,
-      "measurementMilliseconds": 0.8443
+      "elapsedMilliseconds": 65.5635,
+      "allocatedBytes": 182200,
+      "measurementMilliseconds": 3.295743
     }
   ],
   "summary": {
@@ -6580,6 +8181,22 @@
         "minimum": 23,
         "maximum": 100
       },
+      "medium-interface-count.type-1": {
+        "count": 16,
+        "mean": 83.8125,
+        "median": 80,
+        "sampleStandardDeviation": 13.312744520446062,
+        "minimum": 61,
+        "maximum": 105
+      },
+      "medium-interface-fraction.type-1": {
+        "count": 16,
+        "mean": 0.4938959044422849,
+        "median": 0.47646057855927393,
+        "sampleStandardDeviation": 0.08032824845836124,
+        "minimum": 0.3546511627906977,
+        "maximum": 0.6176470588235294
+      },
       "type-domain-count.type-1": {
         "count": 16,
         "mean": 2.1875,
@@ -6596,6 +8213,22 @@
         "minimum": 35,
         "maximum": 101
       },
+      "medium-interface-count.type-2": {
+        "count": 16,
+        "mean": 86.0625,
+        "median": 87.5,
+        "sampleStandardDeviation": 14.502729628130929,
+        "minimum": 65,
+        "maximum": 111
+      },
+      "medium-interface-fraction.type-2": {
+        "count": 16,
+        "mean": 0.5061040955577151,
+        "median": 0.5235394214407261,
+        "sampleStandardDeviation": 0.08032824845836124,
+        "minimum": 0.38235294117647056,
+        "maximum": 0.6453488372093024
+      },
       "type-domain-count.type-2": {
         "count": 16,
         "mean": 2,
@@ -6606,6 +8239,6 @@
       }
     }
   },
-  "elapsedMilliseconds": 655.9417,
-  "allocatedBytes": 16510920
+  "elapsedMilliseconds": 612.226,
+  "allocatedBytes": 3022976
 }

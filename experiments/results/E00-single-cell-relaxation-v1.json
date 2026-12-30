@@ -69,14 +69,15 @@
     "replicateCount": 1
   },
   "metadata": {
-    "softwareVersion": "1.0.0.0",
-    "softwareCommit": "4a9c2c6befd7e9510a6c679103614007ccc1b78d",
-    "runtimeVersion": "10.0.3",
-    "sdkVersion": "10.0.103",
+    "softwareVersion": "0.1.0.0",
+    "softwareCommit": "dcde204df5c319001596d726297accea5654a5af",
+    "runtimeVersion": "10.0.14",
+    "sdkVersion": "10.0.403",
     "operatingSystem": "Debian GNU/Linux 13 (trixie)",
     "architecture": "X64",
     "kernelId": "canonical-serial-v1",
-    "sourceTreeState": "clean"
+    "sourceTreeState": "clean",
+    "parallelism": 1
   },
   "random": {
     "algorithm": "xoshiro256** with SplitMix64",
@@ -131,6 +132,16 @@
                 "domainCount": 0,
                 "largestDomainCellCount": 0
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 0
+              }
             ]
           }
         },
@@ -168,6 +179,16 @@
                 "typeId": 2,
                 "domainCount": 0,
                 "largestDomainCellCount": 0
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 32
+              },
+              {
+                "typeId": 2,
+                "count": 0
               }
             ]
           }
@@ -207,6 +228,16 @@
                 "domainCount": 0,
                 "largestDomainCellCount": 0
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 38
+              },
+              {
+                "typeId": 2,
+                "count": 0
+              }
             ]
           }
         },
@@ -244,6 +275,16 @@
                 "typeId": 2,
                 "domainCount": 0,
                 "largestDomainCellCount": 0
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 36
+              },
+              {
+                "typeId": 2,
+                "count": 0
               }
             ]
           }
@@ -283,6 +324,16 @@
                 "domainCount": 0,
                 "largestDomainCellCount": 0
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 34
+              },
+              {
+                "typeId": 2,
+                "count": 0
+              }
             ]
           }
         },
@@ -320,6 +371,16 @@
                 "typeId": 2,
                 "domainCount": 0,
                 "largestDomainCellCount": 0
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 34
+              },
+              {
+                "typeId": 2,
+                "count": 0
               }
             ]
           }
@@ -359,6 +420,16 @@
                 "domainCount": 0,
                 "largestDomainCellCount": 0
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 36
+              },
+              {
+                "typeId": 2,
+                "count": 0
+              }
             ]
           }
         },
@@ -396,6 +467,16 @@
                 "typeId": 2,
                 "domainCount": 0,
                 "largestDomainCellCount": 0
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 36
+              },
+              {
+                "typeId": 2,
+                "count": 0
               }
             ]
           }
@@ -435,6 +516,16 @@
                 "domainCount": 0,
                 "largestDomainCellCount": 0
               }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 32
+              },
+              {
+                "typeId": 2,
+                "count": 0
+              }
             ]
           }
         }
@@ -471,6 +562,16 @@
             "typeId": 2,
             "domainCount": 0,
             "largestDomainCellCount": 0
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 32
+          },
+          {
+            "typeId": 2,
+            "count": 0
           }
         ]
       },
@@ -2681,9 +2782,9 @@
       "rejectedAttemptCount": 189,
       "noOpAttemptCount": 15698,
       "connectivityFallbackCount": 2,
-      "elapsedMilliseconds": 46.9692,
-      "allocatedBytes": 68776,
-      "measurementMilliseconds": 14.8891
+      "elapsedMilliseconds": 58.0056,
+      "allocatedBytes": 78192,
+      "measurementMilliseconds": 15.833665
     }
   ],
   "summary": {
@@ -2796,6 +2897,22 @@
         "minimum": 0,
         "maximum": 0
       },
+      "medium-interface-count.type-1": {
+        "count": 1,
+        "mean": 32,
+        "median": 32,
+        "sampleStandardDeviation": 0,
+        "minimum": 32,
+        "maximum": 32
+      },
+      "medium-interface-fraction.type-1": {
+        "count": 1,
+        "mean": 1,
+        "median": 1,
+        "sampleStandardDeviation": 0,
+        "minimum": 1,
+        "maximum": 1
+      },
       "type-domain-count.type-1": {
         "count": 1,
         "mean": 1,
@@ -2805,6 +2922,22 @@
         "maximum": 1
       },
       "homotypic-interface-count.type-2": {
+        "count": 1,
+        "mean": 0,
+        "median": 0,
+        "sampleStandardDeviation": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "medium-interface-count.type-2": {
+        "count": 1,
+        "mean": 0,
+        "median": 0,
+        "sampleStandardDeviation": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "medium-interface-fraction.type-2": {
         "count": 1,
         "mean": 0,
         "median": 0,
@@ -2822,6 +2955,6 @@
       }
     }
   },
-  "elapsedMilliseconds": 48.8095,
-  "allocatedBytes": 68776
+  "elapsedMilliseconds": 59.8482,
+  "allocatedBytes": 124648
 }

@@ -12,6 +12,7 @@ public sealed class TrajectoryTests
     [InlineData("E00-single-cell-relaxation", 0)]
     [InlineData("E02-control", 3)]
     [InlineData("E02-sorting", 3)]
+    [InlineData("E03-engulfment", 1)]
     public void EveryFrameMatchesTheHeadlessRun(string name, int replicateIndex)
     {
         ExperimentManifest manifest = TestManifests.Read(name);

@@ -1,19 +1,19 @@
 # Canonical experiment run record
 
-The eight adjacent result files contain the resolved manifests, deterministic seed provenance, raw replicate measurements, enabled snapshots and summaries recomputed from the raw data. The archives were generated sequentially from the clean source revision below and contain 89 successful replicates in total: one for E00, 24 for E01 and 64 for E02.
+The eleven adjacent result files contain the resolved manifests, deterministic seed provenance, raw replicate measurements, enabled snapshots and summaries recomputed from the raw data. The archives were generated from the clean source revision below and contain 137 successful replicates in total: one for E00, 24 for E01, 64 for E02, 32 for E03 and 16 for E04.
 
 ## Source and run environment
 
-- Source commit: `4a9c2c6befd7e9510a6c679103614007ccc1b78d`; source tree state: `clean`.
-- .NET SDK: `10.0.103`; .NET runtime: `10.0.3`; production assembly: `1.0.0.0`.
+- Source commit: `dcde204df5c319001596d726297accea5654a5af`; source tree state: `clean`.
+- .NET SDK: `10.0.403`; .NET runtime: `10.0.14`; production assembly: `1.0.0.0`.
 - Host: Debian GNU/Linux 13 (trixie), Linux X64.
-- Execution: `canonical-serial-v1`; replicate execution is sequential.
+- Execution: `canonical-serial-v1`, with up to three replicates at a time. The number does not affect results.
 - PRNG: `xoshiro256** with SplitMix64`. SplitMix64 expands each seed into the four xoshiro state words.
 - Experiment seed policy: `splitmix64-domain-v1`.
 
 The seed policy derives replicate seed `r` as `Mix(baseSeed + 0x9E3779B97F4A7C15 × (replicateIndex + 1))`, with unchecked 64-bit arithmetic and the SplitMix64 finaliser. It derives separate initialisation and dynamics seeds as `Mix(r XOR domainTag)`, using the fixed `INITIAL1` and `DYNAMIC1` tags. If those two derived values collide, the low bit of the dynamics seed is toggled. Each result records the base seed, replicate seeds, both derived seeds and the exact random algorithm.
 
-E00 uses base seed `1000`. Every E01 and E02 manifest uses base seed `20260929`. The result reader recomputes replicate seeds, derived seeds and every aggregate statistic from raw replicate data. The archive tests also require clean source provenance, a common source commit, successful replicates, correct measurement and snapshot schedules, valid snapshots, and identical initial tissues for matched E02 conditions.
+E00 uses base seed `1000`. Every other manifest uses base seed `20260929`. The result reader recomputes replicate seeds, derived seeds and every aggregate statistic from raw replicate data. The archive tests also require clean source provenance, a common source commit, successful replicates, correct measurement and snapshot schedules, valid snapshots, and identical initial tissues for matched conditions.
 
 ## Canonical cases and parameters
 
@@ -29,6 +29,11 @@ All experiments use periodic boundaries, von Neumann copy proposals, Moore conta
 | E02 sorting | 16 cells; higher A-B contact | 32×32 | 80 | 16 | 12 | 20260929 |
 | E02 control perturbation | 20 cells; equal cell-cell contacts | 36×36 | 80 | 16 | 12 | 20260929 |
 | E02 sorting perturbation | 20 cells; higher A-B contact | 36×36 | 80 | 16 | 12 | 20260929 |
+| E03 control | 60 cells, round tissue; equal cell-cell contacts | 56×56 | 600 | 16 | 12 | 20260929 |
+| E03 engulfment | 60 cells, round tissue; medium contact cheaper for A | 56×56 | 600 | 16 | 12 | 20260929 |
+| E04 checkerboard | 60 cells, round tissue; unlike contacts cheapest | 56×56 | 600 | 16 | 12 | 20260929 |
+
+E03 and E04 use the same mechanics as E02 and start from irregular cells in a disc. Their contact matrices, ordered medium/A/B, are `[[0,10,10],[10,4,4],[10,4,4]]` for the control, `[[0,4,16],[4,4,10],[16,10,4]]` for engulfment and `[[0,10,10],[10,16,2],[10,2,16]]` for the checkerboard. They measure every 100 MCS.
 
 The packed initialiser places equal numbers of type-A and type-B cells in E01 and E02. All cells have target area 16. In E02 the control contact matrix, ordered medium/A/B, is `[[0,10,10],[10,2,2],[10,2,2]]`; the sorting matrix changes only the symmetric A-B and B-A terms to 20. Matched control and sorting replicates use the same initialisation seed, dynamics seed, initial cell occupancy and type assignment. Only the contact-energy matrix differs within each matched pair.
 
@@ -54,44 +59,22 @@ The supporting anti-dispersal gate requires the sorting median total homotypic i
 
 The E01 accepted-attempt fraction rises with fluctuation amplitude. Its heterotypic fraction is not monotone, so these results do not support a monotone sorting claim for E01. E00 preserved its one cell through 40 MCS; final area was 9 lattice sites and configured perimeter was 32. E00 is a mechanics and runner smoke case, not a biological calibration.
 
-## Bounded comparison with Artistoo
+E03 and E04 were compared with the E03 control on the same 16 starting tissues:
 
-The comparison is to the official Artistoo cell-sorting explorable, its CPM tutorial and the published Artistoo paper. The paper records version 1.0.0 and describes a cell-sorting run with 50 cells of each type on a 200×200 grid, seeded within a circle of radius 67 and run for 2,000 MCS. The official repository package manifest reports version 1.2.0 when checked on 2026-10-01. The live explorable does not publish a pinned software revision or a complete machine-readable parameter manifest.
+| Case | Unlike-cell contact fraction: mean | Range | Type A share of medium contacts: mean | Range | Mean number of type B domains |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E03 control | 0.52635 | 0.44291–0.58530 | 0.47851 | 0.30636–0.62202 | 3.69 |
+| E03 engulfment | 0.21699 | 0.19300–0.27862 | 0.99283 | 0.96445–1.00000 | 1.06 |
+| E04 checkerboard | 0.92714 | 0.91853–0.93810 | 0.50231 | 0.42442–0.56667 | 5.88 |
 
-| Comparison item | This experiment | Artistoo source | Limit |
-| --- | --- | --- | --- |
-| Population and grid | 16 cells on 32×32; perturbation uses 20 on 36×36. | Published run uses 50 cells of each type on 200×200, seeded within radius 67. | Population, density and initial geometry differ. |
-| Neighbourhood | Von Neumann copy proposal; Moore contact, perimeter and measurement; von Neumann connectivity. | CPM tutorial uses Moore proposal targets and contact coupling. | Proposal and connectivity rules differ. |
-| Boundary | Periodic on both axes. | The manual documents periodic `torus` boundaries as the default; the explorable does not expose a pinned run configuration. | The default aligns, but the exact explorable setting is unconfirmed. |
-| Energies | Control uses equal A-A, B-B and A-B contacts; sorting raises A-B from 2 to 20. Both include perimeter mechanics. | The explorable describes `J(A,A), J(B,B) < J(A,B)` and suggests background contacts of 8 with unlike-type contact raised to 12. | The direction matches; full energy settings and perimeter mechanics do not. |
-| Dynamics and metric | Canonical serial kernel; 1,024 or 1,296 attempted copies per MCS; heterotypic interface fraction. | Tutorial uses one attempt per grid pixel per MCS, Moore proposals and Metropolis acceptance. The explorable reports visible same-type patches rather than this normalized interface statistic. | The result supports a qualitative direction only, not a trajectory or numeric comparison. |
+At the start, type A held 0.493 of the medium contacts on average and the unlike-cell contact fraction was 0.513. Under the engulfment contacts, type A ended up on nearly all of the outer surface in every replicate. Under the checkerboard contacts, unlike contacts dominated in every replicate. Neither range overlaps the control. The reduced regression repeats both checks with 150 MCS and eight replicates.
 
-Artistoo describes same-type patches when unlike-type contacts are raised. The reduced regression and both full populations show lower heterotypic interface fractions in the sorting regime, consistent with that qualitative behaviour. No direct numerical comparison is claimed because the starting tissues, Hamiltonian, proposal schedule and metric differ. A like-for-like comparison would require pinning an Artistoo revision and matching its initial states, energy terms, update schedule and measurement definition.
+## Comparison with Artistoo
 
-Sources: [Artistoo paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8143789/), [official cell-sorting explorable](https://artistoo.net/explorables/Explorable-CellSorting.html), [CPM tutorial](https://artistoo.net/explorables/Explorable-CPM.html), [simulation configuration manual](https://artistoo.net/manual/simulationConfig.html), and [official package manifest](https://raw.githubusercontent.com/ingewortel/artistoo/master/package.json).
+E02 has been compared numerically with Artistoo from identical starting tissues. With the same rules, the two programs agree within sampling error. See [`../comparison/README.md`](../comparison/README.md).
 
-## Performance observations
+## Limits
 
-These are single sequential archive runs on the host listed above. They are observations, not benchmark claims. Rates use lattice-site copy attempts (`width × height × MCS × replicates`) divided by ensemble wall time. Timing and allocation values vary with host load and runtime state. Connectivity fallbacks are counted, but fallback time is not instrumented.
+Timings and allocations in the files depend on the host and its load. They are not benchmarks.
 
-| Ensemble | Grid | Replicates × MCS | Wall time | Attempts/s | MCS/s | Measurement time | Allocated bytes | Bytes/attempt | Connectivity fallbacks |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| E02 control | 32×32 | 16 × 80 | 655.94 ms | 1,998,226 | 1,951 | 53.15 ms | 16,510,920 | 12.60 | 13,915 |
-| E02 sorting | 32×32 | 16 × 80 | 659.60 ms | 1,987,136 | 1,941 | 54.83 ms | 16,689,288 | 12.73 | 13,746 |
-| E02 control perturbation | 36×36 | 16 × 80 | 727.60 ms | 2,279,921 | 1,759 | 48.59 ms | 25,467,000 | 15.35 | 17,837 |
-| E02 sorting perturbation | 36×36 | 16 × 80 | 508.25 ms | 3,263,884 | 2,518 | 40.67 ms | 25,702,936 | 15.49 | 17,248 |
-
-## Validation and interpretation limits
-
-The five-project Release build completed with zero warnings and zero errors using `dotnet build Rowles.Morphogenesis.slnx --no-restore --configuration Release --disable-build-servers -m:1 -p:MSBuildEnableWorkloadResolver=false`.
-
-Local Linux validation passed:
-
-- Ordinary solution tests: 173 passed (85 reference and 88 production).
-- Scientific regression: 2 passed.
-- Canonical archive tests: 2 passed, including validation of all eight result files.
-- Complete solution suite: 175 passed, zero failed, zero skipped (85 reference and 90 production).
-
-The hosted workflow checks the complete solution on `ubuntu-latest` and `windows-latest`, and runs the reduced scientific regression on `ubuntu-latest`. Check the archive evidence commit's GitHub Actions status for those hosted results. Each result file records the same clean source revision; adding the result files and this run record changes the repository afterward, as expected.
-
-One MCS is an update unit, not physical time. Fluctuation amplitude is not physical temperature. Contact energies are model parameters, not measured molecular adhesion forces. The E02 conclusion is limited to these manifests, seeds, mechanics and measurement definitions. Artistoo's unpublished deployed revision, full interactive parameter set and replicate samples prevent a direct numeric comparison.
+One MCS is an update unit, not physical time. Fluctuation amplitude is not physical temperature. Contact energies are model parameters, not measured molecular adhesion forces. The conclusions are limited to these manifests, seeds, mechanics and measurement definitions.

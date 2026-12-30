@@ -1,0 +1,6708 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "experimentId": "E04-checkerboard-v1",
+    "name": "E04 - Unlike cells mix in a checkerboard",
+    "gridWidth": 56,
+    "gridHeight": 56,
+    "boundaryMode": "periodic",
+    "copyNeighbourhood": "vonNeumann",
+    "contactCouplingNeighbourhood": "moore",
+    "perimeterNeighbourhood": "moore",
+    "connectivityAdjacency": "vonNeumann",
+    "kernel": "canonicalSerial",
+    "baseSeed": 20260929,
+    "mcsCount": 600,
+    "initialiser": {
+      "kind": "roundAggregate",
+      "cellCount": 60,
+      "approximateTargetCellArea": 16,
+      "typeAId": 1,
+      "typeBId": 2,
+      "typeAProportion": 0.5
+    },
+    "cellTypes": [
+      {
+        "typeId": 0,
+        "name": "Medium"
+      },
+      {
+        "typeId": 1,
+        "name": "A"
+      },
+      {
+        "typeId": 2,
+        "name": "B"
+      }
+    ],
+    "contactEnergies": [
+      [
+        0,
+        10,
+        10
+      ],
+      [
+        10,
+        16,
+        2
+      ],
+      [
+        10,
+        2,
+        16
+      ]
+    ],
+    "mechanics": {
+      "targetArea": 16,
+      "areaStiffness": 1,
+      "targetPerimeter": 44,
+      "perimeterStiffness": 0.1
+    },
+    "fluctuationAmplitude": 12,
+    "measurements": {
+      "everyMcs": 100,
+      "includeMcsZero": true,
+      "interfaceNeighbourhood": "moore",
+      "snapshotEveryMcs": 0,
+      "validateInvariantsEveryMcs": 100
+    },
+    "replicateCount": 16
+  },
+  "metadata": {
+    "softwareVersion": "0.1.0.0",
+    "softwareCommit": "dcde204df5c319001596d726297accea5654a5af",
+    "runtimeVersion": "10.0.14",
+    "sdkVersion": "10.0.403",
+    "operatingSystem": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "kernelId": "canonical-serial-v1",
+    "sourceTreeState": "clean",
+    "parallelism": 3
+  },
+  "random": {
+    "algorithm": "xoshiro256** with SplitMix64",
+    "seedDerivationScheme": "splitmix64-domain-v1"
+  },
+  "replicateSeeds": [
+    15267974642435657023,
+    3239407024170548425,
+    6207888555675935795,
+    5343431526590614606,
+    9705518060883425430,
+    1936088202981723013,
+    3842174079154639961,
+    834967504038104287,
+    403377707549332599,
+    13373361724678078678,
+    12274315271238340758,
+    15910028833661729277,
+    10184681558246390782,
+    7387050279123122092,
+    14942041207446750542,
+    6765155472627912580
+  ],
+  "replicates": [
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0001",
+      "replicateIndex": 0,
+      "seed": 15267974642435657023,
+      "initialisationSeed": 9675761032794072788,
+      "dynamicsSeed": 12341966911850518118,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 563,
+            "totalCellCellInterfaceCount": 1184,
+            "heterotypicInterfaceFraction": 0.47550675675675674,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 306
+              },
+              {
+                "typeId": 2,
+                "count": 315
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 3,
+            "maximumCellArea": 28,
+            "meanCellPerimeter": 45.13333333333333,
+            "minimumCellPerimeter": 20,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 15
+              },
+              {
+                "typeId": 2,
+                "domainCount": 2,
+                "largestDomainCellCount": 17
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 169
+              },
+              {
+                "typeId": 2,
+                "count": 171
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1184,
+            "totalCellCellInterfaceCount": 1278,
+            "heterotypicInterfaceFraction": 0.9264475743348983,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 48
+              },
+              {
+                "typeId": 2,
+                "count": 46
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.416666666666666,
+            "minimumCellArea": 7,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 48.166666666666664,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 23
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 17
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 170
+              },
+              {
+                "typeId": 2,
+                "count": 164
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1104,
+            "totalCellCellInterfaceCount": 1209,
+            "heterotypicInterfaceFraction": 0.913151364764268,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 46
+              },
+              {
+                "typeId": 2,
+                "count": 59
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.583333333333334,
+            "minimumCellArea": 6,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 45.96666666666667,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 178
+              },
+              {
+                "typeId": 2,
+                "count": 162
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1155,
+            "totalCellCellInterfaceCount": 1253,
+            "heterotypicInterfaceFraction": 0.9217877094972067,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 51
+              },
+              {
+                "typeId": 2,
+                "count": 47
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.383333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.43333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 23
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 153
+              },
+              {
+                "typeId": 2,
+                "count": 187
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1228,
+            "totalCellCellInterfaceCount": 1309,
+            "heterotypicInterfaceFraction": 0.9381207028265852,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 37
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.866666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 49.666666666666664,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 24
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 18
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 180
+              },
+              {
+                "typeId": 2,
+                "count": 182
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1151,
+            "totalCellCellInterfaceCount": 1243,
+            "heterotypicInterfaceFraction": 0.9259855189058729,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 42
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.466666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.166666666666664,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 27
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 169
+              },
+              {
+                "typeId": 2,
+                "count": 175
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1191,
+            "totalCellCellInterfaceCount": 1289,
+            "heterotypicInterfaceFraction": 0.9239720713731575,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.533333333333333,
+            "minimumCellArea": 10,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.46666666666667,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 22
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 187
+              },
+              {
+                "typeId": 2,
+                "count": 143
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1191,
+        "totalCellCellInterfaceCount": 1289,
+        "heterotypicInterfaceFraction": 0.9239720713731575,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 44
+          },
+          {
+            "typeId": 2,
+            "count": 54
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.533333333333333,
+        "minimumCellArea": 10,
+        "maximumCellArea": 19,
+        "meanCellPerimeter": 48.46666666666667,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 62,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 6,
+            "largestDomainCellCount": 22
+          },
+          {
+            "typeId": 2,
+            "domainCount": 4,
+            "largestDomainCellCount": 26
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 187
+          },
+          {
+            "typeId": 2,
+            "count": 143
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 83129,
+      "rejectedAttemptCount": 121277,
+      "noOpAttemptCount": 1677194,
+      "connectivityFallbackCount": 29554,
+      "elapsedMilliseconds": 867.4927,
+      "allocatedBytes": 877520,
+      "measurementMilliseconds": 18.341702
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0002",
+      "replicateIndex": 1,
+      "seed": 3239407024170548425,
+      "initialisationSeed": 1423931837138143082,
+      "dynamicsSeed": 13872639396067398325,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 660,
+            "totalCellCellInterfaceCount": 1183,
+            "heterotypicInterfaceFraction": 0.5579036348267118,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 253
+              },
+              {
+                "typeId": 2,
+                "count": 270
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 28,
+            "meanCellPerimeter": 45.1,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 14
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 170
+              },
+              {
+                "typeId": 2,
+                "count": 170
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1154,
+            "totalCellCellInterfaceCount": 1260,
+            "heterotypicInterfaceFraction": 0.9158730158730158,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 63
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.216666666666667,
+            "minimumCellArea": 10,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.833333333333336,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 10,
+                "largestDomainCellCount": 7
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 194
+              },
+              {
+                "typeId": 2,
+                "count": 156
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1147,
+            "totalCellCellInterfaceCount": 1250,
+            "heterotypicInterfaceFraction": 0.9176,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 59
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.1,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.13333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 12
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 169
+              },
+              {
+                "typeId": 2,
+                "count": 159
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1196,
+            "totalCellCellInterfaceCount": 1285,
+            "heterotypicInterfaceFraction": 0.930739299610895,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 51
+              },
+              {
+                "typeId": 2,
+                "count": 38
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.9,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.53333333333333,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 10
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 180
+              },
+              {
+                "typeId": 2,
+                "count": 162
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1196,
+            "totalCellCellInterfaceCount": 1284,
+            "heterotypicInterfaceFraction": 0.9314641744548287,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 34
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.283333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.36666666666667,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 12,
+                "largestDomainCellCount": 6
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 184
+              },
+              {
+                "typeId": 2,
+                "count": 150
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1144,
+            "totalCellCellInterfaceCount": 1239,
+            "heterotypicInterfaceFraction": 0.9233252623083131,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 56
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.95,
+            "minimumCellArea": 8,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.2,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 16
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 206
+              },
+              {
+                "typeId": 2,
+                "count": 148
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1165,
+            "totalCellCellInterfaceCount": 1268,
+            "heterotypicInterfaceFraction": 0.918769716088328,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 60
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.3,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.93333333333333,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 12
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 161
+              },
+              {
+                "typeId": 2,
+                "count": 179
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1165,
+        "totalCellCellInterfaceCount": 1268,
+        "heterotypicInterfaceFraction": 0.918769716088328,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 43
+          },
+          {
+            "typeId": 2,
+            "count": 60
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.3,
+        "minimumCellArea": 9,
+        "maximumCellArea": 18,
+        "meanCellPerimeter": 47.93333333333333,
+        "minimumCellPerimeter": 36,
+        "maximumCellPerimeter": 62,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 9,
+            "largestDomainCellCount": 12
+          },
+          {
+            "typeId": 2,
+            "domainCount": 6,
+            "largestDomainCellCount": 24
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 161
+          },
+          {
+            "typeId": 2,
+            "count": 179
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 83218,
+      "rejectedAttemptCount": 121025,
+      "noOpAttemptCount": 1677357,
+      "connectivityFallbackCount": 29089,
+      "elapsedMilliseconds": 838.9281,
+      "allocatedBytes": 877600,
+      "measurementMilliseconds": 16.594638
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0003",
+      "replicateIndex": 2,
+      "seed": 6207888555675935795,
+      "initialisationSeed": 15752636069123159023,
+      "dynamicsSeed": 11564373661395922057,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 596,
+            "totalCellCellInterfaceCount": 1170,
+            "heterotypicInterfaceFraction": 0.5094017094017094,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 297
+              },
+              {
+                "typeId": 2,
+                "count": 277
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 1,
+            "maximumCellArea": 30,
+            "meanCellPerimeter": 44.666666666666664,
+            "minimumCellPerimeter": 8,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 22
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 16
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 138
+              },
+              {
+                "typeId": 2,
+                "count": 202
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1159,
+            "totalCellCellInterfaceCount": 1248,
+            "heterotypicInterfaceFraction": 0.9286858974358975,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 52
+              },
+              {
+                "typeId": 2,
+                "count": 37
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.266666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.56666666666667,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              },
+              {
+                "typeId": 2,
+                "domainCount": 10,
+                "largestDomainCellCount": 14
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 171
+              },
+              {
+                "typeId": 2,
+                "count": 187
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1159,
+            "totalCellCellInterfaceCount": 1253,
+            "heterotypicInterfaceFraction": 0.9249800478850758,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 57
+              },
+              {
+                "typeId": 2,
+                "count": 37
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.083333333333334,
+            "minimumCellArea": 7,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.4,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 10,
+                "largestDomainCellCount": 16
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 159
+              },
+              {
+                "typeId": 2,
+                "count": 179
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1166,
+            "totalCellCellInterfaceCount": 1254,
+            "heterotypicInterfaceFraction": 0.9298245614035088,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 49
+              },
+              {
+                "typeId": 2,
+                "count": 39
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.216666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.46666666666667,
+            "minimumCellPerimeter": 40,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 12
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 146
+              },
+              {
+                "typeId": 2,
+                "count": 194
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1191,
+            "totalCellCellInterfaceCount": 1280,
+            "heterotypicInterfaceFraction": 0.93046875,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 40
+              },
+              {
+                "typeId": 2,
+                "count": 49
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.283333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.2,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 18
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 181
+              },
+              {
+                "typeId": 2,
+                "count": 151
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1179,
+            "totalCellCellInterfaceCount": 1271,
+            "heterotypicInterfaceFraction": 0.9276160503540519,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 46
+              },
+              {
+                "typeId": 2,
+                "count": 46
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.833333333333334,
+            "minimumCellArea": 10,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 48.233333333333334,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 16
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 19
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 171
+              },
+              {
+                "typeId": 2,
+                "count": 181
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1165,
+            "totalCellCellInterfaceCount": 1256,
+            "heterotypicInterfaceFraction": 0.927547770700637,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 41
+              },
+              {
+                "typeId": 2,
+                "count": 50
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.316666666666666,
+            "minimumCellArea": 7,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.56666666666667,
+            "minimumCellPerimeter": 30,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 17
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 167
+              },
+              {
+                "typeId": 2,
+                "count": 175
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1165,
+        "totalCellCellInterfaceCount": 1256,
+        "heterotypicInterfaceFraction": 0.927547770700637,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 41
+          },
+          {
+            "typeId": 2,
+            "count": 50
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.316666666666666,
+        "minimumCellArea": 7,
+        "maximumCellArea": 19,
+        "meanCellPerimeter": 47.56666666666667,
+        "minimumCellPerimeter": 30,
+        "maximumCellPerimeter": 62,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 7,
+            "largestDomainCellCount": 17
+          },
+          {
+            "typeId": 2,
+            "domainCount": 3,
+            "largestDomainCellCount": 28
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 167
+          },
+          {
+            "typeId": 2,
+            "count": 175
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82843,
+      "rejectedAttemptCount": 120967,
+      "noOpAttemptCount": 1677790,
+      "connectivityFallbackCount": 28819,
+      "elapsedMilliseconds": 862.1873,
+      "allocatedBytes": 875776,
+      "measurementMilliseconds": 29.835901
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0004",
+      "replicateIndex": 3,
+      "seed": 5343431526590614606,
+      "initialisationSeed": 1406554235712514776,
+      "dynamicsSeed": 3912245160575091436,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 594,
+            "totalCellCellInterfaceCount": 1189,
+            "heterotypicInterfaceFraction": 0.49957947855340623,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 276
+              },
+              {
+                "typeId": 2,
+                "count": 319
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 6,
+            "maximumCellArea": 26,
+            "meanCellPerimeter": 45.3,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 2,
+                "largestDomainCellCount": 28
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 198
+              },
+              {
+                "typeId": 2,
+                "count": 142
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1156,
+            "totalCellCellInterfaceCount": 1251,
+            "heterotypicInterfaceFraction": 0.9240607513988809,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 36
+              },
+              {
+                "typeId": 2,
+                "count": 59
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.616666666666667,
+            "minimumCellArea": 7,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.53333333333333,
+            "minimumCellPerimeter": 30,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 13
+              },
+              {
+                "typeId": 2,
+                "domainCount": 2,
+                "largestDomainCellCount": 29
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 230
+              },
+              {
+                "typeId": 2,
+                "count": 120
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1175,
+            "totalCellCellInterfaceCount": 1268,
+            "heterotypicInterfaceFraction": 0.9266561514195584,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 48
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.316666666666666,
+            "minimumCellArea": 9,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.9,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 175
+              },
+              {
+                "typeId": 2,
+                "count": 163
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1193,
+            "totalCellCellInterfaceCount": 1277,
+            "heterotypicInterfaceFraction": 0.9342208300704777,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.3,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.266666666666666,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 16
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 159
+              },
+              {
+                "typeId": 2,
+                "count": 183
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1178,
+            "totalCellCellInterfaceCount": 1270,
+            "heterotypicInterfaceFraction": 0.9275590551181102,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 51
+              },
+              {
+                "typeId": 2,
+                "count": 41
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.166666666666666,
+            "minimumCellArea": 9,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.86666666666667,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 9,
+                "largestDomainCellCount": 18
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 174
+              },
+              {
+                "typeId": 2,
+                "count": 158
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1186,
+            "totalCellCellInterfaceCount": 1281,
+            "heterotypicInterfaceFraction": 0.9258391881342701,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 51
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.866666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.333333333333336,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 2,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 172
+              },
+              {
+                "typeId": 2,
+                "count": 166
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1172,
+            "totalCellCellInterfaceCount": 1260,
+            "heterotypicInterfaceFraction": 0.9301587301587302,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 48
+              },
+              {
+                "typeId": 2,
+                "count": 40
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.433333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.766666666666666,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 16
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 166
+              },
+              {
+                "typeId": 2,
+                "count": 180
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1172,
+        "totalCellCellInterfaceCount": 1260,
+        "heterotypicInterfaceFraction": 0.9301587301587302,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 48
+          },
+          {
+            "typeId": 2,
+            "count": 40
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.433333333333334,
+        "minimumCellArea": 9,
+        "maximumCellArea": 18,
+        "meanCellPerimeter": 47.766666666666666,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 58,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 6,
+            "largestDomainCellCount": 16
+          },
+          {
+            "typeId": 2,
+            "domainCount": 7,
+            "largestDomainCellCount": 23
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 166
+          },
+          {
+            "typeId": 2,
+            "count": 180
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82854,
+      "rejectedAttemptCount": 121009,
+      "noOpAttemptCount": 1677737,
+      "connectivityFallbackCount": 29407,
+      "elapsedMilliseconds": 534.4615,
+      "allocatedBytes": 878392,
+      "measurementMilliseconds": 2.161729
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0005",
+      "replicateIndex": 4,
+      "seed": 9705518060883425430,
+      "initialisationSeed": 1367973888897597411,
+      "dynamicsSeed": 15714314688728225582,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 713,
+            "totalCellCellInterfaceCount": 1157,
+            "heterotypicInterfaceFraction": 0.6162489196197062,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 257
+              },
+              {
+                "typeId": 2,
+                "count": 187
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 28,
+            "meanCellPerimeter": 44.233333333333334,
+            "minimumCellPerimeter": 26,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 2,
+                "largestDomainCellCount": 29
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 17
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 117
+              },
+              {
+                "typeId": 2,
+                "count": 223
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1135,
+            "totalCellCellInterfaceCount": 1235,
+            "heterotypicInterfaceFraction": 0.9190283400809717,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 57
+              },
+              {
+                "typeId": 2,
+                "count": 43
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.283333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.93333333333333,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 2,
+                "largestDomainCellCount": 29
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 15
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 171
+              },
+              {
+                "typeId": 2,
+                "count": 175
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1128,
+            "totalCellCellInterfaceCount": 1212,
+            "heterotypicInterfaceFraction": 0.9306930693069307,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 35
+              },
+              {
+                "typeId": 2,
+                "count": 49
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.9,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.13333333333333,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 14
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 20
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 180
+              },
+              {
+                "typeId": 2,
+                "count": 164
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1164,
+            "totalCellCellInterfaceCount": 1265,
+            "heterotypicInterfaceFraction": 0.9201581027667984,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 46
+              },
+              {
+                "typeId": 2,
+                "count": 55
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.433333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 21,
+            "meanCellPerimeter": 47.93333333333333,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 23
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 196
+              },
+              {
+                "typeId": 2,
+                "count": 150
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1172,
+            "totalCellCellInterfaceCount": 1267,
+            "heterotypicInterfaceFraction": 0.9250197316495659,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 59
+              },
+              {
+                "typeId": 2,
+                "count": 36
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.3,
+            "minimumCellArea": 10,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.93333333333333,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 9
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 164
+              },
+              {
+                "typeId": 2,
+                "count": 178
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1155,
+            "totalCellCellInterfaceCount": 1256,
+            "heterotypicInterfaceFraction": 0.9195859872611465,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 54
+              },
+              {
+                "typeId": 2,
+                "count": 47
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.466666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.63333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 177
+              },
+              {
+                "typeId": 2,
+                "count": 169
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1211,
+            "totalCellCellInterfaceCount": 1297,
+            "heterotypicInterfaceFraction": 0.9336931380107941,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 35
+              },
+              {
+                "typeId": 2,
+                "count": 51
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.716666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 49.06666666666667,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 18
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 189
+              },
+              {
+                "typeId": 2,
+                "count": 161
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1211,
+        "totalCellCellInterfaceCount": 1297,
+        "heterotypicInterfaceFraction": 0.9336931380107941,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 35
+          },
+          {
+            "typeId": 2,
+            "count": 51
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.716666666666667,
+        "minimumCellArea": 9,
+        "maximumCellArea": 17,
+        "meanCellPerimeter": 49.06666666666667,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 62,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 8,
+            "largestDomainCellCount": 18
+          },
+          {
+            "typeId": 2,
+            "domainCount": 3,
+            "largestDomainCellCount": 28
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 189
+          },
+          {
+            "typeId": 2,
+            "count": 161
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82648,
+      "rejectedAttemptCount": 120564,
+      "noOpAttemptCount": 1678388,
+      "connectivityFallbackCount": 28355,
+      "elapsedMilliseconds": 307.4413,
+      "allocatedBytes": 847544,
+      "measurementMilliseconds": 3.720547
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0006",
+      "replicateIndex": 5,
+      "seed": 1936088202981723013,
+      "initialisationSeed": 18239957083966385551,
+      "dynamicsSeed": 10309905480786746766,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 643,
+            "totalCellCellInterfaceCount": 1162,
+            "heterotypicInterfaceFraction": 0.5533562822719449,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 250
+              },
+              {
+                "typeId": 2,
+                "count": 269
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 3,
+            "maximumCellArea": 28,
+            "meanCellPerimeter": 44.4,
+            "minimumCellPerimeter": 18,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 21
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 209
+              },
+              {
+                "typeId": 2,
+                "count": 131
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1140,
+            "totalCellCellInterfaceCount": 1258,
+            "heterotypicInterfaceFraction": 0.9062003179650239,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 58
+              },
+              {
+                "typeId": 2,
+                "count": 60
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.483333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.833333333333336,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 15
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 170
+              },
+              {
+                "typeId": 2,
+                "count": 184
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1189,
+            "totalCellCellInterfaceCount": 1279,
+            "heterotypicInterfaceFraction": 0.9296325254104769,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 45
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.433333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.3,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 22
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 22
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 187
+              },
+              {
+                "typeId": 2,
+                "count": 153
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1180,
+            "totalCellCellInterfaceCount": 1271,
+            "heterotypicInterfaceFraction": 0.9284028324154209,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 52
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.066666666666666,
+            "minimumCellArea": 8,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 48.1,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 14
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 152
+              },
+              {
+                "typeId": 2,
+                "count": 192
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1185,
+            "totalCellCellInterfaceCount": 1271,
+            "heterotypicInterfaceFraction": 0.932336742722266,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 47
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.616666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.166666666666664,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 17
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 179
+              },
+              {
+                "typeId": 2,
+                "count": 169
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1173,
+            "totalCellCellInterfaceCount": 1273,
+            "heterotypicInterfaceFraction": 0.9214454045561665,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 69
+              },
+              {
+                "typeId": 2,
+                "count": 31
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.516666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 48.36666666666667,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 27
+              },
+              {
+                "typeId": 2,
+                "domainCount": 12,
+                "largestDomainCellCount": 8
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 161
+              },
+              {
+                "typeId": 2,
+                "count": 195
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1204,
+            "totalCellCellInterfaceCount": 1286,
+            "heterotypicInterfaceFraction": 0.9362363919129082,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 32
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.5,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.6,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              },
+              {
+                "typeId": 2,
+                "domainCount": 9,
+                "largestDomainCellCount": 19
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 146
+              },
+              {
+                "typeId": 2,
+                "count": 198
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1204,
+        "totalCellCellInterfaceCount": 1286,
+        "heterotypicInterfaceFraction": 0.9362363919129082,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 50
+          },
+          {
+            "typeId": 2,
+            "count": 32
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.5,
+        "minimumCellArea": 8,
+        "maximumCellArea": 19,
+        "meanCellPerimeter": 48.6,
+        "minimumCellPerimeter": 34,
+        "maximumCellPerimeter": 60,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 3,
+            "largestDomainCellCount": 28
+          },
+          {
+            "typeId": 2,
+            "domainCount": 9,
+            "largestDomainCellCount": 19
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 146
+          },
+          {
+            "typeId": 2,
+            "count": 198
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82658,
+      "rejectedAttemptCount": 121197,
+      "noOpAttemptCount": 1677745,
+      "connectivityFallbackCount": 29043,
+      "elapsedMilliseconds": 400.5005,
+      "allocatedBytes": 875832,
+      "measurementMilliseconds": 31.603421
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0007",
+      "replicateIndex": 6,
+      "seed": 3842174079154639961,
+      "initialisationSeed": 16062094560677522100,
+      "dynamicsSeed": 1645699622131335451,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 615,
+            "totalCellCellInterfaceCount": 1169,
+            "heterotypicInterfaceFraction": 0.5260906757912746,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 317
+              },
+              {
+                "typeId": 2,
+                "count": 237
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 4,
+            "maximumCellArea": 30,
+            "meanCellPerimeter": 44.63333333333333,
+            "minimumCellPerimeter": 22,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 27
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 12
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 125
+              },
+              {
+                "typeId": 2,
+                "count": 215
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1118,
+            "totalCellCellInterfaceCount": 1221,
+            "heterotypicInterfaceFraction": 0.9156429156429157,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 63
+              },
+              {
+                "typeId": 2,
+                "count": 40
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.933333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.56666666666667,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 11,
+                "largestDomainCellCount": 14
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 144
+              },
+              {
+                "typeId": 2,
+                "count": 208
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1142,
+            "totalCellCellInterfaceCount": 1243,
+            "heterotypicInterfaceFraction": 0.918744971842317,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 61
+              },
+              {
+                "typeId": 2,
+                "count": 40
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.9,
+            "minimumCellArea": 5,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.1,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 13
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 150
+              },
+              {
+                "typeId": 2,
+                "count": 190
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1133,
+            "totalCellCellInterfaceCount": 1223,
+            "heterotypicInterfaceFraction": 0.9264104660670482,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 58
+              },
+              {
+                "typeId": 2,
+                "count": 32
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.4,
+            "minimumCellArea": 5,
+            "maximumCellArea": 21,
+            "meanCellPerimeter": 46.53333333333333,
+            "minimumCellPerimeter": 30,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 21
+              },
+              {
+                "typeId": 2,
+                "domainCount": 9,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 181
+              },
+              {
+                "typeId": 2,
+                "count": 165
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1127,
+            "totalCellCellInterfaceCount": 1239,
+            "heterotypicInterfaceFraction": 0.9096045197740112,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 45
+              },
+              {
+                "typeId": 2,
+                "count": 67
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.9,
+            "minimumCellArea": 9,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.2,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 16
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 18
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 185
+              },
+              {
+                "typeId": 2,
+                "count": 169
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1154,
+            "totalCellCellInterfaceCount": 1239,
+            "heterotypicInterfaceFraction": 0.9313962873284907,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 42
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.233333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.03333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 24
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 176
+              },
+              {
+                "typeId": 2,
+                "count": 168
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1189,
+            "totalCellCellInterfaceCount": 1284,
+            "heterotypicInterfaceFraction": 0.92601246105919,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 41
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.533333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.3,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 14
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 173
+              },
+              {
+                "typeId": 2,
+                "count": 157
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1189,
+        "totalCellCellInterfaceCount": 1284,
+        "heterotypicInterfaceFraction": 0.92601246105919,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 41
+          },
+          {
+            "typeId": 2,
+            "count": 54
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.533333333333333,
+        "minimumCellArea": 9,
+        "maximumCellArea": 19,
+        "meanCellPerimeter": 48.3,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 66,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 8,
+            "largestDomainCellCount": 14
+          },
+          {
+            "typeId": 2,
+            "domainCount": 7,
+            "largestDomainCellCount": 24
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 173
+          },
+          {
+            "typeId": 2,
+            "count": 157
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82101,
+      "rejectedAttemptCount": 121655,
+      "noOpAttemptCount": 1677844,
+      "connectivityFallbackCount": 28997,
+      "elapsedMilliseconds": 309.4974,
+      "allocatedBytes": 877072,
+      "measurementMilliseconds": 1.903415
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0008",
+      "replicateIndex": 7,
+      "seed": 834967504038104287,
+      "initialisationSeed": 2986858356474044404,
+      "dynamicsSeed": 560549049059042136,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 612,
+            "totalCellCellInterfaceCount": 1172,
+            "heterotypicInterfaceFraction": 0.5221843003412969,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 279
+              },
+              {
+                "typeId": 2,
+                "count": 281
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 7,
+            "maximumCellArea": 27,
+            "meanCellPerimeter": 44.733333333333334,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 17
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 148
+              },
+              {
+                "typeId": 2,
+                "count": 192
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1172,
+            "totalCellCellInterfaceCount": 1272,
+            "heterotypicInterfaceFraction": 0.9213836477987422,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 52
+              },
+              {
+                "typeId": 2,
+                "count": 48
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.3,
+            "minimumCellArea": 7,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.96666666666667,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 22
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 13
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 150
+              },
+              {
+                "typeId": 2,
+                "count": 184
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1171,
+            "totalCellCellInterfaceCount": 1268,
+            "heterotypicInterfaceFraction": 0.9235015772870663,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 53
+              },
+              {
+                "typeId": 2,
+                "count": 44
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.333333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.96666666666667,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 16
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 161
+              },
+              {
+                "typeId": 2,
+                "count": 181
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1136,
+            "totalCellCellInterfaceCount": 1243,
+            "heterotypicInterfaceFraction": 0.913917940466613,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 57
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.233333333333333,
+            "minimumCellArea": 7,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.166666666666664,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 170
+              },
+              {
+                "typeId": 2,
+                "count": 174
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1175,
+            "totalCellCellInterfaceCount": 1272,
+            "heterotypicInterfaceFraction": 0.9237421383647799,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 58
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.183333333333334,
+            "minimumCellArea": 5,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.93333333333333,
+            "minimumCellPerimeter": 30,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 22
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 169
+              },
+              {
+                "typeId": 2,
+                "count": 163
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1141,
+            "totalCellCellInterfaceCount": 1231,
+            "heterotypicInterfaceFraction": 0.9268887083671812,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 41
+              },
+              {
+                "typeId": 2,
+                "count": 49
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.066666666666666,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.8,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 21
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 179
+              },
+              {
+                "typeId": 2,
+                "count": 167
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1142,
+            "totalCellCellInterfaceCount": 1234,
+            "heterotypicInterfaceFraction": 0.9254457050243112,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 37
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.016666666666667,
+            "minimumCellArea": 7,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.53333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 2,
+                "largestDomainCellCount": 29
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 17
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 168
+              },
+              {
+                "typeId": 2,
+                "count": 156
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1142,
+        "totalCellCellInterfaceCount": 1234,
+        "heterotypicInterfaceFraction": 0.9254457050243112,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 55
+          },
+          {
+            "typeId": 2,
+            "count": 37
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.016666666666667,
+        "minimumCellArea": 7,
+        "maximumCellArea": 19,
+        "meanCellPerimeter": 46.53333333333333,
+        "minimumCellPerimeter": 34,
+        "maximumCellPerimeter": 56,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 2,
+            "largestDomainCellCount": 29
+          },
+          {
+            "typeId": 2,
+            "domainCount": 8,
+            "largestDomainCellCount": 17
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 168
+          },
+          {
+            "typeId": 2,
+            "count": 156
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82457,
+      "rejectedAttemptCount": 121148,
+      "noOpAttemptCount": 1677995,
+      "connectivityFallbackCount": 29462,
+      "elapsedMilliseconds": 270.8665,
+      "allocatedBytes": 876320,
+      "measurementMilliseconds": 1.871507
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0009",
+      "replicateIndex": 8,
+      "seed": 403377707549332599,
+      "initialisationSeed": 11183715703750931130,
+      "dynamicsSeed": 6042267048585269761,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 616,
+            "totalCellCellInterfaceCount": 1175,
+            "heterotypicInterfaceFraction": 0.5242553191489362,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 291
+              },
+              {
+                "typeId": 2,
+                "count": 268
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 29,
+            "meanCellPerimeter": 44.833333333333336,
+            "minimumCellPerimeter": 24,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 13
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 148
+              },
+              {
+                "typeId": 2,
+                "count": 192
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1150,
+            "totalCellCellInterfaceCount": 1237,
+            "heterotypicInterfaceFraction": 0.9296685529506872,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 44
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.816666666666666,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.9,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 68,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 14
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 170
+              },
+              {
+                "typeId": 2,
+                "count": 170
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1168,
+            "totalCellCellInterfaceCount": 1261,
+            "heterotypicInterfaceFraction": 0.9262490087232356,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 53
+              },
+              {
+                "typeId": 2,
+                "count": 40
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.683333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.766666666666666,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 7
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 178
+              },
+              {
+                "typeId": 2,
+                "count": 166
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1158,
+            "totalCellCellInterfaceCount": 1259,
+            "heterotypicInterfaceFraction": 0.9197776012708498,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 58
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.683333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.86666666666667,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 18
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 168
+              },
+              {
+                "typeId": 2,
+                "count": 186
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1171,
+            "totalCellCellInterfaceCount": 1266,
+            "heterotypicInterfaceFraction": 0.9249605055292259,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 41
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.133333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.666666666666664,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 11,
+                "largestDomainCellCount": 8
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 145
+              },
+              {
+                "typeId": 2,
+                "count": 183
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1130,
+            "totalCellCellInterfaceCount": 1219,
+            "heterotypicInterfaceFraction": 0.9269893355209188,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 46
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.866666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.06666666666667,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 23
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 154
+              },
+              {
+                "typeId": 2,
+                "count": 172
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1129,
+            "totalCellCellInterfaceCount": 1216,
+            "heterotypicInterfaceFraction": 0.928453947368421,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 42
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.233333333333333,
+            "minimumCellArea": 10,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.233333333333334,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 16
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 169
+              },
+              {
+                "typeId": 2,
+                "count": 173
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1129,
+        "totalCellCellInterfaceCount": 1216,
+        "heterotypicInterfaceFraction": 0.928453947368421,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 42
+          },
+          {
+            "typeId": 2,
+            "count": 45
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.233333333333333,
+        "minimumCellArea": 10,
+        "maximumCellArea": 18,
+        "meanCellPerimeter": 46.233333333333334,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 62,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 9,
+            "largestDomainCellCount": 19
+          },
+          {
+            "typeId": 2,
+            "domainCount": 6,
+            "largestDomainCellCount": 16
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 169
+          },
+          {
+            "typeId": 2,
+            "count": 173
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82146,
+      "rejectedAttemptCount": 121297,
+      "noOpAttemptCount": 1678157,
+      "connectivityFallbackCount": 29788,
+      "elapsedMilliseconds": 444.0884,
+      "allocatedBytes": 850640,
+      "measurementMilliseconds": 1.992408
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0010",
+      "replicateIndex": 9,
+      "seed": 13373361724678078678,
+      "initialisationSeed": 10113006167673148475,
+      "dynamicsSeed": 12432908949570722281,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 562,
+            "totalCellCellInterfaceCount": 1159,
+            "heterotypicInterfaceFraction": 0.48490077653149266,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 315
+              },
+              {
+                "typeId": 2,
+                "count": 282
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 31,
+            "meanCellPerimeter": 44.3,
+            "minimumCellPerimeter": 24,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 172
+              },
+              {
+                "typeId": 2,
+                "count": 168
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1125,
+            "totalCellCellInterfaceCount": 1243,
+            "heterotypicInterfaceFraction": 0.9050683829444891,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 67
+              },
+              {
+                "typeId": 2,
+                "count": 51
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.033333333333333,
+            "minimumCellArea": 7,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.233333333333334,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 70,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 2,
+                "largestDomainCellCount": 29
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 16
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 165
+              },
+              {
+                "typeId": 2,
+                "count": 183
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1147,
+            "totalCellCellInterfaceCount": 1245,
+            "heterotypicInterfaceFraction": 0.921285140562249,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 51
+              },
+              {
+                "typeId": 2,
+                "count": 47
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.233333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.266666666666666,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 13
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 187
+              },
+              {
+                "typeId": 2,
+                "count": 159
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1147,
+            "totalCellCellInterfaceCount": 1238,
+            "heterotypicInterfaceFraction": 0.9264943457189014,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 40
+              },
+              {
+                "typeId": 2,
+                "count": 51
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.183333333333334,
+            "minimumCellArea": 6,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 46.96666666666667,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 68,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 9,
+                "largestDomainCellCount": 10
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 181
+              },
+              {
+                "typeId": 2,
+                "count": 161
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1130,
+            "totalCellCellInterfaceCount": 1227,
+            "heterotypicInterfaceFraction": 0.9209453952730237,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.466666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.46666666666667,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 178
+              },
+              {
+                "typeId": 2,
+                "count": 156
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1133,
+            "totalCellCellInterfaceCount": 1232,
+            "heterotypicInterfaceFraction": 0.9196428571428571,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 49
+              },
+              {
+                "typeId": 2,
+                "count": 50
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.016666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.766666666666666,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 18
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 177
+              },
+              {
+                "typeId": 2,
+                "count": 165
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1167,
+            "totalCellCellInterfaceCount": 1265,
+            "heterotypicInterfaceFraction": 0.9225296442687747,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 59
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.7,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.96666666666667,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 10,
+                "largestDomainCellCount": 7
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 189
+              },
+              {
+                "typeId": 2,
+                "count": 159
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1167,
+        "totalCellCellInterfaceCount": 1265,
+        "heterotypicInterfaceFraction": 0.9225296442687747,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 39
+          },
+          {
+            "typeId": 2,
+            "count": 59
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.7,
+        "minimumCellArea": 9,
+        "maximumCellArea": 18,
+        "meanCellPerimeter": 47.96666666666667,
+        "minimumCellPerimeter": 34,
+        "maximumCellPerimeter": 60,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 10,
+            "largestDomainCellCount": 7
+          },
+          {
+            "typeId": 2,
+            "domainCount": 3,
+            "largestDomainCellCount": 28
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 189
+          },
+          {
+            "typeId": 2,
+            "count": 159
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 81541,
+      "rejectedAttemptCount": 119902,
+      "noOpAttemptCount": 1680157,
+      "connectivityFallbackCount": 28270,
+      "elapsedMilliseconds": 382.7177,
+      "allocatedBytes": 878904,
+      "measurementMilliseconds": 1.870004
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0011",
+      "replicateIndex": 10,
+      "seed": 12274315271238340758,
+      "initialisationSeed": 1100172855482392579,
+      "dynamicsSeed": 6255348592372833773,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 545,
+            "totalCellCellInterfaceCount": 1169,
+            "heterotypicInterfaceFraction": 0.4662104362703165,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 346
+              },
+              {
+                "typeId": 2,
+                "count": 278
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 6,
+            "maximumCellArea": 28,
+            "meanCellPerimeter": 44.63333333333333,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 19
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 121
+              },
+              {
+                "typeId": 2,
+                "count": 219
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1165,
+            "totalCellCellInterfaceCount": 1264,
+            "heterotypicInterfaceFraction": 0.9216772151898734,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 66
+              },
+              {
+                "typeId": 2,
+                "count": 33
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.533333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.1,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 23
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 20
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 127
+              },
+              {
+                "typeId": 2,
+                "count": 231
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1122,
+            "totalCellCellInterfaceCount": 1219,
+            "heterotypicInterfaceFraction": 0.9204265791632485,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 47
+              },
+              {
+                "typeId": 2,
+                "count": 50
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.85,
+            "minimumCellArea": 8,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 46.3,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 20
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 162
+              },
+              {
+                "typeId": 2,
+                "count": 178
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1186,
+            "totalCellCellInterfaceCount": 1279,
+            "heterotypicInterfaceFraction": 0.9272869429241595,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 38
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.516666666666667,
+            "minimumCellArea": 10,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.233333333333334,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 14
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 142
+              },
+              {
+                "typeId": 2,
+                "count": 194
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1147,
+            "totalCellCellInterfaceCount": 1235,
+            "heterotypicInterfaceFraction": 0.928744939271255,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 38
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.233333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 21,
+            "meanCellPerimeter": 46.8,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 19
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 157
+              },
+              {
+                "typeId": 2,
+                "count": 181
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1161,
+            "totalCellCellInterfaceCount": 1259,
+            "heterotypicInterfaceFraction": 0.9221604447974583,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 56
+              },
+              {
+                "typeId": 2,
+                "count": 42
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.333333333333334,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.6,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 25
+              },
+              {
+                "typeId": 2,
+                "domainCount": 10,
+                "largestDomainCellCount": 11
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 163
+              },
+              {
+                "typeId": 2,
+                "count": 175
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1172,
+            "totalCellCellInterfaceCount": 1258,
+            "heterotypicInterfaceFraction": 0.931637519872814,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 43
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.416666666666666,
+            "minimumCellArea": 9,
+            "maximumCellArea": 21,
+            "meanCellPerimeter": 47.6,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 15
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 146
+              },
+              {
+                "typeId": 2,
+                "count": 194
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1172,
+        "totalCellCellInterfaceCount": 1258,
+        "heterotypicInterfaceFraction": 0.931637519872814,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 43
+          },
+          {
+            "typeId": 2,
+            "count": 43
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.416666666666666,
+        "minimumCellArea": 9,
+        "maximumCellArea": 21,
+        "meanCellPerimeter": 47.6,
+        "minimumCellPerimeter": 36,
+        "maximumCellPerimeter": 56,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 5,
+            "largestDomainCellCount": 15
+          },
+          {
+            "typeId": 2,
+            "domainCount": 6,
+            "largestDomainCellCount": 23
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 146
+          },
+          {
+            "typeId": 2,
+            "count": 194
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82034,
+      "rejectedAttemptCount": 120471,
+      "noOpAttemptCount": 1679095,
+      "connectivityFallbackCount": 29099,
+      "elapsedMilliseconds": 247.4709,
+      "allocatedBytes": 878032,
+      "measurementMilliseconds": 2.006317
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0012",
+      "replicateIndex": 11,
+      "seed": 15910028833661729277,
+      "initialisationSeed": 14667340710723225050,
+      "dynamicsSeed": 1691209485699226521,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 587,
+            "totalCellCellInterfaceCount": 1180,
+            "heterotypicInterfaceFraction": 0.49745762711864405,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 283
+              },
+              {
+                "typeId": 2,
+                "count": 310
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 28,
+            "meanCellPerimeter": 45,
+            "minimumCellPerimeter": 24,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 11
+              },
+              {
+                "typeId": 2,
+                "domainCount": 2,
+                "largestDomainCellCount": 29
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 193
+              },
+              {
+                "typeId": 2,
+                "count": 147
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1194,
+            "totalCellCellInterfaceCount": 1292,
+            "heterotypicInterfaceFraction": 0.9241486068111455,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 53
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.65,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 48.9,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 24
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 18
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 160
+              },
+              {
+                "typeId": 2,
+                "count": 190
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1157,
+            "totalCellCellInterfaceCount": 1258,
+            "heterotypicInterfaceFraction": 0.9197138314785374,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 57
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.083333333333334,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.6,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 11,
+                "largestDomainCellCount": 12
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 189
+              },
+              {
+                "typeId": 2,
+                "count": 151
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1152,
+            "totalCellCellInterfaceCount": 1253,
+            "heterotypicInterfaceFraction": 0.9193934557063048,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 57
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.566666666666666,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.766666666666666,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 68,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 13
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 192
+              },
+              {
+                "typeId": 2,
+                "count": 168
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1141,
+            "totalCellCellInterfaceCount": 1241,
+            "heterotypicInterfaceFraction": 0.91941982272361,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 57
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.25,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.96666666666667,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 17
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 189
+              },
+              {
+                "typeId": 2,
+                "count": 147
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1165,
+            "totalCellCellInterfaceCount": 1246,
+            "heterotypicInterfaceFraction": 0.934991974317817,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 38
+              },
+              {
+                "typeId": 2,
+                "count": 43
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.583333333333334,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.1,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 191
+              },
+              {
+                "typeId": 2,
+                "count": 143
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1138,
+            "totalCellCellInterfaceCount": 1231,
+            "heterotypicInterfaceFraction": 0.9244516653127539,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 34
+              },
+              {
+                "typeId": 2,
+                "count": 59
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.266666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.6,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 10,
+                "largestDomainCellCount": 8
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 178
+              },
+              {
+                "typeId": 2,
+                "count": 156
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1138,
+        "totalCellCellInterfaceCount": 1231,
+        "heterotypicInterfaceFraction": 0.9244516653127539,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 34
+          },
+          {
+            "typeId": 2,
+            "count": 59
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.266666666666667,
+        "minimumCellArea": 8,
+        "maximumCellArea": 18,
+        "meanCellPerimeter": 46.6,
+        "minimumCellPerimeter": 32,
+        "maximumCellPerimeter": 58,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 10,
+            "largestDomainCellCount": 8
+          },
+          {
+            "typeId": 2,
+            "domainCount": 4,
+            "largestDomainCellCount": 27
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 178
+          },
+          {
+            "typeId": 2,
+            "count": 156
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82732,
+      "rejectedAttemptCount": 120769,
+      "noOpAttemptCount": 1678099,
+      "connectivityFallbackCount": 27981,
+      "elapsedMilliseconds": 251.2967,
+      "allocatedBytes": 854224,
+      "measurementMilliseconds": 1.778436
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0013",
+      "replicateIndex": 12,
+      "seed": 10184681558246390782,
+      "initialisationSeed": 17392944185908992897,
+      "dynamicsSeed": 8279961916513982137,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 581,
+            "totalCellCellInterfaceCount": 1171,
+            "heterotypicInterfaceFraction": 0.4961571306575576,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 290
+              },
+              {
+                "typeId": 2,
+                "count": 300
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 46,
+            "meanCellPerimeter": 44.7,
+            "minimumCellPerimeter": 24,
+            "maximumCellPerimeter": 80,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 1,
+                "largestDomainCellCount": 30
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 193
+              },
+              {
+                "typeId": 2,
+                "count": 147
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1171,
+            "totalCellCellInterfaceCount": 1274,
+            "heterotypicInterfaceFraction": 0.9191522762951334,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 48
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.283333333333333,
+            "minimumCellArea": 7,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.2,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 21
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 13
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 147
+              },
+              {
+                "typeId": 2,
+                "count": 197
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1182,
+            "totalCellCellInterfaceCount": 1271,
+            "heterotypicInterfaceFraction": 0.9299763965381589,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 39
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.783333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 48.43333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 10,
+                "largestDomainCellCount": 18
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 182
+              },
+              {
+                "typeId": 2,
+                "count": 182
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1180,
+            "totalCellCellInterfaceCount": 1276,
+            "heterotypicInterfaceFraction": 0.9247648902821317,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 46
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.15,
+            "minimumCellArea": 8,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 48.166666666666664,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 23
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 148
+              },
+              {
+                "typeId": 2,
+                "count": 190
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1114,
+            "totalCellCellInterfaceCount": 1220,
+            "heterotypicInterfaceFraction": 0.9131147540983606,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 41
+              },
+              {
+                "typeId": 2,
+                "count": 65
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.466666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.6,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 17
+              },
+              {
+                "typeId": 2,
+                "domainCount": 5,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 184
+              },
+              {
+                "typeId": 2,
+                "count": 172
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1195,
+            "totalCellCellInterfaceCount": 1288,
+            "heterotypicInterfaceFraction": 0.9277950310559007,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 54
+              },
+              {
+                "typeId": 2,
+                "count": 39
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.6,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 48.666666666666664,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 11
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 161
+              },
+              {
+                "typeId": 2,
+                "count": 183
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1164,
+            "totalCellCellInterfaceCount": 1254,
+            "heterotypicInterfaceFraction": 0.9282296650717703,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 44
+              },
+              {
+                "typeId": 2,
+                "count": 46
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.033333333333333,
+            "minimumCellArea": 9,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.53333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 58,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 20
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 178
+              },
+              {
+                "typeId": 2,
+                "count": 166
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1164,
+        "totalCellCellInterfaceCount": 1254,
+        "heterotypicInterfaceFraction": 0.9282296650717703,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 44
+          },
+          {
+            "typeId": 2,
+            "count": 46
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.033333333333333,
+        "minimumCellArea": 9,
+        "maximumCellArea": 20,
+        "meanCellPerimeter": 47.53333333333333,
+        "minimumCellPerimeter": 34,
+        "maximumCellPerimeter": 58,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 4,
+            "largestDomainCellCount": 26
+          },
+          {
+            "typeId": 2,
+            "domainCount": 8,
+            "largestDomainCellCount": 20
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 178
+          },
+          {
+            "typeId": 2,
+            "count": 166
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82889,
+      "rejectedAttemptCount": 121017,
+      "noOpAttemptCount": 1677694,
+      "connectivityFallbackCount": 29783,
+      "elapsedMilliseconds": 389.6889,
+      "allocatedBytes": 853384,
+      "measurementMilliseconds": 4.548234
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0014",
+      "replicateIndex": 13,
+      "seed": 7387050279123122092,
+      "initialisationSeed": 6419339103750764996,
+      "dynamicsSeed": 5727108232159248018,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 607,
+            "totalCellCellInterfaceCount": 1173,
+            "heterotypicInterfaceFraction": 0.5174765558397272,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 299
+              },
+              {
+                "typeId": 2,
+                "count": 267
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 5,
+            "maximumCellArea": 30,
+            "meanCellPerimeter": 44.766666666666666,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 1,
+                "largestDomainCellCount": 30
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 15
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 187
+              },
+              {
+                "typeId": 2,
+                "count": 153
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1157,
+            "totalCellCellInterfaceCount": 1258,
+            "heterotypicInterfaceFraction": 0.9197138314785374,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 56
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.216666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.63333333333333,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 24
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 169
+              },
+              {
+                "typeId": 2,
+                "count": 173
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1149,
+            "totalCellCellInterfaceCount": 1251,
+            "heterotypicInterfaceFraction": 0.9184652278177458,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 48
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.516666666666667,
+            "minimumCellArea": 7,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.3,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 14
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 199
+              },
+              {
+                "typeId": 2,
+                "count": 137
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1171,
+            "totalCellCellInterfaceCount": 1261,
+            "heterotypicInterfaceFraction": 0.9286280729579699,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 47
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.483333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.96666666666667,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 8,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 187
+              },
+              {
+                "typeId": 2,
+                "count": 169
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1202,
+            "totalCellCellInterfaceCount": 1301,
+            "heterotypicInterfaceFraction": 0.9239046887009992,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 50
+              },
+              {
+                "typeId": 2,
+                "count": 49
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.716666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 49,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 164
+              },
+              {
+                "typeId": 2,
+                "count": 174
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1170,
+            "totalCellCellInterfaceCount": 1249,
+            "heterotypicInterfaceFraction": 0.9367493995196157,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 45
+              },
+              {
+                "typeId": 2,
+                "count": 34
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.883333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 16,
+            "meanCellPerimeter": 47.2,
+            "minimumCellPerimeter": 30,
+            "maximumCellPerimeter": 60,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 14
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 17
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 160
+              },
+              {
+                "typeId": 2,
+                "count": 174
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1150,
+            "totalCellCellInterfaceCount": 1252,
+            "heterotypicInterfaceFraction": 0.9185303514376997,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 47
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.266666666666667,
+            "minimumCellArea": 7,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 47.3,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 15
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 176
+              },
+              {
+                "typeId": 2,
+                "count": 158
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1150,
+        "totalCellCellInterfaceCount": 1252,
+        "heterotypicInterfaceFraction": 0.9185303514376997,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 55
+          },
+          {
+            "typeId": 2,
+            "count": 47
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.266666666666667,
+        "minimumCellArea": 7,
+        "maximumCellArea": 18,
+        "meanCellPerimeter": 47.3,
+        "minimumCellPerimeter": 36,
+        "maximumCellPerimeter": 62,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 5,
+            "largestDomainCellCount": 26
+          },
+          {
+            "typeId": 2,
+            "domainCount": 6,
+            "largestDomainCellCount": 15
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 176
+          },
+          {
+            "typeId": 2,
+            "count": 158
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 82796,
+      "rejectedAttemptCount": 119957,
+      "noOpAttemptCount": 1678847,
+      "connectivityFallbackCount": 28915,
+      "elapsedMilliseconds": 348.9652,
+      "allocatedBytes": 852328,
+      "measurementMilliseconds": 1.941943
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0015",
+      "replicateIndex": 14,
+      "seed": 14942041207446750542,
+      "initialisationSeed": 14422550052847689428,
+      "dynamicsSeed": 14558436363986970973,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 665,
+            "totalCellCellInterfaceCount": 1174,
+            "heterotypicInterfaceFraction": 0.5664395229982965,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 257
+              },
+              {
+                "typeId": 2,
+                "count": 252
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 6,
+            "maximumCellArea": 30,
+            "meanCellPerimeter": 44.8,
+            "minimumCellPerimeter": 28,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 22
+              },
+              {
+                "typeId": 2,
+                "domainCount": 2,
+                "largestDomainCellCount": 18
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 189
+              },
+              {
+                "typeId": 2,
+                "count": 151
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1188,
+            "totalCellCellInterfaceCount": 1290,
+            "heterotypicInterfaceFraction": 0.9209302325581395,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 57
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.35,
+            "minimumCellArea": 8,
+            "maximumCellArea": 21,
+            "meanCellPerimeter": 49.3,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 70,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 5,
+                "largestDomainCellCount": 24
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 11
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 180
+              },
+              {
+                "typeId": 2,
+                "count": 198
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1141,
+            "totalCellCellInterfaceCount": 1247,
+            "heterotypicInterfaceFraction": 0.9149959903769046,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 67
+              },
+              {
+                "typeId": 2,
+                "count": 39
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.116666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.3,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 10,
+                "largestDomainCellCount": 12
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 175
+              },
+              {
+                "typeId": 2,
+                "count": 169
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1133,
+            "totalCellCellInterfaceCount": 1228,
+            "heterotypicInterfaceFraction": 0.9226384364820847,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 41
+              },
+              {
+                "typeId": 2,
+                "count": 54
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.216666666666667,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 46.766666666666666,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 56,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 20
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 203
+              },
+              {
+                "typeId": 2,
+                "count": 147
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1179,
+            "totalCellCellInterfaceCount": 1275,
+            "heterotypicInterfaceFraction": 0.9247058823529412,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 51
+              },
+              {
+                "typeId": 2,
+                "count": 45
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.833333333333334,
+            "minimumCellArea": 8,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 48.36666666666667,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 8,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 183
+              },
+              {
+                "typeId": 2,
+                "count": 169
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1156,
+            "totalCellCellInterfaceCount": 1246,
+            "heterotypicInterfaceFraction": 0.92776886035313,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 49
+              },
+              {
+                "typeId": 2,
+                "count": 41
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.383333333333333,
+            "minimumCellArea": 7,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.46666666666667,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 13
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 14
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 190
+              },
+              {
+                "typeId": 2,
+                "count": 166
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1182,
+            "totalCellCellInterfaceCount": 1260,
+            "heterotypicInterfaceFraction": 0.9380952380952381,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 46
+              },
+              {
+                "typeId": 2,
+                "count": 32
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.25,
+            "minimumCellArea": 9,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 47.833333333333336,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 68,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 26
+              },
+              {
+                "typeId": 2,
+                "domainCount": 10,
+                "largestDomainCellCount": 15
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 180
+              },
+              {
+                "typeId": 2,
+                "count": 170
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1182,
+        "totalCellCellInterfaceCount": 1260,
+        "heterotypicInterfaceFraction": 0.9380952380952381,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 46
+          },
+          {
+            "typeId": 2,
+            "count": 32
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.25,
+        "minimumCellArea": 9,
+        "maximumCellArea": 20,
+        "meanCellPerimeter": 47.833333333333336,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 68,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 3,
+            "largestDomainCellCount": 26
+          },
+          {
+            "typeId": 2,
+            "domainCount": 10,
+            "largestDomainCellCount": 15
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 180
+          },
+          {
+            "typeId": 2,
+            "count": 170
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 81469,
+      "rejectedAttemptCount": 122259,
+      "noOpAttemptCount": 1677872,
+      "connectivityFallbackCount": 30800,
+      "elapsedMilliseconds": 402.372,
+      "allocatedBytes": 875624,
+      "measurementMilliseconds": 1.749776
+    },
+    {
+      "experimentId": "E04-checkerboard-v1",
+      "replicateId": "E04-checkerboard-v1-r0016",
+      "replicateIndex": 15,
+      "seed": 6765155472627912580,
+      "initialisationSeed": 1863109837238074189,
+      "dynamicsSeed": 7841953690545534999,
+      "status": 0,
+      "failure": null,
+      "samples": [
+        {
+          "mcs": 0,
+          "metrics": {
+            "heterotypicInterfaceCount": 465,
+            "totalCellCellInterfaceCount": 1165,
+            "heterotypicInterfaceFraction": 0.39914163090128757,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 368
+              },
+              {
+                "typeId": 2,
+                "count": 332
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 16,
+            "minimumCellArea": 6,
+            "maximumCellArea": 43,
+            "meanCellPerimeter": 44.5,
+            "minimumCellPerimeter": 26,
+            "maximumCellPerimeter": 76,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 4,
+                "largestDomainCellCount": 18
+              },
+              {
+                "typeId": 2,
+                "domainCount": 3,
+                "largestDomainCellCount": 26
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 203
+              },
+              {
+                "typeId": 2,
+                "count": 137
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 100,
+          "metrics": {
+            "heterotypicInterfaceCount": 1109,
+            "totalCellCellInterfaceCount": 1227,
+            "heterotypicInterfaceFraction": 0.9038304808475958,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 57
+              },
+              {
+                "typeId": 2,
+                "count": 61
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.55,
+            "minimumCellArea": 7,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.666666666666664,
+            "minimumCellPerimeter": 30,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 21
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 25
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 185
+              },
+              {
+                "typeId": 2,
+                "count": 161
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 200,
+          "metrics": {
+            "heterotypicInterfaceCount": 1108,
+            "totalCellCellInterfaceCount": 1225,
+            "heterotypicInterfaceFraction": 0.9044897959183673,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 62
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.016666666666667,
+            "minimumCellArea": 8,
+            "maximumCellArea": 20,
+            "meanCellPerimeter": 46.63333333333333,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 62,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 21
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 204
+              },
+              {
+                "typeId": 2,
+                "count": 144
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 300,
+          "metrics": {
+            "heterotypicInterfaceCount": 1139,
+            "totalCellCellInterfaceCount": 1243,
+            "heterotypicInterfaceFraction": 0.916331456154465,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 48
+              },
+              {
+                "typeId": 2,
+                "count": 56
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.883333333333333,
+            "minimumCellArea": 8,
+            "maximumCellArea": 17,
+            "meanCellPerimeter": 47.2,
+            "minimumCellPerimeter": 34,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 6,
+                "largestDomainCellCount": 19
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 23
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 203
+              },
+              {
+                "typeId": 2,
+                "count": 143
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 400,
+          "metrics": {
+            "heterotypicInterfaceCount": 1121,
+            "totalCellCellInterfaceCount": 1222,
+            "heterotypicInterfaceFraction": 0.9173486088379705,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 55
+              },
+              {
+                "typeId": 2,
+                "count": 46
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.05,
+            "minimumCellArea": 9,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.8,
+            "minimumCellPerimeter": 36,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 3,
+                "largestDomainCellCount": 28
+              },
+              {
+                "typeId": 2,
+                "domainCount": 7,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 203
+              },
+              {
+                "typeId": 2,
+                "count": 161
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 500,
+          "metrics": {
+            "heterotypicInterfaceCount": 1114,
+            "totalCellCellInterfaceCount": 1213,
+            "heterotypicInterfaceFraction": 0.9183841714756801,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 43
+              },
+              {
+                "typeId": 2,
+                "count": 56
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 12.95,
+            "minimumCellArea": 8,
+            "maximumCellArea": 18,
+            "meanCellPerimeter": 46.3,
+            "minimumCellPerimeter": 32,
+            "maximumCellPerimeter": 66,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 7,
+                "largestDomainCellCount": 12
+              },
+              {
+                "typeId": 2,
+                "domainCount": 6,
+                "largestDomainCellCount": 21
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 184
+              },
+              {
+                "typeId": 2,
+                "count": 168
+              }
+            ]
+          }
+        },
+        {
+          "mcs": 600,
+          "metrics": {
+            "heterotypicInterfaceCount": 1146,
+            "totalCellCellInterfaceCount": 1245,
+            "heterotypicInterfaceFraction": 0.9204819277108434,
+            "homotypicInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 39
+              },
+              {
+                "typeId": 2,
+                "count": 60
+              }
+            ],
+            "typeACellCount": 30,
+            "typeBCellCount": 30,
+            "meanCellArea": 13.15,
+            "minimumCellArea": 9,
+            "maximumCellArea": 19,
+            "meanCellPerimeter": 47.4,
+            "minimumCellPerimeter": 38,
+            "maximumCellPerimeter": 64,
+            "domainsByType": [
+              {
+                "typeId": 1,
+                "domainCount": 13,
+                "largestDomainCellCount": 8
+              },
+              {
+                "typeId": 2,
+                "domainCount": 4,
+                "largestDomainCellCount": 27
+              }
+            ],
+            "mediumInterfacesByType": [
+              {
+                "typeId": 1,
+                "count": 164
+              },
+              {
+                "typeId": 2,
+                "count": 190
+              }
+            ]
+          }
+        }
+      ],
+      "finalMeasurements": {
+        "heterotypicInterfaceCount": 1146,
+        "totalCellCellInterfaceCount": 1245,
+        "heterotypicInterfaceFraction": 0.9204819277108434,
+        "homotypicInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 39
+          },
+          {
+            "typeId": 2,
+            "count": 60
+          }
+        ],
+        "typeACellCount": 30,
+        "typeBCellCount": 30,
+        "meanCellArea": 13.15,
+        "minimumCellArea": 9,
+        "maximumCellArea": 19,
+        "meanCellPerimeter": 47.4,
+        "minimumCellPerimeter": 38,
+        "maximumCellPerimeter": 64,
+        "domainsByType": [
+          {
+            "typeId": 1,
+            "domainCount": 13,
+            "largestDomainCellCount": 8
+          },
+          {
+            "typeId": 2,
+            "domainCount": 4,
+            "largestDomainCellCount": 27
+          }
+        ],
+        "mediumInterfacesByType": [
+          {
+            "typeId": 1,
+            "count": 164
+          },
+          {
+            "typeId": 2,
+            "count": 190
+          }
+        ]
+      },
+      "snapshots": [],
+      "attemptCount": 1881600,
+      "acceptedAttemptCount": 81297,
+      "rejectedAttemptCount": 120383,
+      "noOpAttemptCount": 1679920,
+      "connectivityFallbackCount": 28858,
+      "elapsedMilliseconds": 353.1201,
+      "allocatedBytes": 858320,
+      "measurementMilliseconds": 2.530364
+    }
+  ],
+  "summary": {
+    "attemptedReplicates": 16,
+    "successfulReplicates": 16,
+    "failedReplicates": 0,
+    "failurePolicy": "Metric statistics use successful replicates with a final measurement; attempted, successful, and failed counts remain explicit.",
+    "finalMetricStatistics": {
+      "heterotypic-interface-fraction": {
+        "count": 16,
+        "mean": 0.9271403714666482,
+        "median": 0.9267801158799135,
+        "sampleStandardDeviation": 0.005826969635080709,
+        "minimum": 0.9185303514376997,
+        "maximum": 0.9380952380952381
+      },
+      "heterotypic-interface-count": {
+        "count": 16,
+        "mean": 1167.9375,
+        "median": 1166,
+        "sampleStandardDeviation": 23.49884748946921,
+        "minimum": 1129,
+        "maximum": 1211
+      },
+      "total-cell-cell-interface-count": {
+        "count": 16,
+        "mean": 1259.6875,
+        "median": 1259,
+        "sampleStandardDeviation": 22.13208455312483,
+        "minimum": 1216,
+        "maximum": 1297
+      },
+      "total-homotypic-interface-count": {
+        "count": 16,
+        "mean": 91.75,
+        "median": 91.5,
+        "sampleStandardDeviation": 7.14142842854285,
+        "minimum": 78,
+        "maximum": 103
+      },
+      "accepted-attempt-fraction": {
+        "count": 16,
+        "mean": 0.04380620216836735,
+        "median": 0.04392697704081633,
+        "sampleStandardDeviation": 0.00031706908165192644,
+        "minimum": 0.0432063137755102,
+        "maximum": 0.04422725340136054
+      },
+      "accepted-attempt-count": {
+        "count": 16,
+        "mean": 82425.75,
+        "median": 82653,
+        "sampleStandardDeviation": 596.5971840362641,
+        "minimum": 81297,
+        "maximum": 83218
+      },
+      "rejected-attempt-count": {
+        "count": 16,
+        "mean": 120931.0625,
+        "median": 121013,
+        "sampleStandardDeviation": 597.954454090499,
+        "minimum": 119902,
+        "maximum": 122259
+      },
+      "noop-attempt-count": {
+        "count": 16,
+        "mean": 1678243.1875,
+        "median": 1677933.5,
+        "sampleStandardDeviation": 851.2733379081793,
+        "minimum": 1677194,
+        "maximum": 1680157
+      },
+      "type-a-cell-count": {
+        "count": 16,
+        "mean": 30,
+        "median": 30,
+        "sampleStandardDeviation": 0,
+        "minimum": 30,
+        "maximum": 30
+      },
+      "type-b-cell-count": {
+        "count": 16,
+        "mean": 30,
+        "median": 30,
+        "sampleStandardDeviation": 0,
+        "minimum": 30,
+        "maximum": 30
+      },
+      "mean-cell-area": {
+        "count": 16,
+        "mean": 13.354166666666666,
+        "median": 13.308333333333334,
+        "sampleStandardDeviation": 0.20821107523821053,
+        "minimum": 13.016666666666667,
+        "maximum": 13.716666666666667
+      },
+      "mean-cell-perimeter": {
+        "count": 16,
+        "mean": 47.66875,
+        "median": 47.68333333333334,
+        "sampleStandardDeviation": 0.765309789610766,
+        "minimum": 46.233333333333334,
+        "maximum": 49.06666666666667
+      },
+      "homotypic-interface-count.type-1": {
+        "count": 16,
+        "mean": 43.6875,
+        "median": 43,
+        "sampleStandardDeviation": 6.063208721460939,
+        "minimum": 34,
+        "maximum": 55
+      },
+      "medium-interface-count.type-1": {
+        "count": 16,
+        "mean": 171.0625,
+        "median": 171,
+        "sampleStandardDeviation": 13.07653751316966,
+        "minimum": 146,
+        "maximum": 189
+      },
+      "medium-interface-fraction.type-1": {
+        "count": 16,
+        "mean": 0.502312525983328,
+        "median": 0.5158637873754153,
+        "sampleStandardDeviation": 0.04032475807827984,
+        "minimum": 0.42441860465116277,
+        "maximum": 0.5666666666666667
+      },
+      "type-domain-count.type-1": {
+        "count": 16,
+        "mean": 6.75,
+        "median": 6.5,
+        "sampleStandardDeviation": 3.0441200151549,
+        "minimum": 2,
+        "maximum": 13
+      },
+      "homotypic-interface-count.type-2": {
+        "count": 16,
+        "mean": 48.0625,
+        "median": 48.5,
+        "sampleStandardDeviation": 9.490126448051154,
+        "minimum": 32,
+        "maximum": 60
+      },
+      "medium-interface-count.type-2": {
+        "count": 16,
+        "mean": 169.6875,
+        "median": 168,
+        "sampleStandardDeviation": 15.546569825313021,
+        "minimum": 143,
+        "maximum": 198
+      },
+      "medium-interface-fraction.type-2": {
+        "count": 16,
+        "mean": 0.49768747401667196,
+        "median": 0.4841362126245847,
+        "sampleStandardDeviation": 0.04032475807827983,
+        "minimum": 0.43333333333333335,
+        "maximum": 0.5755813953488372
+      },
+      "type-domain-count.type-2": {
+        "count": 16,
+        "mean": 5.875,
+        "median": 6,
+        "sampleStandardDeviation": 2.217355782608345,
+        "minimum": 3,
+        "maximum": 10
+      }
+    }
+  },
+  "elapsedMilliseconds": 2588.3987,
+  "allocatedBytes": 13916520
+}
