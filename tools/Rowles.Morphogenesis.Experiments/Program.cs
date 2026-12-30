@@ -4,6 +4,7 @@ using Rowles.Morphogenesis.Experiments;
 using Rowles.Morphogenesis.Experiments.Execution;
 using Rowles.Morphogenesis.Experiments.Random;
 using Rowles.Morphogenesis.Experiments.Results;
+using Rowles.Morphogenesis.Experiments.Tool.Playback;
 
 namespace Rowles.Morphogenesis.Experiments.Tool;
 
@@ -28,6 +29,11 @@ internal static class Program
         {
             PrintUsage();
             return args.Length == 0 ? 1 : 0;
+        }
+
+        if (args[0] is "play" or "compare")
+        {
+            return Play(args);
         }
 
         if (args[0] != "run" || args.Length < 2)
@@ -122,6 +128,34 @@ internal static class Program
         return result.Summary.FailedReplicates == 0 ? 0 : 2;
     }
 
+    private static int Play(string[] args)
+    {
+        int manifestCount = args[0] == "compare" ? 2 : 1;
+        if (args.Length < manifestCount + 1)
+        {
+            PrintUsage();
+            return 1;
+        }
+
+        ExperimentManifest[] manifests = [.. args.Skip(1).Take(manifestCount).Select(path => ExperimentManifest.ReadJson(Path.GetFullPath(path)))];
+        int available = manifests.Min(manifest => manifest.ReplicateCount);
+        int replicate = 1;
+        for (int index = manifestCount + 1; index < args.Length; index++)
+        {
+            if (args[index] != "--replicate" || index + 1 >= args.Length)
+            {
+                throw new ArgumentException($"Unknown or incomplete option '{args[index]}'.");
+            }
+
+            if (!int.TryParse(args[++index], out replicate) || replicate < 1 || replicate > available)
+            {
+                throw new ArgumentException($"--replicate requires a number from 1 to {available}.");
+            }
+        }
+
+        return Player.Run(manifests, replicate - 1);
+    }
+
     private static void PrintMetric(string name, MetricStatistics metric) =>
         Console.WriteLine($"{name} (n={metric.Count}): mean={metric.Mean:F4}, median={metric.Median:F4}, sample SD={metric.SampleStandardDeviation:F4}, min={metric.Minimum:F4}, max={metric.Maximum:F4}");
 
@@ -199,6 +233,9 @@ internal static class Program
 
     private static void PrintUsage()
     {
-        Console.WriteLine("Usage: dotnet run --project tools/Rowles.Morphogenesis.Experiments -- run <manifest.json> [--output <result.json>] [--replicates <count>]");
+        Console.WriteLine("Usage: dotnet run --project tools/Rowles.Morphogenesis.Experiments -- <command>");
+        Console.WriteLine("  run <manifest.json> [--output <result.json>] [--replicates <count>]");
+        Console.WriteLine("  play <manifest.json> [--replicate <number>]");
+        Console.WriteLine("  compare <first.json> <second.json> [--replicate <number>]");
     }
 }

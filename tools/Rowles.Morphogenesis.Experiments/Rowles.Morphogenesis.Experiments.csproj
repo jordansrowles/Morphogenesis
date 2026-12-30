@@ -5,6 +5,8 @@
     <RootNamespace>Rowles.Morphogenesis.Experiments.Tool</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="SharpConsoleUI" Version="2.17.0" />
+    <InternalsVisibleTo Include="Rowles.Morphogenesis.Experiments.Tests" />
     <ProjectReference Include="../../src/Rowles.Morphogenesis/Rowles.Morphogenesis.csproj" />
   </ItemGroup>
 </Project>

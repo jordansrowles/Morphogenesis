@@ -41,3 +41,29 @@ dotnet run --project tools/Rowles.Morphogenesis.Experiments -- run experiments/c
 Use `--output <path>` to choose a result file. `--replicates <count>` is a development override; the emitted result contains the resolved override. The tool does not replace seeds implicitly. Its default result path is `experiments/results/<experiment-id>.json`.
 
 The E02 population-perturbation manifests are run in the same way. The canonical result directory holds compact outputs used to document the current qualification; larger campaigns should be written elsewhere.
+
+## Watching
+
+`play` shows one experiment and `compare` shows two side by side:
+
+```sh
+dotnet run --project tools/Rowles.Morphogenesis.Experiments -c Release -- play experiments/canonical/E02-sorting.json --replicate 5
+dotnet run --project tools/Rowles.Morphogenesis.Experiments -c Release -- compare experiments/canonical/E02-control.json experiments/canonical/E02-sorting.json
+```
+
+Both commands re-run the replicate through the canonical serial kernel and keep the frames in memory. Playback can start before the simulation finishes. `--replicate` counts from 1 and matches the number in the replicate ID. Compared experiments must have the same MCS count.
+
+| Key | Action |
+| --- | --- |
+| Space | Play or pause; at the end, play again |
+| Left, Right | Step one frame |
+| Page Up, Page Down | Step ten frames |
+| Home, End | Go to the first frame or the latest simulated frame |
+| Up, Down | Change speed from 0.25x to 8x |
+| V | Switch between type, cell and interface views |
+| N, P | Next or previous replicate |
+| Q, Escape, Ctrl+C | Quit |
+
+Click a cell to inspect it, or drag the slider to seek. The interface view highlights contacts between different cell types.
+
+Use a terminal with 24-bit colour. Each character shows two lattice sites, one above the other. Lattices that do not fit are sampled, and cell outlines are hidden. Every MCS is kept unless the frames would need more than 512 MiB; the player then keeps every second, fourth or later MCS.
