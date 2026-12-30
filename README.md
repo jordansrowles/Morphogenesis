@@ -1,5 +1,10 @@
 # Rowles.Morphogenesis
 
+[![CI](https://github.com/jordansrowles/Morphogenesis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jordansrowles/Morphogenesis/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/Morphogenesis)](https://www.nuget.org/packages/Morphogenesis)
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![Licence](https://img.shields.io/github/license/jordansrowles/Morphogenesis)](LICENSE)
+
 Rowles.Morphogenesis is a CPU-first .NET library for reproducible two-dimensional Cellular Potts Model simulations.
 
 ## Architecture
