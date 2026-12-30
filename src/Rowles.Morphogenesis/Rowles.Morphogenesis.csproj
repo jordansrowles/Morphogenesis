@@ -2,8 +2,16 @@
   <PropertyGroup>
     <RootNamespace>Rowles.Morphogenesis</RootNamespace>
     <AssemblyName>Rowles.Morphogenesis</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsPackable>true</IsPackable>
+    <PackageId>Morphogenesis</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Reproducible two-dimensional Cellular Potts Model simulations of cells and tissues.</Description>
+    <PackageTags>cellular-potts;simulation;biology;morphogenesis;cells;tissue</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
     <ProjectReference Include="../Rowles.StrictMaths/Rowles.StrictMaths.csproj" />
     <InternalsVisibleTo Include="Rowles.Morphogenesis.Tests" />
   </ItemGroup>

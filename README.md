@@ -39,7 +39,7 @@ The player re-runs the seeded simulation, so it needs no recording files. See [`
 
 ## Build and test
 
-The repository uses one solution, `Rowles.Morphogenesis.slnx`, and pins the .NET 10 SDK in `global.json`.
+The repository uses one solution, `Rowles.Morphogenesis.slnx`, and sets the .NET 10 SDK version in `global.json`.
 
 ```sh
 dotnet restore Rowles.Morphogenesis.slnx

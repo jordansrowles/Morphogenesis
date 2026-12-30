@@ -91,4 +91,18 @@ public sealed class ExperimentSimulationFactoryTests
         Assert.Equal(instance.Simulation.CompletedMcs, manifest.McsCount);
     }
 
+    [Fact]
+    public void Simulations_created_from_a_manifest_support_replay_records()
+    {
+        ExperimentManifest manifest = ExperimentManifestFactory.Create();
+        ExperimentSimulationInstance instance = ExperimentSimulationFactory.Create(manifest, 1);
+        SerialSimulation simulation = Assert.IsType<SerialSimulation>(instance.Simulation);
+        simulation.RunMcs();
+
+        SerialSimulation replay = SerialSimulation.FromReplayRecord(simulation.CreateReplayRecord());
+        replay.RunMcs();
+
+        Assert.Equal(instance.DynamicsSeed, simulation.Seed);
+        Assert.Equal(simulation.State.GetCellIdsCopy(), replay.State.GetCellIdsCopy());
+    }
 }

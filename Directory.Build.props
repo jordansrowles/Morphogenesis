@@ -9,5 +9,8 @@
     <Authors>Jordan Rowles</Authors>
     <Copyright>Copyright (c) 2026 Jordan Rowles</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/jordansrowles/Morphogenesis</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/jordansrowles/Morphogenesis</RepositoryUrl>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
 </Project>

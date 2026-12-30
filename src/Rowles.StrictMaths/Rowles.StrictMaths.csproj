@@ -3,6 +3,11 @@
     <RootNamespace>Rowles.StrictMaths</RootNamespace>
     <AssemblyName>Rowles.StrictMaths</AssemblyName>
     <IsAotCompatible>true</IsAotCompatible>
+    <IsPackable>true</IsPackable>
+    <PackageId>Rowles.StrictMaths</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Portable exp, log, sqrt, sin and cos that return the same bits on every platform.</Description>
+    <PackageTags>maths;deterministic;reproducible;floating-point;fdlibm</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

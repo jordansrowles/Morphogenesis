@@ -2,6 +2,7 @@
   <PropertyGroup>
     <RootNamespace>Rowles.Morphogenesis.Optimisation</RootNamespace>
     <AssemblyName>Rowles.Morphogenesis.Evolution</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Rowles.Evolution/Rowles.Evolution.csproj" />

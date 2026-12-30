@@ -38,9 +38,9 @@ dotnet run --project tools/Rowles.Morphogenesis.Experiments -- run experiments/c
 dotnet run --project tools/Rowles.Morphogenesis.Experiments -- run experiments/canonical/E02-sorting.json
 ```
 
-Use `--output <path>` to choose a result file. `--replicates <count>` is a development override; the emitted result contains the resolved override. The tool does not replace seeds implicitly. Its default result path is `experiments/results/<experiment-id>.json`.
+Use `--output <path>` to choose a result file. `--replicates <count>` is a development override; the emitted result contains the resolved override. The tool does not replace seeds implicitly. Its default result path is `artifacts/experiments/<experiment-id>.json`, which Git ignores.
 
-The E02 population-perturbation manifests are run in the same way. The canonical result directory holds compact outputs used to document the current qualification; larger campaigns should be written elsewhere.
+The E02 population-perturbation manifests are run in the same way. The files in `experiments/results` are the archived outputs for the current qualification. Change them only when you mean to replace that record.
 
 ## Watching
 

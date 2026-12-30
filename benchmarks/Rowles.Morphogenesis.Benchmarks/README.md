@@ -25,8 +25,8 @@ The scenarios in `BenchmarkScenario.cs` cover a sparse cell, sorting and control
 
 ```sh
 dotnet run -c Release --project benchmarks/Rowles.Morphogenesis.RuntimeProbe -- jit 7
-dotnet publish benchmarks/Rowles.Morphogenesis.RuntimeProbe -c Release -r linux-x64 -p:PublishAot=true -p:NuGetAudit=false -o benchmarks/results/probe
+dotnet publish benchmarks/Rowles.Morphogenesis.RuntimeProbe -c Release -r linux-x64 -p:PublishAot=true -o benchmarks/results/probe
 benchmarks/results/probe/Rowles.Morphogenesis.RuntimeProbe native-aot 7
 ```
 
-`NuGetAudit=false` is needed because the NativeAOT compiler package that comes with the pinned SDK has a known advisory (CVE-2026-111497). Use the published probe only for local measurement.
+CI makes the same comparison on Linux.

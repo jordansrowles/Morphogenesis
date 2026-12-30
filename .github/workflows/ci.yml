@@ -19,7 +19,7 @@ jobs:
       - name: Install pinned .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.103
+          global-json-file: global.json
 
       - name: Restore
         run: dotnet restore Rowles.Morphogenesis.slnx -p:RestoreUseStaticGraphEvaluation=true
@@ -40,7 +40,7 @@ jobs:
       - name: Install pinned .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.103
+          global-json-file: global.json
 
       - name: Restore
         run: dotnet restore Rowles.Morphogenesis.slnx -p:RestoreUseStaticGraphEvaluation=true
@@ -50,3 +50,30 @@ jobs:
 
       - name: Run reduced multi-seed sorting and population-perturbation check
         run: dotnet test tests/Rowles.Morphogenesis.Tests/Rowles.Morphogenesis.Tests.csproj --no-build --no-restore --configuration Release --filter "Category=Scientific" --verbosity minimal
+
+  native-aot:
+    name: NativeAOT and packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install pinned .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Publish the probe with NativeAOT
+        run: dotnet publish benchmarks/Rowles.Morphogenesis.RuntimeProbe -c Release -r linux-x64 -p:PublishAot=true -o artifacts/probe
+
+      - name: Check that JIT and NativeAOT reach the same final states
+        run: |
+          artifacts/probe/Rowles.Morphogenesis.RuntimeProbe aot 1 | cut -d, -f2,14 > artifacts/aot.csv
+          dotnet run -c Release --project benchmarks/Rowles.Morphogenesis.RuntimeProbe -- jit 1 | cut -d, -f2,14 > artifacts/jit.csv
+          test "$(wc -l < artifacts/jit.csv)" -eq 6
+          diff artifacts/jit.csv artifacts/aot.csv
+
+      - name: Pack the libraries
+        run: |
+          dotnet pack src/Rowles.StrictMaths -c Release -o artifacts/packages
+          dotnet pack src/Rowles.Morphogenesis -c Release -o artifacts/packages

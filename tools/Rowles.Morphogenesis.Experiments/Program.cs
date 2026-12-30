@@ -77,7 +77,7 @@ internal static class Program
         string? gitStatus = await RunCommandAsync("git", "status", "--porcelain").ConfigureAwait(false);
         string sourceTreeState = gitStatus is null ? "unknown" : gitStatus.Length == 0 ? "clean" : "dirty";
         string? sdkVersion = Environment.GetEnvironmentVariable("DOTNET_SDK_VERSION") ?? await RunCommandAsync("dotnet", "--version").ConfigureAwait(false);
-        outputPath ??= Path.GetFullPath(Path.Combine("experiments", "results", $"{manifest.ExperimentId}.json"));
+        outputPath ??= Path.GetFullPath(Path.Combine("artifacts", "experiments", $"{manifest.ExperimentId}.json"));
 
         Console.WriteLine($"Experiment: {manifest.ExperimentId} - {manifest.Name}");
         Console.WriteLine($"Schema: {manifest.SchemaVersion}; kernel: {SerialSimulation.KernelId}; source commit: {commit ?? "unknown"} ({sourceTreeState} tree)");

@@ -1,7 +1,6 @@
 using Rowles.Morphogenesis.Dynamics;
 using Rowles.Morphogenesis.Experiments.Random;
 using Rowles.Morphogenesis.Initialisation;
-using Rowles.Morphogenesis.Random;
 
 namespace Rowles.Morphogenesis.Experiments.Execution;
 
@@ -25,7 +24,7 @@ public static class ExperimentSimulationFactory
         PackedAggregateInitialisation initialisation = PackedAggregateInitialiser.Create(manifest, initialisationSeed);
         SerialSimulation simulation = new(
             initialisation.State,
-            new Xoshiro256StarStar(dynamicsSeed),
+            dynamicsSeed,
             manifest.FluctuationAmplitude);
 
         return new ExperimentSimulationInstance(
