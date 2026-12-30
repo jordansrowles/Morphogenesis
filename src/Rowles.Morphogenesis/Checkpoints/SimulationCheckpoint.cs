@@ -15,51 +15,72 @@ namespace Rowles.Morphogenesis.Checkpoints;
 /// </summary>
 public sealed record SimulationCheckpoint
 {
+    /// <summary>The checkpoint version that this library reads and writes.</summary>
     public const int CurrentSchemaVersion = 1;
 
+    /// <summary>The version of this checkpoint.</summary>
     public required int SchemaVersion { get; init; }
 
+    /// <summary>The kernel of the saved simulation.</summary>
     public required string KernelId { get; init; }
 
+    /// <summary>The name of the random generator.</summary>
     public required string RandomAlgorithm { get; init; }
 
+    /// <summary>The state of the random generator.</summary>
     public required RandomGeneratorState RandomState { get; init; }
 
+    /// <summary>The lattice width in sites.</summary>
     public required int GridWidth { get; init; }
 
+    /// <summary>The lattice height in sites.</summary>
     public required int GridHeight { get; init; }
 
+    /// <summary>What happens at the lattice edges.</summary>
     public required BoundaryMode BoundaryMode { get; init; }
 
+    /// <summary>The neighbours that a site can copy.</summary>
     public required CopyNeighbourhood CopyNeighbourhood { get; init; }
 
+    /// <summary>The neighbours that count towards contact energy.</summary>
     public required ContactCouplingNeighbourhood ContactCouplingNeighbourhood { get; init; }
 
+    /// <summary>The neighbours that count towards a cell perimeter.</summary>
     public required PerimeterNeighbourhood PerimeterNeighbourhood { get; init; }
 
+    /// <summary>The neighbours that hold a cell together.</summary>
     public required ConnectivityAdjacency ConnectivityAdjacency { get; init; }
 
+    /// <summary>The fluctuation amplitude.</summary>
     public required double FluctuationAmplitude { get; init; }
 
+    /// <summary>The contact energies between cell types, as rows.</summary>
     public required double[][] ContactEnergies { get; init; }
 
+    /// <summary>The cells on the lattice.</summary>
     public required CellDefinition[] Cells { get; init; }
 
     /// <summary>The lattice in the row format of <see cref="LatticeRows"/>.</summary>
     public required string[] Lattice { get; init; }
 
+    /// <summary>All copy attempts so far, including skipped ones.</summary>
     public required long AttemptCount { get; init; }
 
+    /// <summary>Completed Monte Carlo steps.</summary>
     public required long CompletedMcs { get; init; }
 
+    /// <summary>Attempts that needed a full search to check that a cell stays in one piece.</summary>
     public required long ConnectivityFallbackCount { get; init; }
 
     /// <summary>Extra state of an event kernel; null for the canonical serial kernel.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public EventClockState? EventClock { get; init; }
 
+    /// <summary>Converts the checkpoint to JSON.</summary>
     public string ToJson() => JsonSerializer.Serialize(this, CheckpointJsonContext.Instance.SimulationCheckpoint);
 
+    /// <summary>Reads a checkpoint from JSON. <see cref="Restore"/> checks its contents.</summary>
+    /// <param name="json">JSON from <see cref="ToJson"/>.</param>
     public static SimulationCheckpoint FromJson(string json)
     {
         ArgumentNullException.ThrowIfNull(json);

@@ -3,6 +3,12 @@ using Rowles.StrictMaths;
 namespace Rowles.Morphogenesis.Experiments.Results;
 
 /// <summary>Statistics over successful final measurements; failed replicates are counted separately.</summary>
+/// <param name="Count">The number of values.</param>
+/// <param name="Mean">The mean.</param>
+/// <param name="Median">The median.</param>
+/// <param name="SampleStandardDeviation">The sample standard deviation, or 0 for fewer than two values.</param>
+/// <param name="Minimum">The lowest value.</param>
+/// <param name="Maximum">The highest value.</param>
 public sealed record MetricStatistics(
     int Count,
     double Mean,
@@ -11,6 +17,8 @@ public sealed record MetricStatistics(
     double Minimum,
     double Maximum)
 {
+    /// <summary>Calculates the statistics of some values. All of them are 0 when there are no values.</summary>
+    /// <param name="source">Finite values in any order.</param>
     public static MetricStatistics From(IEnumerable<double> source)
     {
         ArgumentNullException.ThrowIfNull(source);

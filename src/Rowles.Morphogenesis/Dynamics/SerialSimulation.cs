@@ -8,8 +8,13 @@ using Rowles.StrictMaths;
 
 namespace Rowles.Morphogenesis.Dynamics;
 
+/// <summary>
+/// The reference Cellular Potts dynamics. Each attempt picks a random site and a random neighbour, and may copy the
+/// neighbour's cell ID to the site.
+/// </summary>
 public sealed class SerialSimulation : ICellularPottsSimulation
 {
+    /// <summary>The kernel identifier recorded in results.</summary>
     public const string KernelId = "canonical-serial-v1";
 
     private readonly IRandomSource _random;
@@ -20,6 +25,10 @@ public sealed class SerialSimulation : ICellularPottsSimulation
     private readonly BoundaryMode _initialBoundaryMode;
     private readonly LatticeConventions _initialConventions;
 
+    /// <summary>Creates a simulation with its own random source. It cannot make replay records.</summary>
+    /// <param name="state">The starting state, which the simulation then changes.</param>
+    /// <param name="random">The random source.</param>
+    /// <param name="fluctuationAmplitude">The fluctuation amplitude. Higher values accept more copies that raise the energy; 0 accepts none.</param>
     public SerialSimulation(
         MorphogenesisState state,
         IRandomSource random,
@@ -61,6 +70,10 @@ public sealed class SerialSimulation : ICellularPottsSimulation
         _initialCells = initialCells.ToArray();
     }
 
+    /// <summary>Creates a simulation from a seed. The same state and seed always give the same run.</summary>
+    /// <param name="state">The starting state, which the simulation then changes.</param>
+    /// <param name="seed">The seed of the random generator.</param>
+    /// <param name="fluctuationAmplitude">The fluctuation amplitude. Higher values accept more copies that raise the energy; 0 accepts none.</param>
     public SerialSimulation(
         MorphogenesisState state,
         ulong seed,
@@ -72,20 +85,28 @@ public sealed class SerialSimulation : ICellularPottsSimulation
 
     string ICellularPottsSimulation.KernelId => KernelId;
 
+    /// <summary>The lattice and cells. Each attempt can change them.</summary>
     public MorphogenesisState State { get; }
 
+    /// <summary>The fluctuation amplitude. It is a model parameter, not a physical temperature.</summary>
     public double FluctuationAmplitude { get; }
 
+    /// <summary>Completed calls to <see cref="RunMcs"/>. Single attempts do not count towards it.</summary>
     public long CompletedMcs { get; private set; }
 
+    /// <summary>Attempts that needed a full search to check that a cell stays in one piece.</summary>
     public long ConnectivityFallbackCount { get; private set; }
 
+    /// <summary>All copy attempts so far.</summary>
     public long AttemptCount { get; private set; }
 
+    /// <summary>The seed, or null for a custom random source or a restored checkpoint.</summary>
     public ulong? Seed { get; }
 
+    /// <summary>The name of the random generator, or its type name for a custom source.</summary>
     public string RandomAlgorithm { get; }
 
+    /// <inheritdoc/>
     public SimulationCheckpoint CreateCheckpoint() =>
         SimulationCheckpoint.Capture(this, _random, FluctuationAmplitude, eventClock: null);
 
@@ -103,6 +124,8 @@ public sealed class SerialSimulation : ICellularPottsSimulation
             ConnectivityFallbackCount = connectivityFallbackCount
         };
 
+    /// <summary>Records the starting point, seed and number of attempts, so that the run can be repeated.</summary>
+    /// <exception cref="InvalidOperationException">The simulation was not created from a seed.</exception>
     public SimulationReplayRecord CreateReplayRecord()
     {
         if (Seed is null || RandomAlgorithm != Xoshiro256StarStar.AlgorithmName)
@@ -126,6 +149,12 @@ public sealed class SerialSimulation : ICellularPottsSimulation
             CompletedMcs);
     }
 
+    /// <summary>
+    /// Creates a simulation at the start of a recorded run. Make <see cref="SimulationReplayRecord.AttemptCount"/>
+    /// attempts to reach the recorded state.
+    /// </summary>
+    /// <param name="record">The recorded run.</param>
+    /// <exception cref="NotSupportedException">The record uses another format, model version or random generator.</exception>
     public static SerialSimulation FromReplayRecord(SimulationReplayRecord record)
     {
         ArgumentNullException.ThrowIfNull(record);
@@ -165,6 +194,7 @@ public sealed class SerialSimulation : ICellularPottsSimulation
         return new SerialSimulation(state, record.Seed, record.FluctuationAmplitude);
     }
 
+    /// <summary>Makes one copy attempt.</summary>
     public AttemptResult Attempt()
     {
         AttemptCount = checked(AttemptCount + 1);
@@ -259,6 +289,7 @@ public sealed class SerialSimulation : ICellularPottsSimulation
             usedFallback);
     }
 
+    /// <summary>Runs one Monte Carlo step: as many attempts as the lattice has sites.</summary>
     public McsSummary RunMcs()
     {
         int accepted = 0;
@@ -287,6 +318,12 @@ public sealed class SerialSimulation : ICellularPottsSimulation
         return new McsSummary(State.SiteCount, accepted, rejected, noOps, fallbacks);
     }
 
+    /// <summary>
+    /// Returns the probability of accepting a copy: 1 when the energy does not rise, otherwise <c>exp(-deltaH /
+    /// fluctuationAmplitude)</c>.
+    /// </summary>
+    /// <param name="deltaH">The energy change.</param>
+    /// <param name="fluctuationAmplitude">The fluctuation amplitude. Higher values accept more copies that raise the energy; 0 accepts none.</param>
     public static double AcceptanceProbability(double deltaH, double fluctuationAmplitude)
     {
         if (double.IsNaN(deltaH))
@@ -312,6 +349,9 @@ public sealed class SerialSimulation : ICellularPottsSimulation
         return StrictMath.Exp(-deltaH / fluctuationAmplitude);
     }
 
+    /// <summary>Returns whether a random value accepts a copy.</summary>
+    /// <param name="probability">The acceptance probability.</param>
+    /// <param name="acceptanceRandomValue">A random value from 0 up to, but not including, 1.</param>
     public static bool ShouldAccept(double probability, double acceptanceRandomValue)
     {
         if (!double.IsFinite(probability) || probability < 0 || probability > 1)

@@ -7,6 +7,18 @@ using Rowles.Morphogenesis.Model;
 namespace Rowles.Morphogenesis.Snapshots;
 
 /// <summary>A compact diagnostic view of one experiment state; it is not a restart checkpoint.</summary>
+/// <param name="SnapshotSchemaVersion">The version of this snapshot.</param>
+/// <param name="ModelVersion">The version of the model.</param>
+/// <param name="ExperimentId">The experiment ID from the manifest.</param>
+/// <param name="ReplicateId">The experiment ID and the replicate number, which starts at 1.</param>
+/// <param name="ReplicateIndex">The replicate index, from 0.</param>
+/// <param name="Seed">The replicate seed.</param>
+/// <param name="Mcs">The Monte Carlo step.</param>
+/// <param name="GridWidth">The lattice width in sites.</param>
+/// <param name="GridHeight">The lattice height in sites.</param>
+/// <param name="CellIds">The cell ID of every site, row by row.</param>
+/// <param name="Cells">The state of every cell.</param>
+/// <param name="CellTypes">The cell types in ID order.</param>
 public sealed record ExperimentSnapshot(
     int SnapshotSchemaVersion,
     string ModelVersion,
@@ -21,10 +33,15 @@ public sealed record ExperimentSnapshot(
     SnapshotCellState[] Cells,
     CellTypeDefinition[] CellTypes)
 {
+    /// <summary>The snapshot version that this library reads and writes.</summary>
     public const int CurrentSchemaVersion = 1;
 
+    /// <summary>The model version that this library records.</summary>
     public const string CurrentModelVersion = "serial-cpm-v1";
 
+    /// <summary>Checks that the snapshot is complete and consistent.</summary>
+    /// <exception cref="ArgumentException">A value is missing, out of range or conflicts with another.</exception>
+    /// <exception cref="NotSupportedException">The snapshot has another schema or model version.</exception>
     public void Validate()
     {
         ArgumentNullException.ThrowIfNull(CellIds);
@@ -107,8 +124,11 @@ public sealed record ExperimentSnapshot(
         }
     }
 
+    /// <summary>Converts the snapshot to JSON.</summary>
     public string ToJson() => JsonSerializer.Serialize(this, MorphogenesisJsonContext.Instance.ExperimentSnapshot);
 
+    /// <summary>Reads and checks a snapshot.</summary>
+    /// <param name="json">JSON from <see cref="ToJson"/>.</param>
     public static ExperimentSnapshot FromJson(string json)
     {
         ArgumentNullException.ThrowIfNull(json);
@@ -118,6 +138,13 @@ public sealed record ExperimentSnapshot(
         return snapshot;
     }
 
+    /// <summary>Copies the current state of a simulation.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="replicateId">The replicate ID.</param>
+    /// <param name="replicateIndex">The replicate index, from 0.</param>
+    /// <param name="seed">The replicate seed.</param>
+    /// <param name="mcs">The current Monte Carlo step.</param>
+    /// <param name="state">The state to copy.</param>
     public static ExperimentSnapshot Capture(
         ExperimentManifest manifest,
         string replicateId,

@@ -3,8 +3,13 @@ using Rowles.Morphogenesis.Model;
 
 namespace Rowles.Morphogenesis.Energy;
 
+/// <summary>Calculates how the energy would change if one site changed to another cell.</summary>
 public static class EnergyDeltaCalculator
 {
+    /// <summary>Calculates every energy term and both perimeter changes.</summary>
+    /// <param name="state">The current state, which is not changed.</param>
+    /// <param name="targetIndex">The site that would change.</param>
+    /// <param name="newCellId">The cell ID that would replace it.</param>
     public static MoveEvaluation Evaluate(MorphogenesisState state, int targetIndex, int newCellId)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -35,6 +40,11 @@ public static class EnergyDeltaCalculator
             newPerimeterDelta);
     }
 
+    /// <summary>Calculates the change in contact energy. Sites outside a wall count as medium.</summary>
+    /// <param name="state">The current state, which is not changed.</param>
+    /// <param name="targetIndex">The site that would change.</param>
+    /// <param name="oldCellId">The cell ID now at the site.</param>
+    /// <param name="newCellId">The cell ID that would replace it.</param>
     public static double ContactDelta(MorphogenesisState state, int targetIndex, int oldCellId, int newCellId)
     {
         double delta = 0;
@@ -73,6 +83,10 @@ public static class EnergyDeltaCalculator
         return delta;
     }
 
+    /// <summary>Calculates the change in area energy when one site moves between cells.</summary>
+    /// <param name="state">The current state, which is not changed.</param>
+    /// <param name="oldCellId">The cell ID now at the site.</param>
+    /// <param name="newCellId">The cell ID that would replace it.</param>
     public static double AreaDelta(MorphogenesisState state, int oldCellId, int newCellId)
     {
         double delta = 0;
@@ -95,6 +109,12 @@ public static class EnergyDeltaCalculator
         return delta;
     }
 
+    /// <summary>Calculates the change in one cell's perimeter.</summary>
+    /// <param name="state">The current state, which is not changed.</param>
+    /// <param name="targetIndex">The site that would change.</param>
+    /// <param name="cellId">The cell whose perimeter is measured.</param>
+    /// <param name="oldCellId">The cell ID now at the site.</param>
+    /// <param name="newCellId">The cell ID that would replace it.</param>
     public static int PerimeterDelta(MorphogenesisState state, int targetIndex, int cellId, int oldCellId, int newCellId)
     {
         int delta = 0;

@@ -2,6 +2,10 @@ using Rowles.Morphogenesis.Lattice;
 
 namespace Rowles.Morphogenesis.Model;
 
+/// <summary>
+/// The starting point, seed and length of a serial run. It rebuilds the run from its first attempt with
+/// <see cref="Dynamics.SerialSimulation.FromReplayRecord"/>.
+/// </summary>
 public sealed class SimulationReplayRecord
 {
     private readonly CellReplayParameters[] _cells;
@@ -43,26 +47,37 @@ public sealed class SimulationReplayRecord
         _contactEnergies = (double[,])contactEnergies.Clone();
     }
 
+    /// <summary>The model version that this library records.</summary>
     public const string SerialKernelVersion = "serial-cpm-v1";
 
+    /// <summary>The record format that this library reads and writes.</summary>
     public const string CurrentReplayFormatVersion = "morphogenesis-replay-v1";
 
+    /// <summary>The lattice width in sites.</summary>
     public int Width { get; }
 
+    /// <summary>The lattice height in sites.</summary>
     public int Height { get; }
 
+    /// <summary>What happens at the lattice edges.</summary>
     public BoundaryMode BoundaryMode { get; }
 
+    /// <summary>The neighbourhoods.</summary>
     public LatticeConventions Conventions { get; }
 
+    /// <summary>The seed of the random generator.</summary>
     public ulong Seed { get; }
 
+    /// <summary>The name of the random generator.</summary>
     public string RandomAlgorithm { get; }
 
+    /// <summary>The model version of the recorded run.</summary>
     public string KernelVersion { get; }
 
+    /// <summary>The format version of this record.</summary>
     public string ReplayFormatVersion { get; }
 
+    /// <summary>The fluctuation amplitude of the recorded run.</summary>
     public double FluctuationAmplitude { get; }
 
     /// <summary>
@@ -77,8 +92,10 @@ public sealed class SimulationReplayRecord
     /// </summary>
     public long CompletedMcs { get; }
 
+    /// <summary>A copy of the cells as they were when the run started.</summary>
     public CellReplayParameters[] Cells => (CellReplayParameters[])_cells.Clone();
 
+    /// <summary>A copy of the contact energies between cell types.</summary>
     public double[,] ContactEnergies => (double[,])_contactEnergies.Clone();
 
     /// <summary>

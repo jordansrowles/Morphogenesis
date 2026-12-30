@@ -5,7 +5,7 @@ The eleven adjacent result files contain the resolved manifests, deterministic s
 ## Source and run environment
 
 - Source commit: `dcde204df5c319001596d726297accea5654a5af`; source tree state: `clean`.
-- .NET SDK: `10.0.403`; .NET runtime: `10.0.14`; production assembly: `1.0.0.0`.
+- .NET SDK: `10.0.403`; .NET runtime: `10.0.14`; library version: `0.1.0`.
 - Host: Debian GNU/Linux 13 (trixie), Linux X64.
 - Execution: `canonical-serial-v1`, with up to three replicates at a time. The number does not affect results.
 - PRNG: `xoshiro256** with SplitMix64`. SplitMix64 expands each seed into the four xoshiro state words.

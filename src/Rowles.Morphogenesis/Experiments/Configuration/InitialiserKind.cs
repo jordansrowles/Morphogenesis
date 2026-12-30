@@ -1,5 +1,6 @@
 namespace Rowles.Morphogenesis.Experiments.Configuration;
 
+/// <summary>The layout of the starting tissue.</summary>
 public enum InitialiserKind
 {
     /// <summary>A compact block of equal rectangular cells.</summary>

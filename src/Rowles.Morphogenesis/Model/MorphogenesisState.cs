@@ -6,11 +6,24 @@ using Rowles.Morphogenesis.Topology;
 
 namespace Rowles.Morphogenesis.Model;
 
+/// <summary>
+/// The lattice and cells of a simulation. A simulation owns its state and changes it, so do not read the state from
+/// another thread while the simulation runs.
+/// </summary>
 public sealed class MorphogenesisState
 {
     private readonly int[] _lattice;
     internal readonly CellRuntime[] Cells;
 
+    /// <summary>Creates a state from a lattice of cell IDs.</summary>
+    /// <param name="width">The lattice width in sites.</param>
+    /// <param name="height">The lattice height in sites.</param>
+    /// <param name="cellIds">The cell ID of every site, row by row. ID 0 is the medium.</param>
+    /// <param name="cells">One definition for every cell on the lattice.</param>
+    /// <param name="contactEnergies">The contact energies between cell types.</param>
+    /// <param name="configuration">The boundary and neighbourhoods. Defaults to <see cref="SimulationConfiguration.PeriodicCanonical"/>.</param>
+    /// <exception cref="ArgumentException">The lattice and cells do not match, a cell is empty or in several pieces, or the lattice is too small for a periodic neighbourhood.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A dimension, cell ID, cell type or cell parameter is out of range.</exception>
     public MorphogenesisState(
         int width,
         int height,
@@ -123,18 +136,25 @@ public sealed class MorphogenesisState
         }
     }
 
+    /// <summary>The lattice width in sites.</summary>
     public int Width { get; }
 
+    /// <summary>The lattice height in sites.</summary>
     public int Height { get; }
 
+    /// <summary>The number of lattice sites.</summary>
     public int SiteCount { get; }
 
+    /// <summary>One more than the highest cell ID. Some IDs below it may be unused.</summary>
     public int CellCapacity => Cells.Length;
 
+    /// <summary>The boundary and neighbourhoods.</summary>
     public SimulationConfiguration Configuration { get; }
 
+    /// <summary>The contact energies between cell types.</summary>
     public ContactEnergyMatrix ContactEnergies { get; }
 
+    /// <summary>Returns the cell ID at a site, or 0 for the medium.</summary>
     public int CellIdAt(int x, int y)
     {
         if ((uint)x >= (uint)Width || (uint)y >= (uint)Height)
@@ -145,6 +165,8 @@ public sealed class MorphogenesisState
         return _lattice[y * Width + x];
     }
 
+    /// <summary>Returns the cell ID at a site, or 0 for the medium.</summary>
+    /// <param name="linearIndex">The site index: <c>y * Width + x</c>.</param>
     public int CellIdAt(int linearIndex)
     {
         if ((uint)linearIndex >= (uint)SiteCount)
@@ -155,6 +177,9 @@ public sealed class MorphogenesisState
         return _lattice[linearIndex];
     }
 
+    /// <summary>Returns the state of a cell.</summary>
+    /// <param name="cellId">The cell ID.</param>
+    /// <exception cref="ArgumentOutOfRangeException">There is no such cell.</exception>
     public CellState GetCellState(int cellId)
     {
         if (cellId <= 0 || cellId >= Cells.Length || !Cells[cellId].IsAlive)
@@ -165,6 +190,9 @@ public sealed class MorphogenesisState
         return CreateCellState(cellId);
     }
 
+    /// <summary>Gets the state of a cell, or returns false when there is no such cell.</summary>
+    /// <param name="cellId">The cell ID.</param>
+    /// <param name="state">The state of the cell when it exists.</param>
     public bool TryGetCellState(int cellId, out CellState state)
     {
         if (cellId <= 0 || cellId >= Cells.Length || !Cells[cellId].IsAlive)
@@ -177,6 +205,8 @@ public sealed class MorphogenesisState
         return true;
     }
 
+    /// <summary>Copies the cell ID of every site, row by row.</summary>
+    /// <param name="destination">A span with room for <see cref="SiteCount"/> values.</param>
     public void CopyCellIdsTo(Span<int> destination)
     {
         if (destination.Length < SiteCount)
@@ -187,10 +217,14 @@ public sealed class MorphogenesisState
         _lattice.AsSpan().CopyTo(destination);
     }
 
+    /// <summary>Returns the cell ID of every site, row by row, in a new array.</summary>
     public int[] GetCellIdsCopy() => (int[])_lattice.Clone();
 
+    /// <summary>Calculates the total energy from the whole lattice. This is slow and meant for checks.</summary>
     public HamiltonianBreakdown RecomputeHamiltonian() => InvariantValidator.RecomputeHamiltonian(this);
 
+    /// <summary>Checks the lattice and the stored cell data against a full recalculation.</summary>
+    /// <exception cref="InvalidOperationException">The state is inconsistent.</exception>
     public void ValidateInvariants() => InvariantValidator.Validate(this);
 
     internal int CellTypeId(int cellId) => cellId == 0 ? 0 : Cells[cellId].CellTypeId;

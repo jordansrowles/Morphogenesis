@@ -8,6 +8,15 @@ using Rowles.Morphogenesis.Snapshots;
 
 namespace Rowles.Morphogenesis.Experiments.Results;
 
+/// <summary>The complete result of an experiment.</summary>
+/// <param name="Manifest">The experiment as it was run.</param>
+/// <param name="Metadata">The software and machine that produced the result.</param>
+/// <param name="Random">The random generator and seed rule.</param>
+/// <param name="ReplicateSeeds">The seed of every replicate in index order.</param>
+/// <param name="Replicates">The result of every replicate in index order.</param>
+/// <param name="Summary">Statistics over the replicates.</param>
+/// <param name="ElapsedMilliseconds">The running time of the whole experiment.</param>
+/// <param name="AllocatedBytes">The managed memory allocated by the process during the experiment.</param>
 public sealed record ExperimentEnsembleResult(
     ExperimentManifest Manifest,
     ExperimentRunMetadata Metadata,
@@ -18,8 +27,12 @@ public sealed record ExperimentEnsembleResult(
     double ElapsedMilliseconds,
     long AllocatedBytes)
 {
+    /// <summary>Converts the result to JSON.</summary>
     public string ToJson() => JsonSerializer.Serialize(this, MorphogenesisJsonContext.Instance.ExperimentEnsembleResult);
 
+    /// <summary>Reads a result and checks that its seeds, counts and statistics agree with its raw data.</summary>
+    /// <param name="json">JSON from <see cref="ToJson"/>.</param>
+    /// <exception cref="JsonException">The result is incomplete or inconsistent.</exception>
     public static ExperimentEnsembleResult FromJson(string json)
     {
         ArgumentNullException.ThrowIfNull(json);

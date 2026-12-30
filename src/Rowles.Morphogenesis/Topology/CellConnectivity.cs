@@ -4,6 +4,7 @@ using Rowles.Morphogenesis.Model;
 
 namespace Rowles.Morphogenesis.Topology;
 
+/// <summary>Checks whether cells are in one piece.</summary>
 public static class CellConnectivity
 {
     private const uint CardinalRingBits = (1u << 1) | (1u << 3) | (1u << 4) | (1u << 6);
@@ -47,6 +48,9 @@ public static class CellConnectivity
         return componentCounts;
     }
 
+    /// <summary>Counts the separate pieces of a cell.</summary>
+    /// <param name="state">The current state, which is not changed.</param>
+    /// <param name="cellId">The cell ID.</param>
     public static int CountComponents(MorphogenesisState state, int cellId)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -89,6 +93,13 @@ public static class CellConnectivity
         return componentCount;
     }
 
+    /// <summary>
+    /// Checks whether a cell stays in one piece when it loses a site. Nearby sites usually decide this; otherwise the
+    /// whole cell is searched.
+    /// </summary>
+    /// <param name="state">The current state, which is not changed.</param>
+    /// <param name="targetIndex">A site that belongs to a cell.</param>
+    /// <param name="workspace">Memory for the search.</param>
     public static ConnectivityEvaluation EvaluateRemoval(
         MorphogenesisState state,
         int targetIndex,

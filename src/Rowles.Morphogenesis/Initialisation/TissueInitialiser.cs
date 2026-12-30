@@ -9,6 +9,9 @@ namespace Rowles.Morphogenesis.Initialisation;
 /// <summary>Builds the starting tissue that a manifest describes.</summary>
 public static class TissueInitialiser
 {
+    /// <summary>Builds the starting tissue.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="seed">The seed for random choices.</param>
     public static MorphogenesisState Create(ExperimentManifest manifest, ulong seed)
     {
         ArgumentNullException.ThrowIfNull(manifest);

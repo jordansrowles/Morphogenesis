@@ -3,6 +3,9 @@ namespace Rowles.Morphogenesis.Experiments.Random;
 /// <summary>Derives a replicate seed by mixing the base seed plus the SplitMix64 golden-ratio step times index plus one.</summary>
 public static class ReplicateSeedDerivation
 {
+    /// <summary>Returns the seed of one replicate.</summary>
+    /// <param name="baseSeed">The base seed of the experiment.</param>
+    /// <param name="replicateIndex">The replicate index, from 0.</param>
     public static ulong Derive(ulong baseSeed, int replicateIndex)
     {
         if (replicateIndex < 0)
@@ -14,6 +17,9 @@ public static class ReplicateSeedDerivation
         return Mix(input);
     }
 
+    /// <summary>Returns the seeds of the first replicates and checks that they differ.</summary>
+    /// <param name="baseSeed">The base seed of the experiment.</param>
+    /// <param name="replicateCount">The number of seeds.</param>
     public static ulong[] DeriveRange(ulong baseSeed, int replicateCount)
     {
         if (replicateCount <= 0)

@@ -3,6 +3,7 @@ namespace Rowles.Morphogenesis.Random;
 /// <summary>xoshiro256** seeded with SplitMix64; deterministic simulation randomness, not cryptography.</summary>
 public sealed class Xoshiro256StarStar : IRandomSource
 {
+    /// <summary>The algorithm name recorded in results.</summary>
     public const string AlgorithmName = "xoshiro256** with SplitMix64";
 
     private ulong _state0;
@@ -10,6 +11,8 @@ public sealed class Xoshiro256StarStar : IRandomSource
     private ulong _state2;
     private ulong _state3;
 
+    /// <summary>Creates a generator from a seed.</summary>
+    /// <param name="seed">Any value, including 0.</param>
     public Xoshiro256StarStar(ulong seed)
     {
         SplitMix64 splitMix = new(seed);
@@ -19,6 +22,8 @@ public sealed class Xoshiro256StarStar : IRandomSource
         _state3 = splitMix.NextUInt64();
     }
 
+    /// <summary>Creates a generator that continues from a saved state.</summary>
+    /// <param name="state">A state from <see cref="CaptureState"/>. It cannot be all zero.</param>
     public Xoshiro256StarStar(RandomGeneratorState state)
     {
         if ((state.State0 | state.State1 | state.State2 | state.State3) == 0)
@@ -32,6 +37,7 @@ public sealed class Xoshiro256StarStar : IRandomSource
     /// <summary>Returns the current state. A generator built from it produces the same sequence from here on.</summary>
     public RandomGeneratorState CaptureState() => new(_state0, _state1, _state2, _state3);
 
+    /// <summary>Returns the next 64 random bits.</summary>
     public ulong NextUInt64()
     {
         ulong result = RotateLeft(_state1 * 5, 7) * 9;
@@ -45,6 +51,7 @@ public sealed class Xoshiro256StarStar : IRandomSource
         return result;
     }
 
+    /// <inheritdoc/>
     public int NextInt(int exclusiveUpperBound)
     {
         if (exclusiveUpperBound <= 0)
@@ -64,6 +71,7 @@ public sealed class Xoshiro256StarStar : IRandomSource
         }
     }
 
+    /// <inheritdoc/>
     public double NextDouble() => (NextUInt64() >> 11) * (1.0 / 9007199254740992.0);
 
     private static ulong RotateLeft(ulong value, int shift) => (value << shift) | (value >> (64 - shift));

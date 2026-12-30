@@ -11,51 +11,76 @@ namespace Rowles.Morphogenesis.Experiments;
 /// <summary>A complete, versioned description of one reproducible serial CPM experiment.</summary>
 public sealed record ExperimentManifest
 {
+    /// <summary>The manifest version that this library reads and writes.</summary>
     public const int CurrentSchemaVersion = 1;
 
     private static readonly JsonSerializerOptions _serialiserOptions = CreateOptions();
 
+    /// <summary>The version of this manifest.</summary>
     public required int SchemaVersion { get; init; }
 
+    /// <summary>
+    /// A short name for files and results. It can contain letters, digits, dots, underscores and hyphens.
+    /// </summary>
     public required string ExperimentId { get; init; }
 
+    /// <summary>A readable name.</summary>
     public required string Name { get; init; }
 
+    /// <summary>The lattice width in sites.</summary>
     public required int GridWidth { get; init; }
 
+    /// <summary>The lattice height in sites.</summary>
     public required int GridHeight { get; init; }
 
+    /// <summary>What happens at the lattice edges.</summary>
     public required BoundaryMode BoundaryMode { get; init; }
 
+    /// <summary>The neighbours that a site can copy.</summary>
     public required CopyNeighbourhood CopyNeighbourhood { get; init; }
 
+    /// <summary>The neighbours that count towards contact energy.</summary>
     public required ContactCouplingNeighbourhood ContactCouplingNeighbourhood { get; init; }
 
+    /// <summary>The neighbours that count towards a cell perimeter.</summary>
     public required PerimeterNeighbourhood PerimeterNeighbourhood { get; init; }
 
+    /// <summary>The neighbours that hold a cell together.</summary>
     public required ConnectivityAdjacency ConnectivityAdjacency { get; init; }
 
+    /// <summary>How copy attempts are sampled.</summary>
     public required ExperimentKernel Kernel { get; init; }
 
+    /// <summary>The seed from which every replicate seed is derived.</summary>
     public required ulong BaseSeed { get; init; }
 
+    /// <summary>The number of Monte Carlo steps in each replicate.</summary>
     public required int McsCount { get; init; }
 
+    /// <summary>The starting tissue.</summary>
     public required InitialiserConfiguration Initialiser { get; init; }
 
+    /// <summary>The cell types in ID order. The first is the medium.</summary>
     public required CellTypeDefinition[] CellTypes { get; init; }
 
     /// <summary>Square contact-energy matrix indexed by cell type ID.</summary>
     public required double[][] ContactEnergies { get; init; }
 
+    /// <summary>The mechanics of every cell type that has none of its own.</summary>
     public required CellMechanicsConfiguration Mechanics { get; init; }
 
+    /// <summary>The fluctuation amplitude. Higher values accept more copies that raise the energy.</summary>
     public required double FluctuationAmplitude { get; init; }
 
+    /// <summary>What to record and when.</summary>
     public required MeasurementConfiguration Measurements { get; init; }
 
+    /// <summary>The number of independent runs.</summary>
     public required int ReplicateCount { get; init; }
 
+    /// <summary>Checks that the manifest is complete and consistent.</summary>
+    /// <exception cref="ArgumentException">A setting is missing, out of range or conflicts with another.</exception>
+    /// <exception cref="NotSupportedException">The manifest has another schema version.</exception>
     public void Validate()
     {
         if (SchemaVersion != CurrentSchemaVersion)
@@ -146,10 +171,16 @@ public sealed record ExperimentManifest
     /// <summary>Returns the mechanics that cells of one type use.</summary>
     public CellMechanicsConfiguration GetMechanics(int typeId) => CellTypes[typeId].Mechanics ?? Mechanics;
 
+    /// <summary>Converts the manifest to JSON.</summary>
     public string ToJson() => JsonSerializer.Serialize(this, MorphogenesisJsonContext.Instance.ExperimentManifest);
 
+    /// <summary>
+    /// Returns a copy of the JSON options for manifests: camel case, indented, and unknown settings are errors.
+    /// </summary>
     public static JsonSerializerOptions CreateSerialiserOptions() => new(_serialiserOptions);
 
+    /// <summary>Reads and checks a manifest.</summary>
+    /// <param name="json">The manifest as JSON.</param>
     public static ExperimentManifest FromJson(string json)
     {
         ArgumentNullException.ThrowIfNull(json);
@@ -159,6 +190,8 @@ public sealed record ExperimentManifest
         return manifest;
     }
 
+    /// <summary>Reads and checks a manifest file.</summary>
+    /// <param name="path">The path of a JSON file.</param>
     public static ExperimentManifest ReadJson(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);

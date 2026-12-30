@@ -11,6 +11,8 @@ public static class CellMeasurementCalculator
     /// Returns one measurement per cell in cell ID order. Cells that cross a periodic edge are unwrapped first. A cell
     /// that wraps right round the lattice and meets itself has no unique centroid or axes.
     /// </summary>
+    /// <param name="state">The state to measure.</param>
+    /// <param name="neighbourhood">The neighbours that count as contacts.</param>
     public static CellMeasurement[] Measure(MorphogenesisState state, ContactCouplingNeighbourhood neighbourhood)
     {
         ArgumentNullException.ThrowIfNull(state);

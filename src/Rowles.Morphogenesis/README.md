@@ -2,6 +2,10 @@
 
 Reproducible two-dimensional Cellular Potts Model simulations for .NET. The same seed gives the same result on every platform.
 
+```sh
+dotnet add package Morphogenesis
+```
+
 ```csharp
 using Rowles.Morphogenesis.Dynamics;
 using Rowles.Morphogenesis.Lattice;

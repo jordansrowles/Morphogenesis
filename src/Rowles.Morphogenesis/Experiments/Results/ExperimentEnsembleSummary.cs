@@ -3,6 +3,12 @@ using Rowles.Morphogenesis.Measurements;
 
 namespace Rowles.Morphogenesis.Experiments.Results;
 
+/// <summary>Statistics over all replicates of an experiment.</summary>
+/// <param name="AttemptedReplicates">All replicates.</param>
+/// <param name="SuccessfulReplicates">Replicates that finished.</param>
+/// <param name="FailedReplicates">Replicates that stopped with an error.</param>
+/// <param name="FailurePolicy">How the statistics treat failed replicates.</param>
+/// <param name="FinalMetricStatistics">Statistics of the final measurements, by metric name.</param>
 public sealed record ExperimentEnsembleSummary(
     int AttemptedReplicates,
     int SuccessfulReplicates,
@@ -10,6 +16,9 @@ public sealed record ExperimentEnsembleSummary(
     string FailurePolicy,
     Dictionary<string, MetricStatistics> FinalMetricStatistics)
 {
+    /// <summary>Calculates the statistics of a set of replicates.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="replicates">One result for every replicate in the manifest.</param>
     public static ExperimentEnsembleSummary Create(
         ExperimentManifest manifest,
         IReadOnlyList<ExperimentReplicateResult> replicates)

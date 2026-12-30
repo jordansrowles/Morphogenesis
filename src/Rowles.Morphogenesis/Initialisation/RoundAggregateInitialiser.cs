@@ -14,6 +14,9 @@ public static class RoundAggregateInitialiser
 {
     private const int EveningPasses = 6;
 
+    /// <summary>Builds the starting tissue.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="seed">The seed for random choices.</param>
     public static MorphogenesisState Create(ExperimentManifest manifest, ulong seed)
     {
         ArgumentNullException.ThrowIfNull(manifest);

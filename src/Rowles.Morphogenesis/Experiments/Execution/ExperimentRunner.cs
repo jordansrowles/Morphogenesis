@@ -11,6 +11,12 @@ namespace Rowles.Morphogenesis.Experiments.Execution;
 /// <summary>Runs the independent replicates of an experiment.</summary>
 public static class ExperimentRunner
 {
+    /// <summary>
+    /// Runs every replicate. A replicate that fails is recorded in the result and does not stop the others.
+    /// </summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="options">How to run it, or null for the defaults.</param>
+    /// <exception cref="OperationCanceledException">The run was cancelled through <see cref="ExperimentRunOptions.CancellationToken"/>.</exception>
     public static ExperimentEnsembleResult Run(ExperimentManifest manifest, ExperimentRunOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(manifest);
@@ -81,6 +87,9 @@ public static class ExperimentRunner
         }
     }
 
+    /// <summary>Runs one replicate on the calling thread.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="replicateIndex">The replicate index, from 0.</param>
     public static ExperimentReplicateResult RunReplicate(ExperimentManifest manifest, int replicateIndex)
     {
         ArgumentNullException.ThrowIfNull(manifest);

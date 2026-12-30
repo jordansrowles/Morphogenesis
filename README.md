@@ -67,7 +67,9 @@ Seeded serial runs are intended to be reproducible. A replay record rebuilds a r
 
 ## Packages
 
-The projects below are set up as NuGet packages. They are not published yet.
+```sh
+dotnet add package Morphogenesis
+```
 
 | Package | Project | Contents |
 | --- | --- | --- |

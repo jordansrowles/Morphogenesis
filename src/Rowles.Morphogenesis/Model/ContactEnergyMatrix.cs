@@ -1,9 +1,13 @@
 namespace Rowles.Morphogenesis.Model;
 
+/// <summary>A symmetric table of contact energies between cell types. Type 0 is the medium.</summary>
 public sealed class ContactEnergyMatrix
 {
     private readonly double[] _values;
 
+    /// <summary>Copies the energies from a square array.</summary>
+    /// <param name="values">The energies, indexed by two cell type IDs.</param>
+    /// <exception cref="ArgumentException">The array is empty, not square, not symmetric or contains a value that is not finite.</exception>
     public ContactEnergyMatrix(double[,] values)
     {
         ArgumentNullException.ThrowIfNull(values);
@@ -38,8 +42,12 @@ public sealed class ContactEnergyMatrix
 
     internal ReadOnlySpan<double> Values => _values;
 
+    /// <summary>The number of cell types, including the medium.</summary>
     public int TypeCount { get; }
 
+    /// <summary>The energy of one contact between two types.</summary>
+    /// <param name="firstType">A cell type ID.</param>
+    /// <param name="secondType">A cell type ID.</param>
     public double this[int firstType, int secondType]
     {
         get
@@ -79,6 +87,7 @@ public sealed class ContactEnergyMatrix
         return new ContactEnergyMatrix(values);
     }
 
+    /// <summary>Copies the energies to an array of rows.</summary>
     public double[][] ToRows()
     {
         double[][] rows = new double[TypeCount][];
@@ -90,6 +99,7 @@ public sealed class ContactEnergyMatrix
         return rows;
     }
 
+    /// <summary>Copies the energies to a two-dimensional array.</summary>
     public double[,] ToArray()
     {
         double[,] result = new double[TypeCount, TypeCount];

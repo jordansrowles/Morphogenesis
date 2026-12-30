@@ -13,11 +13,14 @@ public sealed class CellTracker
     private readonly Dictionary<int, CellMeasurement> _previous = [];
     private long _previousMcs = -1;
 
+    /// <summary>Starts without earlier measurements. The first measurement has no movement.</summary>
     public CellTracker()
     {
     }
 
     /// <summary>Continues from an earlier measurement.</summary>
+    /// <param name="mcs">The Monte Carlo step of the earlier measurement.</param>
+    /// <param name="measurements">The earlier measurement of every cell.</param>
     public CellTracker(long mcs, IEnumerable<CellMeasurement> measurements)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(mcs);
@@ -29,6 +32,10 @@ public sealed class CellTracker
         }
     }
 
+    /// <summary>Measures every cell and adds its movement since the earlier measurements.</summary>
+    /// <param name="state">The state to measure.</param>
+    /// <param name="neighbourhood">The neighbours that count as contacts.</param>
+    /// <param name="mcs">The current Monte Carlo step. It must be later than the previous one.</param>
     public CellMeasurement[] Measure(MorphogenesisState state, ContactCouplingNeighbourhood neighbourhood, long mcs)
     {
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(mcs, _previousMcs);

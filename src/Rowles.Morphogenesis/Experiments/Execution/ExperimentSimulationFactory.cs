@@ -7,8 +7,12 @@ using Rowles.Morphogenesis.Model;
 
 namespace Rowles.Morphogenesis.Experiments.Execution;
 
+/// <summary>Creates the simulations that a manifest describes.</summary>
 public static class ExperimentSimulationFactory
 {
+    /// <summary>Creates one replicate at its starting tissue.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="replicateIndex">The replicate index, from 0.</param>
     public static ExperimentSimulationInstance Create(
         ExperimentManifest manifest,
         int replicateIndex)

@@ -6,6 +6,9 @@ namespace Rowles.Morphogenesis.Lattice;
 /// <summary>Converts a lattice to and from compact text rows such as <c>12x0 4x1 4x2</c>.</summary>
 public static class LatticeRows
 {
+    /// <summary>Converts cell IDs to one string per row.</summary>
+    /// <param name="cellIds">The cell ID of every site, row by row.</param>
+    /// <param name="width">The lattice width in sites.</param>
     public static string[] Encode(ReadOnlySpan<int> cellIds, int width)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(width, 1);
@@ -43,6 +46,12 @@ public static class LatticeRows
         return rows;
     }
 
+    /// <summary>Converts text rows to cell IDs.</summary>
+    /// <param name="rows">One string per lattice row.</param>
+    /// <param name="width">The lattice width in sites.</param>
+    /// <param name="height">The lattice height in sites.</param>
+    /// <returns>The cell ID of every site, row by row.</returns>
+    /// <exception cref="ArgumentException">A row is malformed or has the wrong length, or there are too few or too many rows.</exception>
     public static int[] Decode(IReadOnlyList<string> rows, int width, int height)
     {
         ArgumentNullException.ThrowIfNull(rows);

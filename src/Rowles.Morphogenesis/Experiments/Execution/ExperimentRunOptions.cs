@@ -12,10 +12,15 @@ public sealed record ExperimentRunOptions
     /// <summary>Receives the completed and total replicate counts. Calls never overlap.</summary>
     public Action<int, int>? Progress { get; init; }
 
+    /// <summary>
+    /// The source commit to record in the result. Checkpoints can only be continued with the same commit.
+    /// </summary>
     public string? SoftwareCommit { get; init; }
 
+    /// <summary>The .NET SDK version to record in the result.</summary>
     public string? SdkVersion { get; init; }
 
+    /// <summary>Whether the source had uncommitted changes, to record in the result: clean, dirty or unknown.</summary>
     public string SourceTreeState { get; init; } = "unknown";
 
     /// <summary>

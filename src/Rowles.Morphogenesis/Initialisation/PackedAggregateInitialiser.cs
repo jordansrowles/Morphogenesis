@@ -7,6 +7,9 @@ namespace Rowles.Morphogenesis.Initialisation;
 /// <summary>Builds a compact deterministic rectangle of connected cells and shuffles their A/B labels.</summary>
 public static class PackedAggregateInitialiser
 {
+    /// <summary>Builds the starting tissue.</summary>
+    /// <param name="manifest">The experiment.</param>
+    /// <param name="seed">The seed for random choices.</param>
     public static PackedAggregateInitialisation Create(ExperimentManifest manifest, ulong seed)
     {
         ArgumentNullException.ThrowIfNull(manifest);

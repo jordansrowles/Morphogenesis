@@ -5,8 +5,12 @@ using Rowles.Morphogenesis.Topology;
 
 namespace Rowles.Morphogenesis.Diagnostics;
 
+/// <summary>Checks a state against slow, complete recalculations.</summary>
 public static class InvariantValidator
 {
+    /// <summary>Checks areas, perimeters, cell types and that every cell is in one piece.</summary>
+    /// <param name="state">The state to check.</param>
+    /// <exception cref="InvalidOperationException">The state is inconsistent.</exception>
     public static void Validate(MorphogenesisState state)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -73,6 +77,8 @@ public static class InvariantValidator
         }
     }
 
+    /// <summary>Calculates the total energy from the whole lattice.</summary>
+    /// <param name="state">The state to measure.</param>
     public static HamiltonianBreakdown RecomputeHamiltonian(MorphogenesisState state)
     {
         ArgumentNullException.ThrowIfNull(state);

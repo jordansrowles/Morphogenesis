@@ -2,14 +2,19 @@ using System.Text.Json.Serialization;
 
 namespace Rowles.Morphogenesis.Experiments.Configuration;
 
+/// <summary>The starting tissue of an experiment.</summary>
 public sealed record InitialiserConfiguration
 {
+    /// <summary>The layout.</summary>
     public required InitialiserKind Kind { get; init; }
 
+    /// <summary>The number of cells.</summary>
     public required int CellCount { get; init; }
 
+    /// <summary>The intended starting area of each cell in sites. Layouts may round it.</summary>
     public required int ApproximateTargetCellArea { get; init; }
 
+    /// <summary>The first cell type.</summary>
     public required int TypeAId { get; init; }
 
     /// <summary>The second cell type. Omit it for a tissue with one cell type.</summary>

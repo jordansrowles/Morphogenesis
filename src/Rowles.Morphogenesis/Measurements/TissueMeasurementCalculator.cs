@@ -7,6 +7,11 @@ namespace Rowles.Morphogenesis.Measurements;
 /// <summary>Measures unordered pairs of neighbouring sites that belong to different cells, or to a cell and the medium.</summary>
 public static class TissueMeasurementCalculator
 {
+    /// <summary>Measures a whole tissue.</summary>
+    /// <param name="state">The state to measure.</param>
+    /// <param name="typeAId">The first cell type.</param>
+    /// <param name="typeBId">The second cell type, or null when there is only one.</param>
+    /// <param name="neighbourhood">The neighbours that count as contacts.</param>
     public static TissueMeasurements Measure(
         MorphogenesisState state,
         int typeAId,
