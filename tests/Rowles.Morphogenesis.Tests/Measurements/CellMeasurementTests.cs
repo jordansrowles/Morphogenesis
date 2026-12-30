@@ -87,6 +87,13 @@ public sealed class CellMeasurementTests
             Assert.Equal(
                 2 * tissue.HomotypicInterfacesByType.Sum(count => count.Count),
                 cells.Sum(cell => (long)cell.SameTypeContactCount));
+            foreach (int typeId in new[] { 1, 2 })
+            {
+                Assert.Equal(
+                    tissue.MediumInterfacesByType[typeId - 1].Count,
+                    cells.Where(cell => cell.CellTypeId == typeId).Sum(cell => (long)cell.MediumContactCount));
+            }
+
             foreach (CellMeasurement cell in cells)
             {
                 AssertMatchesDirectCalculation(state, cell, neighbourhood);

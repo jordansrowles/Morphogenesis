@@ -4,7 +4,7 @@ using Rowles.Morphogenesis.Model;
 
 namespace Rowles.Morphogenesis.Measurements;
 
-/// <summary>Measures unordered cell-cell neighbour pairs; medium contacts are excluded.</summary>
+/// <summary>Measures unordered pairs of neighbouring sites that belong to different cells, or to a cell and the medium.</summary>
 public static class TissueMeasurementCalculator
 {
     public static TissueMeasurements Measure(
@@ -44,6 +44,7 @@ public static class TissueMeasurementCalculator
         long heterotypicCount = 0;
         long totalCellCellCount = 0;
         long[] homotypicCounts = new long[state.ContactEnergies.TypeCount];
+        long[] mediumCounts = new long[state.ContactEnergies.TypeCount];
         List<int>[] sameTypeNeighbours = new List<int>[cellStates.Length];
         for (int cellId = 1; cellId < present.Length; cellId++)
         {
@@ -72,8 +73,14 @@ public static class TissueMeasurementCalculator
                 }
 
                 int secondCellId = lattice[neighbourIndex];
-                if (firstCellId == 0 || secondCellId == 0 || firstCellId == secondCellId)
+                if (firstCellId == secondCellId)
                 {
+                    continue;
+                }
+
+                if (firstCellId == 0 || secondCellId == 0)
+                {
+                    mediumCounts[cellStates[Math.Max(firstCellId, secondCellId)].CellTypeId]++;
                     continue;
                 }
 
@@ -129,10 +136,12 @@ public static class TissueMeasurementCalculator
         }
 
         List<TypeInterfaceCount> homotypic = [];
+        List<TypeInterfaceCount> medium = [];
         List<TypeDomainCount> domains = [];
         for (int typeId = 1; typeId < state.ContactEnergies.TypeCount; typeId++)
         {
             homotypic.Add(new TypeInterfaceCount(typeId, homotypicCounts[typeId]));
+            medium.Add(new TypeInterfaceCount(typeId, mediumCounts[typeId]));
             (int domainCount, int largestDomain) = CountDomains(typeId, present, cellStates, sameTypeNeighbours);
             domains.Add(new TypeDomainCount(typeId, domainCount, largestDomain));
         }
@@ -150,7 +159,8 @@ public static class TissueMeasurementCalculator
             biologicalCellCount == 0 ? 0 : (double)totalPerimeter / biologicalCellCount,
             biologicalCellCount == 0 ? 0 : minimumPerimeter,
             maximumPerimeter,
-            domains.ToArray());
+            domains.ToArray(),
+            medium.ToArray());
     }
 
     private static (int Count, int Largest) CountDomains(

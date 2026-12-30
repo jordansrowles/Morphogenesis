@@ -208,6 +208,7 @@ public sealed record ExperimentEnsembleResult(
     private static void ValidateMeasurements(TissueMeasurements measurements, int cellTypeCount)
     {
         if (measurements.HomotypicInterfacesByType is null || measurements.DomainsByType is null ||
+            measurements.MediumInterfacesByType is null || measurements.MediumInterfacesByType.Length != cellTypeCount - 1 ||
             measurements.HomotypicInterfacesByType.Length != cellTypeCount - 1 ||
             measurements.DomainsByType.Length != cellTypeCount - 1 || measurements.HeterotypicInterfaceCount < 0 ||
             measurements.TotalCellCellInterfaceCount < 0 || measurements.HeterotypicInterfaceCount > measurements.TotalCellCellInterfaceCount ||
@@ -228,7 +229,9 @@ public sealed record ExperimentEnsembleResult(
         {
             TypeInterfaceCount? homotypic = measurements.HomotypicInterfacesByType[index];
             TypeDomainCount? domains = measurements.DomainsByType[index];
-            if (homotypic is null || domains is null || homotypic.TypeId != index + 1 || homotypic.Count < 0 ||
+            TypeInterfaceCount? medium = measurements.MediumInterfacesByType[index];
+            if (medium is null || medium.TypeId != index + 1 || medium.Count < 0 ||
+                homotypic is null || domains is null || homotypic.TypeId != index + 1 || homotypic.Count < 0 ||
                 domains.TypeId != index + 1 || domains.DomainCount < 0 || domains.LargestDomainCellCount < 0)
             {
                 throw new JsonException("A tissue measurement has invalid type-specific contact or domain data.");
@@ -257,7 +260,8 @@ public sealed record ExperimentEnsembleResult(
         first.MeanCellPerimeter == second.MeanCellPerimeter &&
         first.MinimumCellPerimeter == second.MinimumCellPerimeter &&
         first.MaximumCellPerimeter == second.MaximumCellPerimeter &&
-        first.DomainsByType.SequenceEqual(second.DomainsByType);
+        first.DomainsByType.SequenceEqual(second.DomainsByType) &&
+        first.MediumInterfacesByType.SequenceEqual(second.MediumInterfacesByType);
 
     private static void ValidateSummary(ExperimentEnsembleSummary stored, ExperimentEnsembleSummary recomputed)
     {

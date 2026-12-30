@@ -1,4 +1,5 @@
 using Rowles.Morphogenesis.Experiments.Random;
+using Rowles.Morphogenesis.Measurements;
 
 namespace Rowles.Morphogenesis.Experiments.Results;
 
@@ -76,6 +77,10 @@ public sealed record ExperimentEnsembleSummary(
             int capturedTypeId = typeId;
             statistics[$"homotypic-interface-count.type-{typeId}"] = MetricStatistics.From(successful.Select(result =>
                 (double)result.FinalMeasurements!.HomotypicInterfacesByType[capturedTypeId - 1].Count));
+            statistics[$"medium-interface-count.type-{typeId}"] = MetricStatistics.From(successful.Select(result =>
+                (double)result.FinalMeasurements!.MediumInterfacesByType[capturedTypeId - 1].Count));
+            statistics[$"medium-interface-fraction.type-{typeId}"] = MetricStatistics.From(successful.Select(result =>
+                GetMediumFraction(result.FinalMeasurements!, capturedTypeId)));
             statistics[$"type-domain-count.type-{typeId}"] = MetricStatistics.From(successful.Select(result =>
                 (double)result.FinalMeasurements!.DomainsByType[capturedTypeId - 1].DomainCount));
         }
@@ -87,5 +92,12 @@ public sealed record ExperimentEnsembleSummary(
             replicates.Count - succeeded,
             "Metric statistics use successful replicates with a final measurement; attempted, successful, and failed counts remain explicit.",
             statistics);
+    }
+
+    /// <summary>The share of all contacts with the medium that belongs to one cell type.</summary>
+    private static double GetMediumFraction(TissueMeasurements measurements, int typeId)
+    {
+        long total = measurements.MediumInterfacesByType.Sum(count => count.Count);
+        return total == 0 ? 0 : (double)measurements.MediumInterfacesByType[typeId - 1].Count / total;
     }
 }

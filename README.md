@@ -17,7 +17,17 @@ The repository also contains a reusable quality-diversity layer:
 - `Rowles.Morphogenesis.Evolution` adapts Morphogenesis experiments to `Rowles.Evolution` without coupling the generic library back to the simulator.
 - `Rowles.StrictMaths` supplies portable elementary functions for reproducibility-sensitive paths.
 
-The experiment framework resolves versioned manifests, initialises packed cell aggregates, runs independent replicates sequentially through the canonical serial kernel, and records measurements, snapshots and provenance. The headless runner and canonical experiment pack are documented in [`experiments/README.md`](experiments/README.md). Archived results and their scientific interpretation are documented in [`experiments/results/README.md`](experiments/results/README.md).
+The experiment framework runs versioned JSON manifests and records measurements, snapshots and provenance. It can:
+
+- start from packed cells, a round tissue, an explicit lattice or a segmented image
+- give each cell type its own size, stiffness and contact energies
+- run replicates in parallel with the same results as a sequential run
+- save progress and continue an interrupted run with an identical trajectory
+- measure the shape, contacts and movement of every cell, and export tables as CSV
+
+Matched runs agree statistically with [Artistoo](https://artistoo.net/), an independent simulator; see [`experiments/comparison/README.md`](experiments/comparison/README.md).
+
+The headless runner and canonical experiment pack are documented in [`experiments/README.md`](experiments/README.md). Archived results and their scientific interpretation are documented in [`experiments/results/README.md`](experiments/results/README.md).
 
 ## Terminal player
 
@@ -53,7 +63,18 @@ Run the deterministic synthetic baseline and bounded Morphogenesis QD proving ca
 dotnet run --project benchmarks/Rowles.Evolution.Benchmarks --configuration Release
 ```
 
-Seeded serial runs are intended to be reproducible. Replay records capture the initial run inputs, seed, model configuration and executed attempt count so a run can be reconstructed from attempt zero.
+Seeded serial runs are intended to be reproducible. A replay record rebuilds a run from its first attempt. A checkpoint stores the complete state and continues from where the run stopped.
+
+## Packages
+
+The projects below are set up as NuGet packages. They are not published yet.
+
+| Package | Project | Contents |
+| --- | --- | --- |
+| `Morphogenesis` | `src/Rowles.Morphogenesis` | The simulator and experiment framework |
+| `Rowles.StrictMaths` | `src/Rowles.StrictMaths` | Portable elementary functions; `Morphogenesis` depends on it |
+
+Both libraries are compatible with NativeAOT. CI checks that a NativeAOT build reaches the same final states as a normal build.
 
 ## Licence
 

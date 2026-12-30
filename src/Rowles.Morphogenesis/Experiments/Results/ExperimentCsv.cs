@@ -21,7 +21,8 @@ public static class ExperimentCsv
             {
                 $"type_{type.TypeId}_homotypic_interface_count",
                 $"type_{type.TypeId}_domain_count",
-                $"type_{type.TypeId}_largest_domain_cell_count"
+                $"type_{type.TypeId}_largest_domain_cell_count",
+                $"type_{type.TypeId}_medium_interface_count"
             })
         ]);
         foreach (ExperimentReplicateResult replicate in result.Replicates)
@@ -36,10 +37,12 @@ public static class ExperimentCsv
                     metrics.HeterotypicInterfaceFraction, metrics.TypeACellCount, metrics.TypeBCellCount,
                     metrics.MeanCellArea, metrics.MinimumCellArea, metrics.MaximumCellArea, metrics.MeanCellPerimeter,
                     metrics.MinimumCellPerimeter, metrics.MaximumCellPerimeter,
-                    .. metrics.HomotypicInterfacesByType.Zip(metrics.DomainsByType).SelectMany(pair => new object[]
-                    {
-                        pair.First.Count, pair.Second.DomainCount, pair.Second.LargestDomainCellCount
-                    })
+                    .. metrics.HomotypicInterfacesByType
+                        .Zip(metrics.DomainsByType, metrics.MediumInterfacesByType)
+                        .SelectMany(type => new object[]
+                        {
+                            type.First.Count, type.Second.DomainCount, type.Second.LargestDomainCellCount, type.Third.Count
+                        })
                 ]);
             }
         }

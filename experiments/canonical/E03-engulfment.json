@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "E03-engulfment-v1",
+  "name": "E03 - One cell type surrounds the other",
+  "gridWidth": 56,
+  "gridHeight": 56,
+  "boundaryMode": "periodic",
+  "copyNeighbourhood": "vonNeumann",
+  "contactCouplingNeighbourhood": "moore",
+  "perimeterNeighbourhood": "moore",
+  "connectivityAdjacency": "vonNeumann",
+  "kernel": "canonicalSerial",
+  "baseSeed": 20260929,
+  "mcsCount": 600,
+  "initialiser": {
+    "kind": "roundAggregate",
+    "cellCount": 60,
+    "approximateTargetCellArea": 16,
+    "typeAId": 1,
+    "typeBId": 2,
+    "typeAProportion": 0.5
+  },
+  "cellTypes": [
+    {
+      "typeId": 0,
+      "name": "Medium"
+    },
+    {
+      "typeId": 1,
+      "name": "A"
+    },
+    {
+      "typeId": 2,
+      "name": "B"
+    }
+  ],
+  "contactEnergies": [
+    [0, 4, 16],
+    [4, 4, 10],
+    [16, 10, 4]
+  ],
+  "mechanics": {
+    "targetArea": 16.0,
+    "areaStiffness": 1.0,
+    "targetPerimeter": 44.0,
+    "perimeterStiffness": 0.1
+  },
+  "fluctuationAmplitude": 12,
+  "measurements": {
+    "everyMcs": 100,
+    "includeMcsZero": true,
+    "interfaceNeighbourhood": "moore",
+    "snapshotEveryMcs": 0,
+    "validateInvariantsEveryMcs": 100
+  },
+  "replicateCount": 16
+}

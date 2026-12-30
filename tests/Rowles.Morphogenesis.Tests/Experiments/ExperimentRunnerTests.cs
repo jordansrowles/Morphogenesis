@@ -190,7 +190,8 @@ public sealed class ExperimentRunnerTests
             20,
             18,
             22,
-            [new TypeDomainCount(1, 1, 2), new TypeDomainCount(2, 1, 2)]);
+            [new TypeDomainCount(1, 1, 2), new TypeDomainCount(2, 1, 2)],
+            [new TypeInterfaceCount(1, 5), new TypeInterfaceCount(2, 15)]);
         ulong firstSeed = ReplicateSeedDerivation.Derive(manifest.BaseSeed, 0);
         ulong secondSeed = ReplicateSeedDerivation.Derive(manifest.BaseSeed, 1);
         ExperimentReplicateResult succeeded = new(
@@ -211,6 +212,7 @@ public sealed class ExperimentRunnerTests
         Assert.Equal(0.5, summary.FinalMetricStatistics["heterotypic-interface-fraction"].Mean);
         Assert.Equal(0.6, summary.FinalMetricStatistics["accepted-attempt-fraction"].Mean);
         Assert.Equal(1, summary.FinalMetricStatistics["total-homotypic-interface-count"].Count);
+        Assert.Equal(0.25, summary.FinalMetricStatistics["medium-interface-fraction.type-1"].Mean);
         Assert.Contains("failed counts remain explicit", summary.FailurePolicy);
     }
 

@@ -12,7 +12,7 @@ public sealed class CanonicalResultArchiveTests
         string[] paths = Directory.GetFiles(resultsDirectory, "*.json").Order(StringComparer.Ordinal).ToArray();
         HashSet<string> sourceCommits = new(StringComparer.Ordinal);
 
-        Assert.Equal(8, paths.Length);
+        Assert.Equal(11, paths.Length);
         foreach (string path in paths)
         {
             ExperimentEnsembleResult result = ExperimentEnsembleResult.FromJson(File.ReadAllText(path));
@@ -70,6 +70,24 @@ public sealed class CanonicalResultArchiveTests
         AssertSortingConclusion(perturbedControl, perturbedSorting);
     }
 
+    [Fact]
+    public void E03_and_E04_results_share_the_control_tissues_and_show_their_patterns()
+    {
+        const string outerShareOfA = "medium-interface-fraction.type-1";
+        const string heterotypic = "heterotypic-interface-fraction";
+        ExperimentEnsembleResult control = Read("E03-control-v1.json");
+        ExperimentEnsembleResult engulfment = Read("E03-engulfment-v1.json");
+        ExperimentEnsembleResult checkerboard = Read("E04-checkerboard-v1.json");
+
+        AssertSameInitialTissues(control, engulfment);
+        AssertSameInitialTissues(control, checkerboard);
+        Dictionary<string, MetricStatistics> controlStatistics = control.Summary.FinalMetricStatistics;
+        Assert.True(engulfment.Summary.FinalMetricStatistics[outerShareOfA].Minimum >= 0.9);
+        Assert.True(controlStatistics[outerShareOfA].Maximum < 0.8);
+        Assert.True(checkerboard.Summary.FinalMetricStatistics[heterotypic].Minimum >
+            controlStatistics[heterotypic].Maximum + 0.2);
+    }
+
     private static ExperimentEnsembleResult Read(string name) => ExperimentEnsembleResult.FromJson(
         File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "experiments", "results", name)));
 
@@ -86,8 +104,8 @@ public sealed class CanonicalResultArchiveTests
             Assert.Equal(firstMetrics.TypeACellCount, secondMetrics.TypeACellCount);
             Assert.Equal(firstMetrics.TypeBCellCount, secondMetrics.TypeBCellCount);
 
-            var firstInitial = PackedAggregateInitialiser.Create(first.Manifest, first.Replicates[index].InitialisationSeed).State;
-            var secondInitial = PackedAggregateInitialiser.Create(second.Manifest, second.Replicates[index].InitialisationSeed).State;
+            var firstInitial = TissueInitialiser.Create(first.Manifest, first.Replicates[index].InitialisationSeed);
+            var secondInitial = TissueInitialiser.Create(second.Manifest, second.Replicates[index].InitialisationSeed);
             Assert.Equal(firstInitial.GetCellIdsCopy(), secondInitial.GetCellIdsCopy());
             for (int cellId = 1; cellId <= first.Manifest.Initialiser.CellCount; cellId++)
             {

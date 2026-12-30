@@ -33,7 +33,7 @@ public sealed class ExperimentCsvTests
         string[] cellRows = cells.TrimEnd('\n').Split('\n');
         Assert.Equal(1 + (3 * 3), sampleRows.Length);
         Assert.Equal(1 + (3 * 3 * 4), cellRows.Length);
-        Assert.All(sampleRows, row => Assert.Equal(21, row.Split(',').Length));
+        Assert.All(sampleRows, row => Assert.Equal(23, row.Split(',').Length));
         string[] header = sampleRows[0].Split(',');
         string[] last = sampleRows[^1].Split(',');
         TissueMeasurements final = result.Replicates[2].FinalMeasurements!;
